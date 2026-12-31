@@ -1,0 +1,296 @@
+SCR_BaseGameMode RescueOp_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 1280 39.25 2740
+}
+SCR_FactionManager RescueOp_FactionManager : "{589540B35EBA8CDC}Prefabs/MP/Managers/Factions/FactionManager_USxUSSR.et" {
+ coords 1280 39.25 2740
+}
+SCR_LoadoutManager RescueOp_LoadoutManager : "{6E53473100004010}Prefabs/MP/Managers/Loadouts/LoadoutManager_GC_SGC.et" {
+ coords 1280 39.25 2740
+}
+SCR_AIWorld RescueOp_AIWorld : "{01DC74137CFDDB6A}Prefabs/AI/SCR_AIWorld_Arland.et" {
+ components {
+  NavmeshWorldComponent "{5584F30E67F617AD}" {
+   NavmeshSettings NavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A2995A7E8BC2}" {
+     NavmeshFile "{D8EF7131FB31AF97}worlds/GameMaster/Navmeshes/GM_Arland.nmn"
+    }
+   }
+  }
+  NavmeshWorldComponent "{5584F30EEFEE1223}" {
+   NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{60B8A299509CF377}" {
+     NavmeshFile "{A0AEEB1E7EF474FA}worlds/GameMaster/Navmeshes/GM_Arland_vehicles.nmn"
+    }
+   }
+  }
+ }
+ coords 1280 39.25 2740
+}
+RadioManagerEntity RescueOp_RadioManager {
+ coords 1280 39.25 2740
+}
+GenericEntity GC_RescueMissionController {
+ components {
+  RplComponent "{6E53473100004051}" {
+   Enabled 1
+  }
+  GC_SG_RescueMissionComponent "{6E53473100004050}" {
+   m_sHomeGateName "ROC Prime"
+   m_sPrimaryOffworldGate "R3V-880 Valley Clearing"
+   m_sSecondaryOffworldGate "R4M-630 Coastal Ridge"
+   m_sCapturedTeamLabel "RG-5"
+   m_sCaptive1 "RG5_Captive_1"
+   m_sCaptive2 "RG5_Captive_2"
+   m_sCaptive3 "RG5_Captive_3"
+   m_sCaptive4 "RG5_Captive_4"
+  }
+ }
+ coords 1280 39.25 2740
+}
+GenericEntity ROC_Facility : "{6E53473100000414}Prefabs/Structures/Stargate/GC_SG_SGC_Facility.et" {
+ coords 1280 39.25 2740
+ angles 0 0 0
+}
+GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Stargate/GC_SG_Stargate_SGC.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "ROC Prime"
+   m_sGateAddress "01-05-12-19-27-34"
+   m_iPointOfOrigin 0
+   m_bDiscoverableInDirectory 1
+   m_bHasIris 1
+  }
+ }
+ coords 1280 39.25 2730.8
+ angles 0 0 0
+}
+GenericEntity ROC_Console_Control : "{6E53473100000413}Prefabs/Props/Stargate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 1280 42.85 2750.2
+ angles 0 180 0
+}
+GenericEntity ROC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Stargate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 1284.8 39.25 2736.5
+ angles 0 260 0
+}
+SCR_SpawnPoint ROC_Spawn_US : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 1280 39.35 2761.0
+ angles 0 180 0
+}
+SCR_ChimeraCharacter ROC_Ambient_Guard_W : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
+ coords 1274.2 39.30 2742.5
+ angles 0 180 0
+}
+SCR_ChimeraCharacter ROC_Ambient_Guard_E : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
+ coords 1285.8 39.30 2742.5
+ angles 0 180 0
+}
+SCR_ChimeraCharacter ROC_Ambient_GateTech : "{6E53473100002032}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_GateTech.et" {
+ coords 1278.5 42.90 2751.2
+ angles 0 180 0
+}
+GenericEntity Offworld_Gate_R3V880 : "{6E53473100000410}Prefabs/Props/Stargate/GC_SG_Stargate.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "R3V-880 Valley Clearing"
+   m_sGateAddress "26-06-14-31-11-29"
+   m_iPointOfOrigin 1
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1999.9 52.27 3169.69
+ angles 0 67.457 0
+}
+GenericEntity Offworld_Dialer_R3V880 : "{6E53473100000411}Prefabs/Props/Stargate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R3V-880 Valley Clearing"
+  }
+ }
+ coords 2007.82 52.27 3170.16
+ angles 0 247.457 0
+}
+GenericEntity Offworld_Gate_R4M630 : "{6E53473100000410}Prefabs/Props/Stargate/GC_SG_Stargate.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "R4M-630 Coastal Ridge"
+   m_sGateAddress "04-17-22-09-35-13"
+   m_iPointOfOrigin 2
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1843.27 26.74 1943.21
+ angles 0 336.825 0
+}
+GenericEntity Offworld_Dialer_R4M630 : "{6E53473100000411}Prefabs/Props/Stargate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R4M-630 Coastal Ridge"
+  }
+ }
+ coords 1842.71 26.74 1951.13
+ angles 0 156.825 0
+}
+GenericEntity Outpost_Sandbag_N : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 1856.5 40.34 2709.3
+ angles 0 0 0
+}
+GenericEntity Outpost_Sandbag_S : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 1856.5 40.34 2699.3
+ angles 0 180 0
+}
+GenericEntity Outpost_Sandbag_W : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 1851.0 40.34 2704.3
+ angles 0 90 0
+}
+GenericEntity Outpost_Sandbag_E : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 1862.0 40.34 2704.3
+ angles 0 -90 0
+}
+GenericEntity Outpost_Crate_1 : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
+ coords 1853.5 40.34 2706.8
+ angles 0 25 0
+}
+GenericEntity Outpost_Crate_2 : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
+ coords 1859.7 40.34 2706.8
+ angles 0 -15 0
+}
+GenericEntity RG5_Rescue_Beacon {
+ components {
+  MeshObject "{6E53473100004060}" {
+   Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
+  }
+  RigidBody "{6E53473100004061}" {
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{6E53473100004062}" {
+   Enabled 1
+  }
+  ActionsManagerComponent "{6E53473100004063}" {
+   ActionContexts {
+    UserActionContext "{6E53473100004064}" {
+     ContextName "rescue_beacon"
+     Position PointInfo "{6E53473100004065}" {
+      Offset 0 0.7 0
+     }
+     Radius 3.5
+    }
+   }
+   additionalActions {
+    GC_SG_RescueTeamAction "{6E53473100004066}" {
+     ParentContextList {
+      "rescue_beacon"
+     }
+     VisibilityRange 4.5
+    }
+   }
+  }
+ }
+ coords 1856.5 40.34 2704.3
+ angles 0 0 0
+}
+SCR_ChimeraCharacter RG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+ coords 1854.9 40.34 2703.5
+ angles 0 90 0
+}
+SCR_ChimeraCharacter RG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+ coords 1858.1 40.34 2703.5
+ angles 0 -90 0
+}
+SCR_ChimeraCharacter RG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
+ coords 1855.3 40.34 2702.1
+ angles 0 35 0
+}
+SCR_ChimeraCharacter RG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
+ coords 1857.7 40.34 2702.1
+ angles 0 -35 0
+}
+SCR_DefendWaypoint WP_Outpost_Defend : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 1856.5 40.34 2704.3
+ CompletionRadius 45
+}
+SCR_DefendWaypoint WP_MG_Overwatch : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 1845.0 40.34 2742.0
+ CompletionRadius 25
+}
+SCR_DefendWaypoint WP_Sentry_North : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 1905.0 40.34 2765.0
+ CompletionRadius 20
+}
+SCR_DefendWaypoint WP_Sentry_South : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 1855.0 40.34 2650.0
+ CompletionRadius 25
+}
+SCR_AIWaypoint WP_Patrol_1 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 1815.0 40.34 2745.0
+}
+SCR_AIWaypoint WP_Patrol_2 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 1895.0 40.34 2745.0
+}
+SCR_AIWaypoint WP_Patrol_3 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 1895.0 40.34 2665.0
+}
+AIWaypointCycle WP_Patrol_Cycle : "{35BD6541CBB8AC08}Prefabs/AI/Waypoints/AIWaypoint_Cycle.et" {
+ coords 1860.0 40.34 2745.0
+ CycleWaypoints {
+  "WP_Patrol_1" "WP_Patrol_2" "WP_Patrol_3"
+ }
+}
+SCR_AIWaypoint WP_Flank_1 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 1785.0 40.34 2690.0
+}
+SCR_AIWaypoint WP_Flank_2 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 1785.0 40.34 2735.0
+}
+AIWaypointCycle WP_Flank_Cycle : "{35BD6541CBB8AC08}Prefabs/AI/Waypoints/AIWaypoint_Cycle.et" {
+ coords 1785.0 40.34 2712.0
+ CycleWaypoints {
+  "WP_Flank_1" "WP_Flank_2"
+ }
+}
+SCR_AIGroup OPFOR_Outpost_Garrison : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+ coords 1864.0 40.34 2711.0
+ m_aStaticWaypoints {
+  "WP_Outpost_Defend"
+ }
+}
+SCR_AIGroup OPFOR_MG_Overwatch : "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et" {
+ coords 1845.0 40.34 2742.0
+ m_aStaticWaypoints {
+  "WP_MG_Overwatch"
+ }
+}
+SCR_AIGroup OPFOR_Valley_Patrol : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+ coords 1815.0 40.34 2745.0
+ m_aStaticWaypoints {
+  "WP_Patrol_Cycle"
+ }
+}
+SCR_AIGroup OPFOR_Flank_Team : "{657590C1EC9E27D3}Prefabs/Groups/OPFOR/Group_USSR_LightFireTeam.et" {
+ coords 1785.0 40.34 2690.0
+ m_aStaticWaypoints {
+  "WP_Flank_Cycle"
+ }
+}
+SCR_AIGroup OPFOR_Sentry_North : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+ coords 1905.0 40.34 2765.0
+ m_aStaticWaypoints {
+  "WP_Sentry_North"
+ }
+}
+SCR_AIGroup OPFOR_Sentry_South : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+ coords 1855.0 40.34 2650.0
+ m_aStaticWaypoints {
+  "WP_Sentry_South"
+ }
+}

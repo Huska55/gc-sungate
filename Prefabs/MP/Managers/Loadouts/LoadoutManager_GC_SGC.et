@@ -1,0 +1,69 @@
+SCR_LoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ ID "56B2B47708C4F23A"
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{6E53473100004020}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG Recon Team Leader"
+   m_sLoadoutResource "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004021}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG Recon 2IC"
+   m_sLoadoutResource "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004022}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG Recon Medic"
+   m_sLoadoutResource "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004023}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG Recon Heavy"
+   m_sLoadoutResource "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004024}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG-3 Assault Team Leader"
+   m_sLoadoutResource "{6E53473100002021}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_TL.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004025}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG-3 Assault Grenadier"
+   m_sLoadoutResource "{6E53473100002022}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_Grenadier.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004026}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG-3 Assault Auto-Rifleman"
+   m_sLoadoutResource "{6E53473100002023}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_AR.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004027}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG-3 Assault Anti-Tank"
+   m_sLoadoutResource "{6E53473100002024}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_AT.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004028}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Mission Commander"
+   m_sLoadoutResource "{6E53473100002031}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_Commander.et"
+  }
+  SCR_FactionPlayerLoadout "{6E53473100004029}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Gate Technician"
+   m_sLoadoutResource "{6E53473100002032}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_GateTech.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402A}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Security Squad Leader"
+   m_sLoadoutResource "{6E53473100002033}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_SL.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402B}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Security Guard"
+   m_sLoadoutResource "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402C}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Machine Gunner"
+   m_sLoadoutResource "{6E53473100002035}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_MG.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402D}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC MG Assistant"
+   m_sLoadoutResource "{6E53473100002036}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_MGAsst.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402E}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Combat Engineer"
+   m_sLoadoutResource "{6E53473100002037}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_Engineer.et"
+  }
+  SCR_FactionPlayerLoadout "{6E5347310000402F}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "ROC Medevac Specialist"
+   m_sLoadoutResource "{6E53473100002038}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_PlatoonMedic.et"
+  }
+ }
+}

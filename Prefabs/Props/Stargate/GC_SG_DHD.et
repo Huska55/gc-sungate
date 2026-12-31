@@ -1,0 +1,185 @@
+GenericEntity {
+ ID "6E53473100000411"
+ components {
+  MeshObject "{6E53473100000431}" {
+   Object "{6E53473100000206}Assets/Props/Stargate/SG_DHD.xob"
+  }
+  RigidBody "{6E53473100000432}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100000433}" {
+  }
+  RplComponent "{6E53473100000434}" {
+   Enabled 1
+  }
+  SlotManagerComponent "{6E53473100000435}" {
+   Slots {
+    EntitySlotInfo Dome {
+     Offset 0.000 1.139 -0.048
+     Angles 26 0 0
+     Prefab "{6E53473100000405}Prefabs/Props/Stargate/GC_SG_DHD_Dome.et"
+    }
+    EntitySlotInfo Key_0 {
+     Offset -0.128 1.240 0.150
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_1 {
+     Offset 0.128 1.240 0.150
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_2 {
+     Offset -0.255 1.143 -0.048
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_3 {
+     Offset 0.255 1.143 -0.048
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_4 {
+     Offset -0.128 1.046 -0.247
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_5 {
+     Offset 0.128 1.046 -0.247
+     Angles 26 0 0
+     Prefab "{6E53473100000408}Prefabs/Props/Stargate/GC_SG_DHD_Key.et"
+    }
+   }
+  }
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName ""
+   m_fAutoLinkRadius 35
+   m_bIsComputerConsole 0
+   m_fKeyVisualScale 1.0
+   m_fDomeVisualScale 1.0
+  }
+  ActionsManagerComponent "{6E53473100000437}" {
+   ActionContexts {
+    UserActionContext "{6E53473100000701}" {
+     ContextName "dhd_key_0"
+     Position PointInfo "{6E53473100000711}" {
+      Offset -0.128 1.262 0.139
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000702}" {
+     ContextName "dhd_key_1"
+     Position PointInfo "{6E53473100000712}" {
+      Offset 0.128 1.262 0.139
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000703}" {
+     ContextName "dhd_key_2"
+     Position PointInfo "{6E53473100000713}" {
+      Offset -0.255 1.165 -0.059
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000704}" {
+     ContextName "dhd_key_3"
+     Position PointInfo "{6E53473100000714}" {
+      Offset 0.255 1.165 -0.059
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000705}" {
+     ContextName "dhd_key_4"
+     Position PointInfo "{6E53473100000715}" {
+      Offset -0.128 1.068 -0.258
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000706}" {
+     ContextName "dhd_key_5"
+     Position PointInfo "{6E53473100000716}" {
+      Offset 0.128 1.068 -0.258
+     }
+     Radius 0.12
+    }
+    UserActionContext "{6E53473100000707}" {
+     ContextName "dhd_dome"
+     Position PointInfo "{6E53473100000717}" {
+      Offset 0.000 1.170 -0.062
+     }
+     Radius 0.16
+    }
+    UserActionContext "{6E53473100000708}" {
+     ContextName "dhd_util"
+     Position PointInfo "{6E53473100000718}" {
+      Offset 0 0.88 -0.45
+     }
+     Radius 0.28
+    }
+   }
+   additionalActions {
+    GC_SG_DHDKeyUserAction "{6E53473100000721}" {
+     ParentContextList {
+      "dhd_key_0"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 0
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000722}" {
+     ParentContextList {
+      "dhd_key_1"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 1
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000723}" {
+     ParentContextList {
+      "dhd_key_2"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 2
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000724}" {
+     ParentContextList {
+      "dhd_key_3"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 3
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000725}" {
+     ParentContextList {
+      "dhd_key_4"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 4
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000726}" {
+     ParentContextList {
+      "dhd_key_5"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 5
+    }
+    GC_SG_DHDEngageUserAction "{6E53473100000727}" {
+     ParentContextList {
+      "dhd_dome"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_DHDCycleTargetUserAction "{6E53473100000728}" {
+     ParentContextList {
+      "dhd_util"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_DHDClearUserAction "{6E53473100000729}" {
+     ParentContextList {
+      "dhd_util"
+     }
+     VisibilityRange 3.5
+    }
+   }
+  }
+ }
+}

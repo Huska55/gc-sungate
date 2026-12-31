@@ -1,0 +1,15 @@
+# Enfusion / Workbench generated files
+resourceDatabase.rdb
+UserMaps.desc
+/external/
+.workbench/
+*.rdb
+*.tmp
+
+# Python cache (Art/Generators)
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db

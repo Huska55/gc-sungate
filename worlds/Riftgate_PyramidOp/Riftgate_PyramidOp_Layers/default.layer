@@ -1,0 +1,819 @@
+GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_LobbyGameMode.et" {
+ components {
+  SCR_TimeAndWeatherHandlerComponent "{6B71E9A8B1A8C501}" {
+   m_iStartingHours 17
+   m_iStartingMinutes 15
+   m_bRandomStartingDaytime 0
+   m_bRandomStartingWeather 0
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_bFogOverride 1
+   m_fFogAmount 0.14
+   m_fFogHeightDensity 0.65
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{6E53473100004121}" {
+     m_sWeatherPresetName "Clear"
+     m_iStartingHour 17
+     m_iStartingMinutes 15
+    }
+   }
+  }
+  GC_LobbyManager "{6A137A39106A4973}" {
+   m_aMissionFlags + {
+    GC_MissionFlag "{6E53473100004130}" {
+     m_sName "intel_recovered"
+    }
+    GC_MissionFlag "{6E53473100004131}" {
+     m_sName "rg5_secured"
+    }
+    GC_MissionFlag "{6E53473100004132}" {
+     m_sName "rg5_extracted"
+    }
+   }
+   m_aMissionEvents + {
+    GC_Event "{6E53473100004140}" {
+     m_sName "BLUFOR Victory - RG-5 Extracted"
+     m_aConditions {
+      GC_GameModeStateCondition "{6E53473100004141}" {
+       m_eGameModeState 1
+      }
+      GC_MissionFlagCondition "{6E53473100004142}" {
+       m_sFlagName "rg5_extracted"
+      }
+     }
+     m_aActions {
+      GC_EndMissionAction "{6E53473100004143}" {
+       m_iResult "Faction victory"
+       m_aWinningFactions {
+        "US"
+       }
+       m_sMessage "RG-5 has been recovered and extracted to Granite Peak Complex."
+      }
+     }
+    }
+    GC_Event "{6E53473100004144}" {
+     m_sName "BLUFOR Defeat - Heavy Casualties"
+     m_aConditions {
+      GC_GameModeStateCondition "{6E53473100004145}" {
+       m_eGameModeState 1
+      }
+      GC_CasualtiesCondition "{6E53473100004146}" {
+       m_aFactions {
+        "US"
+       }
+       m_fCasualtyRatio 0.85
+      }
+     }
+     m_aActions {
+      GC_EndMissionAction "{6E53473100004147}" {
+       m_iResult "Faction defeat"
+       m_aWinningFactions {
+        "USSR"
+       }
+       m_sMessage "Task force sustained critical casualties off-world. Mission failed."
+      }
+     }
+    }
+    GC_Event "{6E53473100004148}" {
+     m_sName "BLUFOR Defeat - Time Expired"
+     m_aConditions {
+      GC_GameModeStateCondition "{6E53473100004149}" {
+       m_eGameModeState 1
+      }
+      GC_TimerCondition "{6E5347310000414A}" {
+       m_fSeconds 2700
+       m_fRandomMaxSeconds 2700
+      }
+     }
+     m_aActions {
+      GC_EndMissionAction "{6E5347310000414B}" {
+       m_iResult "Mission failed"
+       m_aWinningFactions {
+        "USSR"
+       }
+       m_sMessage "The 45-minute extraction window expired before RG-5 returned home."
+      }
+     }
+    }
+   }
+   m_aBriefings {
+    GC_Briefing "{6E53473100004180}" {
+     m_iOrder 0
+     m_sTitle "Summary"
+     m_sContent "Recon team RG-5 went missing on desert world R3V-880 near ancient pyramid ruins. Deploy from Granite Peak Complex through the Riftgate to recover their telemetry, rescue the captured team, and extract back home."
+     m_eAudience 1
+    }
+    GC_Briefing "{6E53473100004181}" {
+     m_iOrder 1
+     m_sTitle "Situation"
+     m_sContent "It is 17:15 under clear skies transitioning into desert twilight on world R3V-880. Six hours ago, RG-5 ceased scheduled check-ins near an ancient pyramid plateau. A brief distress ping originated from the ruined outer temple before going dark."
+     m_aFactionKeys {
+      "US"
+     }
+    }
+    GC_Briefing "{6E53473100004182}" {
+     m_iOrder 2
+     m_sTitle "Enemy Forces"
+     m_sContent "Approximately a reinforced platoon of hostile light infantry holds the ruined outer temple and the base of the Great Pyramid. Expect mobile patrols across the plateau, machine-gun overwatch, and static sentries guarding both sites. No armor has been reported."
+     m_aFactionKeys {
+      "US"
+     }
+    }
+    GC_Briefing "{6E53473100004183}" {
+     m_iOrder 3
+     m_sTitle "Friendly Forces"
+     m_sContent "Rift Operations Command task force of up to 38 personnel staging inside Granite Peak Complex (Level 28): four 4-man RG recon/assault teams (RG-1 through RG-4), Platoon HQ, Security Squad, Heavy Weapons & Demo Section, and Medevac Team. A quadcopter Recon Drone, controller, spare batteries, and Command Station are staged by the Embarkation Ramp and Control Room."
+     m_aFactionKeys {
+      "US"
+     }
+    }
+    GC_Briefing "{6E53473100004184}" {
+     m_iOrder 4
+     m_sTitle "Mission"
+     m_sContent "<p>Deploy through ROC Prime (01-05-12-19-27-34) to <marker name=\"Marker_R3V880\">R3V-880 Great Pyramid LZ</marker> (26-06-14-31-11-29) or flank via <marker name=\"Marker_R4M630\">R4M-630 Western Temple</marker> (04-17-22-09-35-13). Recover RG-5's lost telemetry case at the <marker name=\"Marker_TempleIntel\">ruined outer temple</marker>, breach the holding pen beside the <marker name=\"Marker_GreatPyramid\">Great Pyramid</marker> to secure and rally RG-5, and extract back through an off-world Riftgate to ROC Prime within 45 minutes.</p>"
+     m_aFactionKeys {
+      "US"
+     }
+    }
+    GC_Briefing "{6E53473100004185}" {
+     m_iOrder 5
+     m_sTitle "Comsig"
+     m_sContent "Group nets (AN/PRC-152A Ch 1): RG-1 49.0 MHz, RG-2 50.0 MHz, RG-3 51.0 MHz, RG-4 52.0 MHz, ROC HQ 48.0 MHz, Security 53.0 MHz, Weapons 54.0 MHz, Medevac 55.0 MHz. Dialing codes: ROC Prime 01-05-12-19-27-34, R3V-880 26-06-14-31-11-29, R4M-630 04-17-22-09-35-13."
+     m_aFactionKeys {
+      "US"
+     }
+    }
+    GC_Briefing "{6E53473100004186}" {
+     m_iOrder 10
+     m_sTitle "Mission Notes"
+     m_sContent "Interact with the 3D buttons on the ROC Dialing Computer or off-world Ring Dialers (an on-screen address hint guides each symbol and target selection). Interact with the telemetry case at the ruined temple and the comms pack inside the Great Pyramid holding pen to rally RG-5. Keep clear of the front of the Riftgate during vortex eruption. To fly the Recon Drone before deployment, pick up the Drone Controller near the ramp (or use the Control Room Command Station), select Connect To Drone, and use Left Shift/Ctrl for altitude, WASD to fly, N for night sight, and Right Shift to re-enter camera."
+     m_aFactionKeys {
+      "US"
+     }
+    }
+   }
+  }
+ }
+ coords 2620.0 167.60 1980.0
+}
+SCR_AIWorld PyramidOp_AIWorld : "{3D0FE80570D5BFCC}Prefabs/AI/SCR_AIWorld_Anizay.et" {
+ coords 2620.0 167.60 1980.0
+}
+GenericEntity GC_RescueMissionController {
+ components {
+  RplComponent "{6E53473100004151}" {
+   Enabled 1
+  }
+  GC_SG_RescueMissionComponent "{6E53473100004150}" {
+   m_sMissionTitle "RIFTGATE OP: PYRAMID RECOVERY"
+   m_sHomeGateName "ROC Prime"
+   m_sPrimaryOffworldGate "R3V-880 Great Pyramid LZ"
+   m_sSecondaryOffworldGate "R4M-630 Western Temple"
+   m_sCapturedTeamLabel "RG-5"
+   m_bRequireIntel 1
+   m_sIntelLocationHint "ruined outer temple (~180 m SE of R3V-880)"
+   m_sCaptiveLocationHint "Great Pyramid holding pen (~215 m SE of the ruined temple)"
+   m_sCaptive1 "RG5_Captive_1"
+   m_sCaptive2 "RG5_Captive_2"
+   m_sCaptive3 "RG5_Captive_3"
+   m_sCaptive4 "RG5_Captive_4"
+   m_iRequiredExtractCount 4
+  }
+ }
+ coords 2620.0 167.60 1980.0
+}
+GC_SetupZoneEntity ROC_SetupZone : "{6A4D831C2E5079B3}Prefabs/Logic/Mission/SetupZone.et" {
+ coords 2620.0 167.60 1980.0
+ Points {
+  ShapePoint "{6E53473100004190}" {
+   Position -38 0 -30
+  }
+  ShapePoint "{6E53473100004191}" {
+   Position 38 0 -30
+  }
+  ShapePoint "{6E53473100004192}" {
+   Position 38 0 42
+  }
+  ShapePoint "{6E53473100004193}" {
+   Position -38 0 42
+  }
+ }
+ m_aFactionKeys {
+  "US"
+ }
+ m_fDuration 120
+ m_eBehavior HARD
+}
+GC_AOLimitEntity PyramidOp_AO : "{8F470B543A20D944}Prefabs/Logic/Mission/AOLimit.et" {
+ components {
+  GC_MapShapeComponent "{8F470B543A20D964}" {
+   m_bEnabled 1
+   m_bAutoFrameMap 1
+   m_bFactionColor 0
+   m_LineColor 0 0 0 1
+   m_bFillEnabled 1
+   m_bInvertFill 1
+   m_FillColor 0 0 0 0.906
+  }
+ }
+ coords 1925.0 166.81 1525.0
+ Points {
+  ShapePoint "{6E53473100004194}" {
+   Position -875 0 -625
+  }
+  ShapePoint "{6E53473100004195}" {
+   Position 875 0 -625
+  }
+  ShapePoint "{6E53473100004196}" {
+   Position 875 0 625
+  }
+  ShapePoint "{6E53473100004197}" {
+   Position -875 0 625
+  }
+ }
+ m_eBehavior SOFT_KILL
+ m_fGraceSeconds 20
+ m_aFactionKeys {
+  "US"
+ }
+}
+$grp GenericEntity : "{924D4B5FA0B24B22}Prefabs/Logic/Mission/MapMarker.et" {
+ Marker_ROC {
+  components {
+   GC_BriefingMarkerComponent "{00C8292F836D4D6F}" {
+    m_sQuadName "flag-3"
+    m_bWorldScale 1
+    m_fSize 65
+    m_Color 0 0.25 0.85 1
+    m_sDescription "ROC Level 28"
+    m_aFactionKeys {
+     "US"
+    }
+   }
+  }
+  coords 2620.0 167.60 1980.0
+ }
+ Marker_R3V880 {
+  components {
+   GC_BriefingMarkerComponent "{00C8292F836D4D6F}" {
+    m_sQuadName "point-of-interest"
+    m_bWorldScale 1
+    m_fSize 60
+    m_Color 0.1 0.65 1 1
+    m_sDescription "R3V-880 LZ"
+    m_aFactionKeys {
+     "US"
+    }
+   }
+  }
+  coords 1940.0 165.53 1730.0
+ }
+ Marker_R4M630 {
+  components {
+   GC_BriefingMarkerComponent "{00C8292F836D4D6F}" {
+    m_sQuadName "point-of-interest"
+    m_bWorldScale 1
+    m_fSize 60
+    m_Color 0.1 0.65 1 1
+    m_sDescription "R4M-630 Flank LZ"
+    m_aFactionKeys {
+     "US"
+    }
+   }
+  }
+  coords 1255.0 160.0 1095.0
+ }
+ Marker_TempleIntel {
+  components {
+   GC_BriefingMarkerComponent "{00C8292F836D4D6F}" {
+    m_sQuadName "objective-marker"
+    m_bWorldScale 1
+    m_fSize 75
+    m_Color 0.95 0.72 0.08 1
+    m_sDescription "Ruined Temple (Ping)"
+    m_aFactionKeys {
+     "US"
+    }
+   }
+  }
+  coords 2048.0 166.81 1595.0
+ }
+ Marker_GreatPyramid {
+  components {
+   GC_BriefingMarkerComponent "{00C8292F836D4D6F}" {
+    m_sQuadName "objective-marker"
+    m_bWorldScale 1
+    m_fSize 90
+    m_Color 0.85 0.12 0.12 1
+    m_sDescription "Great Pyramid"
+    m_aFactionKeys {
+     "US"
+    }
+   }
+  }
+  coords 2075.0 166.81 1525.0
+ }
+}
+GenericEntity ROC_Facility : "{6E53473100000414}Prefabs/Structures/Stargate/GC_SG_SGC_Facility.et" {
+ coords 2620.0 167.60 1980.0
+ angles 0 0 0
+}
+GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Stargate/GC_SG_Stargate_SGC.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "ROC Prime"
+   m_sGateAddress "01-05-12-19-27-34"
+   m_iPointOfOrigin 0
+   m_bDiscoverableInDirectory 1
+   m_bHasIris 1
+  }
+ }
+ coords 2620.0 167.60 1970.8
+ angles 0 0 0
+}
+GenericEntity ROC_Console_Control : "{6E53473100000413}Prefabs/Props/Stargate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 2620.0 171.20 1990.2
+ angles 0 180 0
+}
+GenericEntity ROC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Stargate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 2615.2 167.60 1976.5
+ angles 0 100 0
+}
+GenericEntity ROC_MALP_ReconDrone : "{FDA92D590B9C633B}Prefabs/Drones/DJIBase/DJIBase.et" {
+ coords 2622.6 167.73 1977.8
+ angles 0 180 0
+}
+GenericEntity ROC_MALP_Controller : "{E2434ED1318D8476}Prefabs/Characters/Items/DroneController.et" {
+ coords 2623.1 167.73 1978.5
+ angles 0 90 0
+}
+GenericEntity ROC_MALP_Battery_1 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
+ coords 2623.5 167.73 1978.3
+ angles 0 0 0
+}
+GenericEntity ROC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
+ coords 2623.65 167.73 1978.3
+ angles 0 45 0
+}
+GenericEntity ROC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
+ coords 2618.2 171.25 1990.4
+ angles 0 180 0
+}
+SCR_AIGroup Playable_RG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG1_Recon.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2617.2 167.70 2001.5
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "RG-1"
+ m_sGC_Description "Recon Team (Lead)"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "0"
+ m_iGC_CallsignSquad "1"
+ m_iGroupRadioFrequency 49000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A1}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_RG2 : "{6E53473100002102}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG2_Recon.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2618.8 167.70 2001.5
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "RG-2"
+ m_sGC_Description "Recon Team"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "0"
+ m_iGC_CallsignSquad "2"
+ m_iGroupRadioFrequency 50000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A2}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_RG3 : "{6E53473100002103}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG3_Assault.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2621.2 167.70 2001.5
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "RG-3"
+ m_sGC_Description "Assault Team"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "0"
+ m_iGC_CallsignSquad "3"
+ m_iGroupRadioFrequency 51000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A3}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_RG4 : "{6E53473100002104}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG4_Recon.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2622.8 167.70 2001.5
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "RG-4"
+ m_sGC_Description "Recon Team"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "0"
+ m_iGC_CallsignSquad "4"
+ m_iGroupRadioFrequency 52000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A4}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_ROCHQ : "{6E53473100002105}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_PlatoonHQ.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2620.0 167.70 1999.2
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "ROC HQ"
+ m_sGC_Description "Command & Gate Control"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "0"
+ m_iGC_CallsignSquad "0"
+ m_iGroupRadioFrequency 48000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A5}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_Security : "{6E53473100002106}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SecuritySquad.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2614.0 167.70 2000.0
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "ROC Sec"
+ m_sGC_Description "Security Squad"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "1"
+ m_iGC_CallsignSquad "1"
+ m_iGroupRadioFrequency 53000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A6}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_Weapons : "{6E53473100002107}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_WeaponsSection.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2626.0 167.70 2000.0
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "ROC Wpns"
+ m_sGC_Description "Heavy Weapons & Demo"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "1"
+ m_iGC_CallsignSquad "2"
+ m_iGroupRadioFrequency 54000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A7}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+SCR_AIGroup Playable_Medevac : "{6E53473100002108}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_MedevacTeam.et" {
+ components {
+  AIFormationComponent "{507E9DC12F541FE6}" {
+   DefaultFormation "File"
+  }
+ }
+ coords 2620.0 167.70 2004.5
+ angles 0 180 0
+ m_bPlayable 1
+ m_sGC_ManualCallsign "ROC Med"
+ m_sGC_Description "Medevac Team"
+ m_iGC_CallsignCompany "0"
+ m_iGC_CallsignPlatoon "1"
+ m_iGC_CallsignSquad "3"
+ m_iGroupRadioFrequency 55000
+ m_aGC_RadioPresets {
+  GC_GroupRadioPreset "{6E534731000041A8}" {
+   m_sRadio "{D69684663E89D6EA}Prefabs/Items/Equipment/Radios/US/Radio_ANPRC152A_OLD.et"
+   m_iChannel 1
+   m_bFactionNet 0
+  }
+ }
+}
+GenericEntity Offworld_Gate_R3V880 : "{6E53473100000410}Prefabs/Props/Stargate/GC_SG_Stargate.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "R3V-880 Great Pyramid LZ"
+   m_sGateAddress "26-06-14-31-11-29"
+   m_iPointOfOrigin 1
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1940.0 165.53 1730.0
+ angles 0 135 0
+}
+GenericEntity Offworld_Dialer_R3V880 : "{6E53473100000411}Prefabs/Props/Stargate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R3V-880 Great Pyramid LZ"
+  }
+ }
+ coords 1934.0 165.53 1726.0
+ angles 0 315 0
+}
+GenericEntity Offworld_Gate_R4M630 : "{6E53473100000410}Prefabs/Props/Stargate/GC_SG_Stargate.et" {
+ components {
+  GC_SG_StargateComponent "{6E53473100000426}" {
+   m_sGateName "R4M-630 Western Temple"
+   m_sGateAddress "04-17-22-09-35-13"
+   m_iPointOfOrigin 2
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1255.0 160.00 1095.0
+ angles 0 115 0
+}
+GenericEntity Offworld_Dialer_R4M630 : "{6E53473100000411}Prefabs/Props/Stargate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R4M-630 Western Temple"
+  }
+ }
+ coords 1249.0 160.00 1092.0
+ angles 0 295 0
+}
+GenericEntity RG5_Intel_Telemetry_Case {
+ components {
+  MeshObject "{6E53473100004160}" {
+   Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
+  }
+  RigidBody "{6E53473100004161}" {
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{6E53473100004162}" {
+   Enabled 1
+  }
+  ActionsManagerComponent "{6E53473100004163}" {
+   ActionContexts {
+    UserActionContext "{6E53473100004164}" {
+     ContextName "rg5_intel"
+     Position PointInfo "{6E53473100004165}" {
+      Offset 0 0.65 0
+     }
+     Radius 3.5
+    }
+   }
+   additionalActions {
+    GC_SG_RecoverIntelAction "{6E53473100004166}" {
+     ParentContextList {
+      "rg5_intel"
+     }
+     VisibilityRange 4.5
+    }
+   }
+  }
+ }
+ coords 2048.0 166.81 1595.0
+ angles 0 35 0
+}
+GenericEntity Pyramid_Sandbag_N : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 2075.0 166.81 1530.0
+ angles 0 0 0
+}
+GenericEntity Pyramid_Sandbag_S : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 2075.0 166.81 1520.0
+ angles 0 180 0
+}
+GenericEntity Pyramid_Sandbag_W : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 2069.5 166.81 1525.0
+ angles 0 90 0
+}
+GenericEntity Pyramid_Sandbag_E : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
+ coords 2080.5 166.81 1525.0
+ angles 0 -90 0
+}
+GenericEntity Pyramid_Crate_1 : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
+ coords 2072.0 166.81 1527.5
+ angles 0 25 0
+}
+GenericEntity Pyramid_Crate_2 : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
+ coords 2078.2 166.81 1527.5
+ angles 0 -15 0
+}
+GenericEntity RG5_Rescue_Beacon {
+ components {
+  MeshObject "{6E53473100004170}" {
+   Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
+  }
+  RigidBody "{6E53473100004171}" {
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{6E53473100004172}" {
+   Enabled 1
+  }
+  ActionsManagerComponent "{6E53473100004173}" {
+   ActionContexts {
+    UserActionContext "{6E53473100004174}" {
+     ContextName "rescue_beacon"
+     Position PointInfo "{6E53473100004175}" {
+      Offset 0 0.7 0
+     }
+     Radius 3.5
+    }
+   }
+   additionalActions {
+    GC_SG_RescueTeamAction "{6E53473100004176}" {
+     ParentContextList {
+      "rescue_beacon"
+     }
+     VisibilityRange 4.5
+    }
+   }
+  }
+ }
+ coords 2075.0 166.81 1525.0
+ angles 0 0 0
+}
+SCR_ChimeraCharacter RG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+ coords 2073.4 166.81 1524.2
+ angles 0 90 0
+}
+SCR_ChimeraCharacter RG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+ coords 2076.6 166.81 1524.2
+ angles 0 -90 0
+}
+SCR_ChimeraCharacter RG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
+ coords 2073.8 166.81 1522.8
+ angles 0 35 0
+}
+SCR_ChimeraCharacter RG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
+ coords 2076.2 166.81 1522.8
+ angles 0 -35 0
+}
+$grp SCR_ChimeraCharacter : "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et" {
+ {
+  components {
+   ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+    EnableAI 1
+   }
+   GC_StaticSentryComponent "{6E534731000041B1}" {
+   }
+  }
+  coords 2044.5 166.81 1601.5
+  angleY 315
+ }
+ {
+  components {
+   ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+    EnableAI 1
+   }
+   GC_StaticSentryComponent "{6E534731000041B2}" {
+   }
+  }
+  coords 2068.5 166.81 1531.5
+  angleY 320
+ }
+ {
+  components {
+   ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+    EnableAI 1
+   }
+   GC_StaticSentryComponent "{6E534731000041B3}" {
+   }
+  }
+  coords 2081.5 166.81 1531.5
+  angleY 25
+ }
+ {
+  components {
+   ChimeraAIControlComponent "{520EA1D2DB109F34}" {
+    EnableAI 1
+   }
+   GC_StaticSentryComponent "{6E534731000041B4}" {
+   }
+  }
+  coords 2075.0 166.81 1518.2
+  angleY 180
+ }
+}
+SCR_DefendWaypoint WP_Temple_Defend : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 2048.0 166.81 1595.0
+ CompletionRadius 35
+}
+SCR_DefendWaypoint WP_Pyramid_Defend : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 2075.0 166.81 1525.0
+ CompletionRadius 50
+}
+SCR_DefendWaypoint WP_MG_Overwatch : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 2125.0 166.81 1485.0
+ CompletionRadius 25
+}
+SCR_DefendWaypoint WP_West_Sentry : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
+ coords 1420.0 162.91 1180.0
+ CompletionRadius 30
+}
+SCR_AIWaypoint WP_Patrol_1 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 2085.0 166.81 1545.0
+}
+SCR_AIWaypoint WP_Patrol_2 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 2120.0 166.84 1500.0
+}
+SCR_AIWaypoint WP_Patrol_3 : "{22A875E30470BD4F}Prefabs/AI/Waypoints/AIWaypoint_Patrol.et" {
+ coords 2165.0 166.87 1525.0
+}
+AIWaypointCycle WP_Patrol_Cycle : "{35BD6541CBB8AC08}Prefabs/AI/Waypoints/AIWaypoint_Cycle.et" {
+ coords 2120.0 166.84 1525.0
+ CycleWaypoints {
+  "WP_Patrol_1" "WP_Patrol_2" "WP_Patrol_3"
+ }
+}
+SCR_AIGroup OPFOR_Temple_Guards : "{657590C1EC9E27D3}Prefabs/Groups/OPFOR/Group_USSR_LightFireTeam.et" {
+ coords 2042.0 166.81 1588.0
+ m_aStaticWaypoints {
+  "WP_Temple_Defend"
+ }
+}
+SCR_AIGroup OPFOR_Temple_Sentry : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+ coords 2025.0 166.81 1620.0
+ m_aStaticWaypoints {
+  "WP_Temple_Defend"
+ }
+}
+SCR_AIGroup OPFOR_Pyramid_Garrison : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+ coords 2083.0 166.81 1531.0
+ m_aStaticWaypoints {
+  "WP_Pyramid_Defend"
+ }
+}
+SCR_AIGroup OPFOR_Pyramid_MG : "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et" {
+ coords 2125.0 166.81 1485.0
+ m_aStaticWaypoints {
+  "WP_MG_Overwatch"
+ }
+}
+SCR_AIGroup OPFOR_Dune_Patrol : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+ coords 2085.0 166.81 1545.0
+ m_aStaticWaypoints {
+  "WP_Patrol_Cycle"
+ }
+}
+SCR_AIGroup OPFOR_West_Flank_Sentry : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+ coords 1420.0 162.91 1180.0
+ m_aStaticWaypoints {
+  "WP_West_Sentry"
+ }
+}

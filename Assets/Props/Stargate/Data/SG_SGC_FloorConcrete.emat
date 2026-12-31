@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.88 0.90 0.92 1
+ MetalnessScale 0.04
+ RoughnessScale 0.72
+ DielectricReflectance 0.04
+ BCRMap "{6E53473100000604}Assets/Props/Stargate/Data/SG_SGC_FloorConcrete_BCR.edds"
+}

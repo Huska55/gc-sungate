@@ -1,0 +1,150 @@
+FrameWidgetClass {
+ Name "DialHintRoot"
+ Slot FrameWidgetSlot "{6E53473100003300}" {
+  Anchor 0 0 1 1
+  OffsetLeft 0
+  OffsetTop 0
+  OffsetRight 0
+  OffsetBottom 0
+ }
+ "Z Order" 1200
+ "Ignore Cursor" 1
+ {
+  FrameWidgetClass "{6E53473100003301}" {
+   Name "HintCard"
+   Slot FrameWidgetSlot "{6E53473100003318}" {
+    Anchor 1 0 1 0
+    PositionX -28
+    OffsetLeft -28
+    PositionY 110
+    OffsetTop 110
+    SizeX 468
+    OffsetRight -468
+    SizeY 224
+    OffsetBottom -334
+    Alignment 1 0
+   }
+   "Ignore Cursor" 1
+   {
+    PanelWidgetClass "{6E53473100003302}" {
+     Name "HintBackdrop"
+     Slot FrameWidgetSlot "{6E53473100003303}" {
+      Anchor 0 0 1 1
+      OffsetLeft 0
+      OffsetTop 0
+      OffsetRight 0
+      OffsetBottom 0
+     }
+     Color 0.025 0.042 0.072 0.92
+     style full
+     "Ignore Cursor" 1
+    }
+    PanelWidgetClass "{6E53473100003304}" {
+     Name "HintAccentBar"
+     Slot FrameWidgetSlot "{6E53473100003305}" {
+      Anchor 0 0 1 0
+      OffsetLeft 0
+      OffsetTop 0
+      OffsetRight 0
+      SizeY 4
+      OffsetBottom -4
+     }
+     Color 0.95 0.62 0.12 1.0
+     style full
+     "Ignore Cursor" 1
+    }
+    VerticalLayoutWidgetClass "{6E53473100003320}" {
+     Name "HintRows"
+     Slot FrameWidgetSlot "{6E53473100003321}" {
+      Anchor 0 0 1 1
+      OffsetLeft 16
+      OffsetTop 14
+      OffsetRight 16
+      OffsetBottom 12
+     }
+     "Ignore Cursor" 1
+     {
+      TextWidgetClass "{6E53473100003306}" {
+       Name "HintHeader"
+       Slot LayoutSlot "{6E53473100003322}" {
+        SizeMode Fill
+        FillWeight 1
+       }
+       Color 0.42 0.80 1.0 1.0
+       Text "RING DIALER"
+       "Font Size" 17
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003308}" {
+       Name "HintTarget"
+       Slot LayoutSlot "{6E53473100003323}" {
+        SizeMode Fill
+        FillWeight 1
+       }
+       Color 0.95 0.97 1.0 1.0
+       Text "TARGET: --"
+       "Font Size" 18
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003310}" {
+       Name "HintAddress"
+       Slot LayoutSlot "{6E53473100003324}" {
+        SizeMode Fill
+        FillWeight 1
+       }
+       Color 0.78 0.88 0.98 1.0
+       Text "ADDRESS: --"
+       "Font Size" 18
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003312}" {
+       Name "HintNext"
+       Slot LayoutSlot "{6E53473100003325}" {
+        SizeMode Fill
+        FillWeight 1.15
+       }
+       Color 1.0 0.76 0.20 1.0
+       Text "NEXT KEY: --"
+       "Font Size" 18
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003314}" {
+       Name "HintBuffer"
+       Slot LayoutSlot "{6E53473100003326}" {
+        SizeMode Fill
+        FillWeight 1
+       }
+       Color 0.82 0.90 0.95 0.95
+       Text "ENTERED: [__] [__] [__] [__] [__] [__]"
+       "Font Size" 16
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003316}" {
+       Name "HintStatus"
+       Slot LayoutSlot "{6E53473100003327}" {
+        SizeMode Fill
+        FillWeight 1
+       }
+       Color 0.62 0.72 0.82 0.95
+       Text "STATUS: READY"
+       "Font Size" 14
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+     }
+    }
+   }
+  }
+ }
+}

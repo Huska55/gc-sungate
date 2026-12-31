@@ -1,0 +1,22 @@
+GenericEntity {
+ ID "6E53473100002201"
+ components {
+  Hierarchy "{6E53473100002211}" {
+  }
+ }
+ {
+  GenericEntity : "{6E53473100000414}Prefabs/Structures/Stargate/GC_SG_SGC_Facility.et" {
+   ID "6E53473100002212"
+   coords 0 0 0
+  }
+  GenericEntity : "{6E53473100000412}Prefabs/Props/Stargate/GC_SG_Stargate_SGC.et" {
+   ID "6E53473100002213"
+   coords 0 0.02 -10.8
+  }
+  GenericEntity : "{6E53473100000413}Prefabs/Props/Stargate/GC_SG_SGC_Console.et" {
+   ID "6E53473100002214"
+   coords 0 3.6 9.6
+   angles 0 180 0
+  }
+ }
+}

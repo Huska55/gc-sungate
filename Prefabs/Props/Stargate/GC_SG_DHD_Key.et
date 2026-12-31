@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6E53473100000408"
+ components {
+  MeshObject "{6E53473100000401}" {
+   Object "{6E5347310000020D}Assets/Props/Stargate/SG_DHD_Key.xob"
+  }
+  ParametricMaterialInstanceComponent "{6E53473100000402}" {
+   EmissiveMultiplier 0
+  }
+  Hierarchy "{6E53473100000403}" {
+  }
+ }
+}

@@ -1,0 +1,29 @@
+GameProject {
+ ID "GlobalConflictsStargate"
+ GUID "6E53473100000001"
+ TITLE "Global Conflicts Riftgate"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "1337C0DE5DABBEEF"
+  "BADC0DEDABBEDA5E"
+  "595F2BF2F44836FB"
+  "5AE50EC5B8D6F4AE"
+  "6266DCA9193C705E"
+  "65AD60E204191D37"
+  "6A115D5DFF7ED870"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

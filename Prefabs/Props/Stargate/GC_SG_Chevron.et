@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6E53473100000402"
+ components {
+  MeshObject "{6E53473100000401}" {
+   Object "{6E53473100000203}Assets/Props/Stargate/SG_Chevron.xob"
+  }
+  ParametricMaterialInstanceComponent "{6E53473100000402}" {
+   EmissiveMultiplier 0
+  }
+  Hierarchy "{6E53473100000403}" {
+  }
+ }
+}

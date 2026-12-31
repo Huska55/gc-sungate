@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.88 0.86 0.82 1
+ MetalnessScale 0.05
+ RoughnessScale 0.78
+ DielectricReflectance 0.04
+ BCRMap "{6E53473100000212}Assets/Props/Stargate/Data/SG_Pedestal_BCR.edds"
+}

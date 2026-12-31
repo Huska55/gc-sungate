@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6E53473100000406"
+ components {
+  MeshObject "{6E53473100000401}" {
+   Object "{6E53473100000209}Assets/Props/Stargate/SG_EventHorizon2.xob"
+  }
+  ParametricMaterialInstanceComponent "{6E53473100000402}" {
+   EmissiveMultiplier 1
+  }
+  Hierarchy "{6E53473100000403}" {
+  }
+ }
+}
