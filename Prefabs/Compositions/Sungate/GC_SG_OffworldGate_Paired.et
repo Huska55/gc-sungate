@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "6E53473100002202"
+ components {
+  Hierarchy "{6E53473100002221}" {
+  }
+ }
+ {
+  GenericEntity : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+   ID "6E53473100002222"
+   coords 0 0 0
+  }
+  GenericEntity : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+   ID "6E53473100002223"
+   coords -4.4 0 4.6
+   angles 0 30 0
+  }
+ }
+}

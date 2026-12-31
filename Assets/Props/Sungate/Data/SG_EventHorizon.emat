@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 0.04 0.34 0.92 1
+ Emissive 0.08 0.54 1.0 1
+ EmissiveLV 1.15
+ EmissiveAbsoluteLV 0
+ Cull none
+ Sort translucent
+ CastShadow 0
+ ReceiveShadow 0
+ AlphaMul 0.98
+ BlendMode AlphaBlend
+ EmissiveMap "{6E53473100000214}Assets/Props/Sungate/Data/SG_EventHorizon_EM.edds"
+ OpacityMap "{6E53473100000214}Assets/Props/Sungate/Data/SG_EventHorizon_EM.edds"
+}

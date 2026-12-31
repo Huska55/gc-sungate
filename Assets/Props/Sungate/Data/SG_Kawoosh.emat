@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 0.35 0.78 1.0 1
+ Emissive 0.45 0.88 1.0 1
+ EmissiveLV 1.65
+ EmissiveAbsoluteLV 0
+ Cull none
+ Sort translucent
+ CastShadow 0
+ ReceiveShadow 0
+ AlphaMul 0.96
+ BlendMode AlphaBlend
+ EmissiveMap "{6E53473100000215}Assets/Props/Sungate/Data/SG_Kawoosh_EM.edds"
+ OpacityMap "{6E53473100000215}Assets/Props/Sungate/Data/SG_Kawoosh_EM.edds"
+}

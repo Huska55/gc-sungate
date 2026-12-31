@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.88 0.90 0.94 1
+ MetalnessScale 0.45
+ RoughnessScale 0.46
+ DielectricReflectance 0.04
+ BCRMap "{6E53473100000213}Assets/Props/Sungate/Data/SG_GlyphStrip_BCR.edds"
+}

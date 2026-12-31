@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "6E53473100000401"
+ components {
+  MeshObject "{6E53473100000401}" {
+   Object "{6E53473100000202}Assets/Props/Sungate/SG_GlyphRing.xob"
+  }
+  Hierarchy "{6E53473100000403}" {
+  }
+ }
+}

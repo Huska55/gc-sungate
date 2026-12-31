@@ -1,4 +1,4 @@
-[WorkbenchPluginAttribute(name: "GC Stargate: Align Terrain & Frame Camera", wbModules: { "WorldEditor" })]
+[WorkbenchPluginAttribute(name: "GC Sungate: Align Terrain & Frame Camera", wbModules: { "WorldEditor" })]
 class GC_SG_InspectWorldPlugin : WorkbenchPlugin
 {
 	//------------------------------------------------------------------------------------------------
@@ -22,7 +22,7 @@ class GC_SG_InspectWorldPlugin : WorkbenchPlugin
 			"SG_Spawn_SGC"
 		};
 
-		api.BeginEntityAction("GC Stargate: Snap to terrain");
+		api.BeginEntityAction("GC Sungate: Snap to terrain");
 		foreach (string name : names)
 		{
 			IEntitySource src = api.FindEntityByName(name);

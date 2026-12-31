@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Color 0.95 0.98 1.0 1
+ Emissive 0.78 0.90 1.0 1
+ EmissiveLV 1.4
+ EmissiveAbsoluteLV 0
+ EmissiveMap "{6E5347310000021A}Assets/Props/Sungate/Data/SG_SGC_Console_BCR.edds"
+ BCRMap "{6E5347310000021A}Assets/Props/Sungate/Data/SG_SGC_Console_BCR.edds"
+}

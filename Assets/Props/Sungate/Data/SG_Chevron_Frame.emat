@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.52 0.54 0.58 1
+ MetalnessScale 0.42
+ RoughnessScale 0.52
+ DielectricReflectance 0.04
+ BCRMap "{6E53473100000211}Assets/Props/Sungate/Data/SG_Naquadah_BCR.edds"
+}

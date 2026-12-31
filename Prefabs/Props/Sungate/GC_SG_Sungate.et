@@ -1,0 +1,118 @@
+GenericEntity {
+ ID "6E53473100000410"
+ components {
+  MeshObject "{6E53473100000421}" {
+   Object "{6E53473100000201}Assets/Props/Sungate/SG_OuterRing.xob"
+  }
+  RigidBody "{6E53473100000422}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100000423}" {
+  }
+  RplComponent "{6E53473100000424}" {
+   Enabled 1
+  }
+  SlotManagerComponent "{6E53473100000425}" {
+   Slots {
+    EntitySlotInfo GlyphRing {
+     Offset 0 3.05 0
+     Prefab "{6E53473100000401}Prefabs/Props/Sungate/GC_SG_GlyphRing.et"
+    }
+    EntitySlotInfo EventHorizon {
+     Offset 0 3.05 0
+     Prefab "{6E53473100000403}Prefabs/Props/Sungate/GC_SG_EventHorizon.et"
+    }
+    EntitySlotInfo EventHorizon2 {
+     Offset 0 3.05 0
+     Prefab "{6E53473100000406}Prefabs/Props/Sungate/GC_SG_EventHorizon2.et"
+    }
+    EntitySlotInfo KawooshVortex {
+     Offset 0 3.05 0
+     Prefab "{6E53473100000404}Prefabs/Props/Sungate/GC_SG_Kawoosh.et"
+    }
+    EntitySlotInfo KawooshCore {
+     Offset 0 3.05 0
+     Prefab "{6E53473100000407}Prefabs/Props/Sungate/GC_SG_KawooshCore.et"
+    }
+    EntitySlotInfo Chevron_0 {
+     Offset 0.0000 6.0700 0
+     Angles 0 0 0.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_1 {
+     Offset 1.9412 5.3635 0
+     Angles 0 0 40.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_2 {
+     Offset 2.9741 3.5744 0
+     Angles 0 0 80.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_3 {
+     Offset 2.6154 1.5400 0
+     Angles 0 0 120.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_4 {
+     Offset 1.0329 0.2121 0
+     Angles 0 0 160.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_5 {
+     Offset -1.0329 0.2121 0
+     Angles 0 0 200.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_6 {
+     Offset -2.6154 1.5400 0
+     Angles 0 0 240.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_7 {
+     Offset -2.9741 3.5744 0
+     Angles 0 0 280.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+    EntitySlotInfo Chevron_8 {
+     Offset -1.9412 5.3635 0
+     Angles 0 0 320.00
+     Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
+    }
+   }
+  }
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "Gate Alpha"
+   m_sGateAddress "01-05-12-19-27-34"
+   m_iPointOfOrigin 0
+   m_bDiscoverableInDirectory 1
+   m_fChevronDialDuration 1.1
+   m_fMaxOpenDuration 2280
+   m_bLethalKawoosh 1
+   m_bAllowVehicles 1
+   m_fApertureRadius 2.25
+   m_fExitForwardOffset 1.9
+   m_fExitHeightOffset 0.15
+  }
+  ActionsManagerComponent "{6E53473100000427}" {
+   ActionContexts {
+    UserActionContext "{6E53473100000428}" {
+     ContextName "sungate_controls"
+     Position PointInfo "{6E53473100000429}" {
+      Offset 0 1.4 1.3
+     }
+     Radius 2.8
+    }
+   }
+   additionalActions {
+    GC_SG_ShutdownUserAction "{6E5347310000042B}" {
+     ParentContextList {
+      "sungate_controls"
+     }
+     VisibilityRange 4.5
+    }
+   }
+  }
+ }
+}

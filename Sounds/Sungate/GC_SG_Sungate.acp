@@ -1,0 +1,1293 @@
+AudioClass {
+ signals {
+  SignalClass {
+   id 7181
+   name "Signal Reverb"
+   tl 278.571 -244.286
+   res "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+   inputsport {
+    1 35 40 112 139
+   }
+   outputsport {
+    34 39 105 106 107 110
+   }
+   inputvalues {
+    40 0 0 15627 16000
+   }
+   inputvaluesmin {
+    0 0 0 0 0
+   }
+   inputvaluesmax {
+    100 1 1 16000 16000
+   }
+   path "{76CBB40EF7F227B6}Sounds/_SharedData/Signals/Reverb/Reverb_Base.sig"
+  }
+  SignalClass {
+   id 12301
+   name "Signal Occlusion"
+   tl -936.667 -129.333
+   res "{A45B14CDEA2D5DCD}Sounds/_SharedData/Signals/Props/Props_Occlusion.sig"
+   inputsport {
+    1 6 7 23 52 56
+   }
+   outputsport {
+    5 37
+   }
+   inputvalues {
+    0 0 0 0 1000 400
+   }
+   inputvaluesmin {
+    0 0 0 0 0 0
+   }
+   inputvaluesmax {
+    1 1 1 1 10000 10000
+   }
+   path "{A45B14CDEA2D5DCD}Sounds/_SharedData/Signals/Props/Props_Occlusion.sig"
+  }
+ }
+ sounds {
+  SoundClass {
+   id 15000
+   name "SOUND_SG_RING_SPIN"
+   version 5
+   tl 0 0
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20000
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15001
+   name "SOUND_SG_CHEVRON_LOCK"
+   version 5
+   tl 0 140
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20001
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15002
+   name "SOUND_SG_KAWOOSH"
+   version 5
+   tl 0 280
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20002
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15003
+   name "SOUND_SG_WORMHOLE_LOOP"
+   version 5
+   tl 0 420
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20003
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15004
+   name "SOUND_SG_TRANSIT"
+   version 5
+   tl 0 560
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20004
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15005
+   name "SOUND_SG_CLOSE"
+   version 5
+   tl 0 700
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20005
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15008
+   name "SOUND_SG_IRIS_MOVE"
+   version 5
+   tl 0 1120
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20008
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15009
+   name "SOUND_SG_IRIS_IMPACT"
+   version 5
+   tl 0 1260
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20009
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15006
+   name "SOUND_SG_DIAL_FAIL"
+   version 5
+   tl 0 840
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20006
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15007
+   name "SOUND_SG_DHD_KEY"
+   version 5
+   tl 0 980
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20007
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+ }
+ mixers {
+  MixerClass {
+   id 1035
+   name "FinalMix"
+   version 4
+   tl 278.5 50.333
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass connections {
+     id 79879
+     links {
+      ConnectionClass connection {
+       id 15000
+       port 65
+      }
+      ConnectionClass connection {
+       id 15001
+       port 65
+      }
+      ConnectionClass connection {
+       id 15002
+       port 65
+      }
+      ConnectionClass connection {
+       id 15003
+       port 65
+      }
+      ConnectionClass connection {
+       id 15004
+       port 65
+      }
+      ConnectionClass connection {
+       id 15005
+       port 65
+      }
+      ConnectionClass connection {
+       id 15006
+       port 65
+      }
+      ConnectionClass connection {
+       id 15007
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 152583
+     links {
+      ConnectionClass connection {
+       id 6173
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    49152 0
+   }
+   path "{B764D803219C775E}Sounds/FinalMix.afm"
+   inputs {
+    "WPN_Handling" "WPN_Shots" "WPN_Explosions" "WNP_BulletHits" "CHAR" "ENV_AMB_2D" "VEH_Animations" "Impacts" "Dialogue" "Music" "ENV_Doors" "VEH_Engine" "VEH_Tires" "VON" "SFX" "SFX_Reverb" "VON_Reverb" "Dialogue_Reverb" "Impacts_EXT" "ENV_AMB_3D" "WPN_SonicCracks" "CHAR_Gear" "PA" "SFX_Reverb_Exterior" "UI" "ENV_AMB_3D_Reverb_Exterior" "SFX_Direct" "SFX_Reverb_Small" "SFX_Reverb_Medium" "SFX_Reverb_Large" "WPN_Shots_Player"
+   }
+  }
+ }
+ shaders {
+  ShaderClass {
+   id 20000
+   name "SOUND_SG_RING_SPIN Shader"
+   version 5
+   tl -240 0
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18000
+       port 65
+      }
+      ConnectionClass connection {
+       id 18010
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20001
+   name "SOUND_SG_CHEVRON_LOCK Shader"
+   version 5
+   tl -240 140
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18001
+       port 65
+      }
+      ConnectionClass connection {
+       id 18011
+       port 65
+      }
+      ConnectionClass connection {
+       id 18021
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20002
+   name "SOUND_SG_KAWOOSH Shader"
+   version 5
+   tl -240 280
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18002
+       port 65
+      }
+      ConnectionClass connection {
+       id 18012
+       port 65
+      }
+      ConnectionClass connection {
+       id 18022
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20003
+   name "SOUND_SG_WORMHOLE_LOOP Shader"
+   version 5
+   tl -240 420
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18003
+       port 65
+      }
+      ConnectionClass connection {
+       id 18013
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20004
+   name "SOUND_SG_TRANSIT Shader"
+   version 5
+   tl -240 560
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18004
+       port 65
+      }
+      ConnectionClass connection {
+       id 18014
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20005
+   name "SOUND_SG_CLOSE Shader"
+   version 5
+   tl -240 700
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18005
+       port 65
+      }
+      ConnectionClass connection {
+       id 18015
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20006
+   name "SOUND_SG_DIAL_FAIL Shader"
+   version 5
+   tl -240 840
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18006
+       port 65
+      }
+      ConnectionClass connection {
+       id 18016
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20007
+   name "SOUND_SG_DHD_KEY Shader"
+   version 5
+   tl -240 980
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18007
+       port 65
+      }
+      ConnectionClass connection {
+       id 18017
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20008
+   name "SOUND_SG_IRIS_MOVE Shader"
+   version 5
+   tl -240 1120
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18011
+       port 65
+      }
+      ConnectionClass connection {
+       id 18001
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20009
+   name "SOUND_SG_IRIS_IMPACT Shader"
+   version 5
+   tl -240 1260
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18021
+       port 65
+      }
+      ConnectionClass connection {
+       id 18011
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass : "{0D21136AFB782262}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-16LUFS_to_-15LUFS.conf" {
+   id 30739
+   name "Amplitude_Sungate_Main"
+   comment ""
+   version 5
+   tl -456.667 110.667
+   parent "{0D21136AFB782262}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-16LUFS_to_-15LUFS.conf"
+  }
+  AmplitudeClass : "{197B780224F9CD10}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-10LUFS_to_-8LUFS.conf" {
+   id 30740
+   name "Amplitude_Sungate_Kawoosh"
+   comment ""
+   version 5
+   tl -456.667 240.0
+   parent "{197B780224F9CD10}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-10LUFS_to_-8LUFS.conf"
+  }
+ }
+ frequency {
+  FrequencyClass : "{0005FE42A6D80399}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_DynamicUpdate.conf" {
+   id 11285
+   version 5
+   tl -456.667 -1.333
+   parent "{0005FE42A6D80399}Sounds/_SharedData/Configs/Frequency/_SharedData/Frequency_DynamicUpdate.conf"
+   ins {
+    ConnectionsClass connections {
+     id 4
+     links {
+      ConnectionClass connection {
+       id 12301
+       port 37
+      }
+     }
+    }
+   }
+   pi {
+    16 0
+   }
+   pu {
+    16 0
+   }
+  }
+ }
+ banks_local {
+  BankLocalClass {
+   id 18000
+   name "SOUND_SG_RING_SPIN TurretRot"
+   version 7
+   tl -460 0
+   Volume -1
+   "Volume variance" 0.3
+   Pitch -7
+   "Pitch variance" 0.2
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 350
+   "Fade in time" 150
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{037511F07D836F22}Sounds/Vehicles/Wheeled/LAV25/Samples/Turret/Vehicles_LAV25_Turret_Rotation_LP.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18010
+   name "SOUND_SG_RING_SPIN RadarRot"
+   version 7
+   tl -650 0
+   Volume -4
+   "Volume variance" 0.3
+   Pitch -5
+   "Pitch variance" 0.2
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 350
+   "Fade in time" 150
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{6D7C892306163EFF}Sounds/Structures/Military/Radar/Samples/ApproachRadar_Rotation_LP.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18001
+   name "SOUND_SG_CHEVRON_LOCK TurretStop"
+   version 7
+   tl -460 140
+   Volume 1
+   "Volume variance" 0.3
+   Pitch -4
+   "Pitch variance" 0.35
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{014A24FFBD03DA91}Sounds/Vehicles/Wheeled/LAV25/Samples/Turret/Vehicles_LAV25_Turret_Rotation_Stop_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{98549D66A0E4EB01}Sounds/Vehicles/Wheeled/LAV25/Samples/Turret/Vehicles_LAV25_Turret_Rotation_Stop_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{EF5EF5EE54460471}Sounds/Vehicles/Wheeled/LAV25/Samples/Turret/Vehicles_LAV25_Turret_Rotation_Stop_03.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 18011
+   name "SOUND_SG_CHEVRON_LOCK HatchClunk"
+   version 7
+   tl -650 140
+   Volume -2
+   "Volume variance" 0.3
+   Pitch -6
+   "Pitch variance" 0.4
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{7F3C0C1197EA5FE5}Sounds/Structures/_ShaderData/Doors/Samples/Metalic/Hatch/Door_Metal_Hatch_Close_Finish_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{E622B5888A0D6E75}Sounds/Structures/_ShaderData/Doors/Samples/Metalic/Hatch/Door_Metal_Hatch_Close_Finish_2.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{9128DD007EAF8105}Sounds/Structures/_ShaderData/Doors/Samples/Metalic/Hatch/Door_Metal_Hatch_Close_Finish_3.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 18021
+   name "SOUND_SG_CHEVRON_LOCK MetalSlam"
+   version 7
+   tl -840 140
+   Volume -5
+   "Volume variance" 0.3
+   Pitch -8
+   "Pitch variance" 0.5
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{C3473063B2CA0800}Sounds/Destruction/Multiphase/Samples/MetalHeavy/Destruction_Multiphase_MetalHeavy_Impact_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{5A5989FAAF2D3990}Sounds/Destruction/Multiphase/Samples/MetalHeavy/Destruction_Multiphase_MetalHeavy_Impact_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{2D53E1725B8FD6E0}Sounds/Destruction/Multiphase/Samples/MetalHeavy/Destruction_Multiphase_MetalHeavy_Impact_03.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 18002
+   name "SOUND_SG_KAWOOSH WaterBlast"
+   version 7
+   tl -460 280
+   Volume 2
+   "Volume variance" 0.3
+   Pitch -3
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{EB64239A41C040F2}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Medium_Water_Close_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{727A9A035C277162}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Medium_Water_Close_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{0570F28BA8859E12}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Medium_Water_Close_03.wav"
+     Index 2
+    }
+   }
+  }
+  BankLocalClass {
+   id 18012
+   name "SOUND_SG_KAWOOSH WaterSplash"
+   version 7
+   tl -650 280
+   Volume 0
+   "Volume variance" 0.3
+   Pitch -2
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{C6B29ECE919D6CC0}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Medium_Water_SplashLayer_Close_01.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{5FAC27578C7A5D50}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Medium_Water_SplashLayer_Close_02.wav"
+     Index 1
+    }
+    AudioBankSampleClass Sample {
+     Filename "{671893BF2A49094E}Sounds/Explosions/_SharedData/Debris/Debris_Generic_Medium_WaterSplash_01.wav"
+     Index 2
+    }
+    AudioBankSampleClass Sample {
+     Filename "{FE062A2637AE38DE}Sounds/Explosions/_SharedData/Debris/Debris_Generic_Medium_WaterSplash_02.wav"
+     Index 3
+    }
+   }
+  }
+  BankLocalClass {
+   id 18022
+   name "SOUND_SG_KAWOOSH ThunderTail"
+   version 7
+   tl -840 280
+   Volume -2
+   "Volume variance" 0.3
+   Pitch -5
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{3352A9509C12553F}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_1.wav"
+    }
+    AudioBankSampleClass Sample {
+     Filename "{AA4C10C981F564AF}Sounds/Environment/Ambients2D/Samples/Thunder/Environment_Thunder_2.wav"
+     Index 1
+    }
+   }
+  }
+  BankLocalClass {
+   id 18003
+   name "SOUND_SG_WORMHOLE_LOOP UnderWaterBed"
+   version 7
+   tl -460 420
+   Volume 0
+   "Volume variance" 0.3
+   Pitch -2
+   "Pitch variance" 0.15
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 600
+   "Fade in time" 300
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{E6A430B79FFAA1AE}Sounds/Environment/Ambients2D/Samples/Bed/Environment_Bed_UnderWater_LP.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18013
+   name "SOUND_SG_WORMHOLE_LOOP GeneratorHum"
+   version 7
+   tl -650 420
+   Volume -7
+   "Volume variance" 0.3
+   Pitch -6
+   "Pitch variance" 0.15
+   "Loop count" 255
+   "Infinite loop" 1
+   "Termination Fade Out" 600
+   "Fade in time" 300
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{D402E33E348549A9}Sounds/Structures/BuildingParts/DieselGenerator_01/Samples/Structure_DieselGenerator_Hum_01.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18004
+   name "SOUND_SG_TRANSIT SmallSplash"
+   version 7
+   tl -460 560
+   Volume 1
+   "Volume variance" 0.3
+   Pitch -3
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{D5408A97DE807611}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Small_Water_SplashLayer_Close_01.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18014
+   name "SOUND_SG_TRANSIT SmallWaterBody"
+   version 7
+   tl -650 560
+   Volume -2
+   "Volume variance" 0.3
+   Pitch -6
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{2C94C0599A419264}Sounds/Explosions/_SharedData/Bodies/Explosion_Body_Small_Water_Close_01.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18005
+   name "SOUND_SG_CLOSE GenPowerDown"
+   version 7
+   tl -460 700
+   Volume 0
+   "Volume variance" 0.3
+   Pitch -4
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{D4F217170EFEBCBF}Sounds/Props/Military/Generators/Sampes/Props_GeneratorMilitary_TurnOff.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18015
+   name "SOUND_SG_CLOSE CloseSplash"
+   version 7
+   tl -650 700
+   Volume -2
+   "Volume variance" 0.3
+   Pitch -3
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{421B064D78829E80}Sounds/Explosions/_SharedData/Debris/Debris_Generic_Small_WaterSplash_01.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18006
+   name "SOUND_SG_DIAL_FAIL FloodPowerOff"
+   version 7
+   tl -460 840
+   Volume 0
+   "Volume variance" 0.3
+   Pitch -3
+   "Pitch variance" 0.2
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{0521E864EB383F8F}Sounds/Props/Military/Generators/Sampes/Props_GeneratorFloodlight_TurnOff.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18016
+   name "SOUND_SG_DIAL_FAIL RadioError"
+   version 7
+   tl -650 840
+   Volume -1
+   "Volume variance" 0.3
+   Pitch -4
+   "Pitch variance" 0.2
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{84B6A2D0C3490FF3}Sounds/Items/Equipment/Radios/Samples/Items_Radio_Switch_Error_1.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18007
+   name "SOUND_SG_DHD_KEY HeavySwitch"
+   version 7
+   tl -460 980
+   Volume 0
+   "Volume variance" 0.3
+   Pitch -2
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{61F6200D44709699}Sounds/Vehicles/Wheeled/BRDM2/Samples/Vehicles_BRDM2_LightsSwitch_On.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18017
+   name "SOUND_SG_DHD_KEY RadioBeep"
+   version 7
+   tl -650 980
+   Volume -5
+   "Volume variance" 0.3
+   Pitch 0
+   "Pitch variance" 0.3
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{BE2FF24090F3DC01}Sounds/VO/KS/Ingame/Samples/RadioBeep/Radio_BeepOn_01.wav"
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass {
+   id 10268
+   name "Spatiality"
+   version 5
+   tl -456.667 -65.333
+   spatialFactor 1
+  }
+ }
+ auxOuts {
+  AuxOutClass {
+   id 6173
+   name "AuxOut INT"
+   version 5
+   tl 278.571 -61.666
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 15000
+       port 5
+      }
+      ConnectionClass connection {
+       id 15001
+       port 5
+      }
+      ConnectionClass connection {
+       id 15002
+       port 5
+      }
+      ConnectionClass connection {
+       id 15003
+       port 5
+      }
+      ConnectionClass connection {
+       id 15004
+       port 5
+      }
+      ConnectionClass connection {
+       id 15005
+       port 5
+      }
+      ConnectionClass connection {
+       id 15006
+       port 5
+      }
+      ConnectionClass connection {
+       id 15007
+       port 5
+      }
+      ConnectionClass connection {
+       id 15008
+       port 5
+      }
+      ConnectionClass connection {
+       id 15009
+       port 5
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 7181
+       port 34
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 7181
+       port 39
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+   pu {
+    6 0
+   }
+   OSPort 152583
+  }
+ }
+ version 1
+}

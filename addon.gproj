@@ -1,7 +1,7 @@
 GameProject {
- ID "GlobalConflictsStargate"
+ ID "GlobalConflictsSungate"
  GUID "6E53473100000001"
- TITLE "Global Conflicts Riftgate"
+ TITLE "Global Conflicts Sungate"
  Dependencies {
   "58D0FB3206B6F859"
   "1337C0DE5DABBEEF"

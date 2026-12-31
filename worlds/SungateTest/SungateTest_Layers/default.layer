@@ -1,0 +1,178 @@
+SCR_BaseGameMode SungateTest_GameMode : "{1B76F75A3175E85C}Prefabs/MP/Modes/Plain/GameMode_Plain.et" {
+ coords 1280 39.25 2740
+}
+SCR_FactionManager SungateTest_FactionManager : "{589540B35EBA8CDC}Prefabs/MP/Managers/Factions/FactionManager_USxUSSR.et" {
+ coords 1280 39.25 2740
+}
+SCR_LoadoutManager SungateTest_LoadoutManager : "{97EF4C1A41F63DDB}Prefabs/MP/Managers/Loadouts/LoadoutManager_USxUSSR.et" {
+ coords 1280 39.25 2740
+}
+GenericEntity SG_SGC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
+ coords 1280 39.25 2740
+ angles 0 0 0
+}
+GenericEntity SG_Gate_SGC : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "ROC Prime"
+   m_sGateAddress "01-05-12-19-27-34"
+   m_iPointOfOrigin 0
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1280 39.25 2730.8
+ angles 0 0 0
+}
+GenericEntity SG_SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 1280 42.85 2750.2
+ angles 0 180 0
+}
+GenericEntity SG_SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+  }
+ }
+ coords 1284.8 39.25 2736.5
+ angles 0 260 0
+}
+SCR_SpawnPoint SG_Spawn_SGC : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 1280 39.35 2761.0
+ angles 0 180 0
+}
+GenericEntity SG_Gate_Kemet : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "R3V-880 Airfield"
+   m_sGateAddress "26-06-14-31-11-29"
+   m_iPointOfOrigin 1
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1856.51 40.3385 2704.33
+ angles 0 295.476 0
+}
+GenericEntity SG_Dialer_Kemet : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R3V-880 Airfield"
+  }
+ }
+ coords 1850.86 40.3385 2709.90
+ angles 0 115.476 0
+}
+GenericEntity SG_Gate_Valkor : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "R2K-410 Runway"
+   m_sGateAddress "18-02-30-12-25-33"
+   m_iPointOfOrigin 2
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 588.134 39.0 2586.38
+ angles 0 91.462 0
+}
+GenericEntity SG_Dialer_Valkor : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R2K-410 Runway"
+  }
+ }
+ coords 595.57 39.0 2583.59
+ angles 0 271.462 0
+}
+GenericEntity SG_Gate_Solara : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "R4M-630 Highland"
+   m_sGateAddress "04-17-22-09-35-13"
+   m_iPointOfOrigin 3
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1228.94 39.0 2183.42
+ angles 0 204.453 0
+}
+GenericEntity SG_Dialer_Solara : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R4M-630 Highland"
+  }
+ }
+ coords 1223.47 39.0 2177.67
+ angles 0 24.453 0
+}
+GenericEntity SG_Gate_Aurelia : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "R7N-980 Coastal"
+   m_sGateAddress "08-21-15-03-28-37"
+   m_iPointOfOrigin 4
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1843.27 26.7413 1943.21
+ angles 0 336.825 0
+}
+GenericEntity SG_Dialer_Aurelia : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R7N-980 Coastal"
+  }
+ }
+ coords 1842.71 26.7413 1951.13
+ angles 0 156.825 0
+}
+GenericEntity SG_Gate_Thalassa : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
+ components {
+  GC_SG_SungateComponent "{6E53473100000426}" {
+   m_sGateName "R9T-370 Valley"
+   m_sGateAddress "10-24-07-32-16-20"
+   m_iPointOfOrigin 5
+   m_bDiscoverableInDirectory 1
+  }
+ }
+ coords 1999.9 52.2666 3169.69
+ angles 0 67.457 0
+}
+GenericEntity SG_Dialer_Thalassa : "{6E53473100000411}Prefabs/Props/Sungate/GC_SG_DHD.et" {
+ components {
+  GC_SG_DHDComponent "{6E53473100000436}" {
+   m_sLinkedGateName "R9T-370 Valley"
+  }
+ }
+ coords 2007.82 52.2666 3170.16
+ angles 0 247.457 0
+}
+SCR_ChimeraCharacter SG_Showcase_RG1_TL : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+ coords 1277.6 39.35 2758.2
+ angles 0 155 0
+}
+SCR_ChimeraCharacter SG_Showcase_RG1_2IC : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+ coords 1278.9 39.35 2757.8
+ angles 0 165 0
+}
+SCR_ChimeraCharacter SG_Showcase_RG3_TL : "{6E53473100002021}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_TL.et" {
+ coords 1281.1 39.35 2757.8
+ angles 0 195 0
+}
+SCR_ChimeraCharacter SG_Showcase_SF_Guard : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
+ coords 1282.4 39.35 2758.2
+ angles 0 205 0
+}
+GenericEntity SG_TestHarness {
+ components {
+  GC_SG_TestHarnessComponent "{6E53473100000599}" {
+   m_bAutoRunOnStart 0
+   m_bRandomizeOffworldGates 0
+   m_bRunFocused3DTest 0
+  }
+ }
+ coords 1280 39.25 2740
+}

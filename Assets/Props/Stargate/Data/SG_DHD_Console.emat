@@ -1,7 +1,0 @@
-MatPBRBasic {
- Color 0.95 0.92 0.86 1
- MetalnessScale 0.35
- RoughnessScale 0.50
- DielectricReflectance 0.04
- BCRMap "{6E53473100000216}Assets/Props/Stargate/Data/SG_DHD_Console_BCR.edds"
-}

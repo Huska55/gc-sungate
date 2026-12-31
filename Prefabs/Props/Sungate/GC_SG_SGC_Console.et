@@ -1,0 +1,195 @@
+GenericEntity {
+ ID "6E53473100000413"
+ components {
+  MeshObject "{6E53473100000451}" {
+   Object "{6E5347310000020C}Assets/Props/Sungate/SG_SGC_Console.xob"
+  }
+  RigidBody "{6E53473100000452}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100000453}" {
+  }
+  RplComponent "{6E53473100000454}" {
+   Enabled 1
+  }
+  SlotManagerComponent "{6E53473100000800}" {
+   Slots {
+    EntitySlotInfo Key_0 {
+     Offset -0.30 0.935 0.22
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_1 {
+     Offset 0.00 0.935 0.22
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_2 {
+     Offset 0.30 0.935 0.22
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_3 {
+     Offset -0.30 0.935 0.38
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_4 {
+     Offset 0.00 0.935 0.38
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Key_5 {
+     Offset 0.30 0.935 0.38
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Dome {
+     Offset 0.68 0.935 0.34
+     Prefab "{6E53473100000409}Prefabs/Props/Sungate/GC_SG_Console_Engage.et"
+    }
+    EntitySlotInfo IrisIndicator {
+     Offset 0.68 0.935 0.16
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+   }
+  }
+  GC_SG_DHDComponent "{6E53473100000455}" {
+   m_sLinkedGateName "ROC Prime"
+   m_fAutoLinkRadius 35
+   m_bIsComputerConsole 1
+   m_fKeyVisualScale 1.0
+   m_fDomeVisualScale 1.0
+  }
+  ActionsManagerComponent "{6E53473100000456}" {
+   ActionContexts {
+    UserActionContext "{6E53473100000801}" {
+     ContextName "console_key_0"
+     Position PointInfo "{6E53473100000811}" {
+      Offset -0.30 0.96 0.22
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000802}" {
+     ContextName "console_key_1"
+     Position PointInfo "{6E53473100000812}" {
+      Offset 0.00 0.96 0.22
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000803}" {
+     ContextName "console_key_2"
+     Position PointInfo "{6E53473100000813}" {
+      Offset 0.30 0.96 0.22
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000804}" {
+     ContextName "console_key_3"
+     Position PointInfo "{6E53473100000814}" {
+      Offset -0.30 0.96 0.38
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000805}" {
+     ContextName "console_key_4"
+     Position PointInfo "{6E53473100000815}" {
+      Offset 0.00 0.96 0.38
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000806}" {
+     ContextName "console_key_5"
+     Position PointInfo "{6E53473100000816}" {
+      Offset 0.30 0.96 0.38
+     }
+     Radius 0.14
+    }
+    UserActionContext "{6E53473100000807}" {
+     ContextName "console_target"
+     Position PointInfo "{6E53473100000817}" {
+      Offset -0.68 0.96 0.30
+     }
+     Radius 0.28
+    }
+    UserActionContext "{6E53473100000808}" {
+     ContextName "console_engage"
+     Position PointInfo "{6E53473100000818}" {
+      Offset 0.68 0.96 0.34
+     }
+     Radius 0.22
+    }
+    UserActionContext "{6E53473100000809}" {
+     ContextName "console_iris"
+     Position PointInfo "{6E53473100000819}" {
+      Offset 0.68 0.96 0.16
+     }
+     Radius 0.18
+    }
+   }
+   additionalActions {
+    GC_SG_DHDKeyUserAction "{6E53473100000821}" {
+     ParentContextList {
+      "console_key_0"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 0
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000822}" {
+     ParentContextList {
+      "console_key_1"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 1
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000823}" {
+     ParentContextList {
+      "console_key_2"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 2
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000824}" {
+     ParentContextList {
+      "console_key_3"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 3
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000825}" {
+     ParentContextList {
+      "console_key_4"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 4
+    }
+    GC_SG_DHDKeyUserAction "{6E53473100000826}" {
+     ParentContextList {
+      "console_key_5"
+     }
+     VisibilityRange 3.5
+     m_iKeySlot 5
+    }
+    GC_SG_DHDEngageUserAction "{6E53473100000827}" {
+     ParentContextList {
+      "console_engage"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_DHDCycleTargetUserAction "{6E53473100000828}" {
+     ParentContextList {
+      "console_target"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_DHDClearUserAction "{6E53473100000829}" {
+     ParentContextList {
+      "console_target"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_ToggleIrisUserAction "{6E53473100000646}" {
+     ParentContextList {
+      "console_iris"
+     }
+     VisibilityRange 3.5
+    }
+   }
+  }
+ }
+}
