@@ -1,0 +1,13 @@
+GenericEntity : "{6B2A2CDB0317492F}Prefabs/Characters/Uniforms/SGC/Jacket_US_M65_SG6_wear.et" {
+ ID "62F4D004338C9BB3"
+ components {
+  MeshObject "{6B51A92C2D2419BA}" {
+   Materials {
+    MaterialAssignClass "{6DFECF32BBDE16CE}" {
+     SourceMaterial "Jacket_BDU_M81"
+     AssignedMaterial "{601B684A1343E08B}Assets/Characters/Uniforms/Jacket_M65_SGC/Data/Jacket_M65_SG7.emat"
+    }
+   }
+  }
+ }
+}
