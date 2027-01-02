@@ -7,7 +7,10 @@ SCR_ChimeraCharacter : "{6E53473100002301}Prefabs/Characters/Factions/OPFOR/GC_S
    }
   }
   CharacterWeaponSlotComponent "{520EA1D2F659CFAB}" {
-   WeaponTemplate "{1652ED3F0FA5B007}Prefabs/Weapons/Rifles/AK74M/Rifle_AK74M_b10m_b19n_b33.et"
+   WeaponTemplate "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et"
+  }
+  CharacterWeaponSlotComponent "{520EA1D2F659CFDC}" {
+   WeaponTemplate "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et"
   }
   BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
    Slots {
@@ -24,16 +27,16 @@ SCR_ChimeraCharacter : "{6E53473100002301}Prefabs/Characters/Factions/OPFOR/GC_S
   }
   SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
    InitialInventoryItems {
-    ItemsInitConfigurationItem "6E53473100000301" {
+    ItemsInitConfigurationItem "6E53473100002302" {
      TargetStorage "Pants/crye_pants_black.et"
      PrefabsToSpawn {
-      "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et"
+      "{C3F1FA1E2EC2B345}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_USSR_01.et" "{C3F1FA1E2EC2B345}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_USSR_01.et"
      }
     }
-    ItemsInitConfigurationItem "6E53473100000302" {
+    ItemsInitConfigurationItem "6E53473100003001" {
      TargetStorage "Back/Backpack_511_rush12_od.et"
      PrefabsToSpawn {
-      "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{E5912E45754CD421}Prefabs/Weapons/Magazines/Magazine_545x39_AK_30rnd_Tracer.et" "{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et" "{77EAE5E07DC4678A}Prefabs/Weapons/Grenades/Smoke_RDG2.et" "{327103CB218E7CA1}Prefabs/Weapons/Flares/Flare_RSP30_white.et"
+      "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" "{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et" "{77EAE5E07DC4678A}Prefabs/Weapons/Grenades/Smoke_RDG2.et" "{327103CB218E7CA1}Prefabs/Weapons/Flares/Flare_RSP30_white.et"
      }
     }
    }

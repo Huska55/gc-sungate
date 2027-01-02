@@ -1,0 +1,39 @@
+GenericEntity : "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et" {
+ ID "CA6BE4D6BB2D1077"
+ components {
+  InventoryMagazineComponent "{51EED12B803954CC}" {
+   Attributes SCR_ItemAttributeCollection "{51EED12B86960275}" {
+    ItemDisplayName UIInfo "{51FEE38527BFEA5B}" {
+     Name "Pulse Disruptor Power Cell"
+     Description "High-voltage capacitive cell powering the Arc Stun Pulse Disruptor (14 discharges)."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{6E53473100003061}" {
+     Weight 0.20
+     SizeSetupStrategy Manual
+     ItemDimensions 2 2 5
+     ItemVolume 50
+     RestingUP Up
+    }
+   }
+   WbPlacementFromAttributes 0
+   WeightPerAmmo 0.001
+  }
+  MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   MagazineWell GC_SG_MagazineWellPulse "{6E53473100003062}" {
+   }
+   UIInfo MagazineUIInfo "{57126733AA401586}" {
+    Name "Pulse Disruptor Cell"
+    m_sAmmoCaliber "Arc Cell"
+    m_eAmmoTypeFlags Ball
+   }
+   MaxAmmo 14
+   AmmoConfig "{6E53473100003001}Configs/Weapons/Sungate/Ammo_GC_SG_Pulse.conf"
+   AmmoMapping {
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   }
+  }
+  MeshObject "{CA6BE4D6A23F8EF0}" {
+   Object "{FF68B39A884D7EA9}Assets/Props/Sungate/SG_EnergyCell_Blue.xob"
+  }
+ }
+}

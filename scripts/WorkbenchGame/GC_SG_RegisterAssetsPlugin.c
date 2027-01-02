@@ -53,7 +53,13 @@ class GC_SG_RegisterAssetsPlugin : WorkbenchPlugin
 			"Assets/Props/Sungate/SG_SecurityPanel.txo",
 			"Assets/Props/Sungate/SG_Dominion_Obelisk.txo",
 			"Assets/Props/Sungate/SG_Dominion_Brazier.txo",
-			"Assets/Props/Sungate/SG_Dominion_Banner.txo"
+			"Assets/Props/Sungate/SG_Dominion_Banner.txo",
+			"Assets/Props/Sungate/SG_PulseBolt.txo",
+			"Assets/Props/Sungate/SG_LanceBolt.txo",
+			"Assets/Props/Sungate/SG_PulseDisruptor_Shell.txo",
+			"Assets/Props/Sungate/SG_EnergyLance_Shell.txo",
+			"Assets/Props/Sungate/SG_EnergyCell_Blue.txo",
+			"Assets/Props/Sungate/SG_EnergyCell_Gold.txo"
 		};
 
 		Print(string.Format("GC_SG_BuildAssets: Rebuilding %1 resources for PC...", buildPaths.Count()));

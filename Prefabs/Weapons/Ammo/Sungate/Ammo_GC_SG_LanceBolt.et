@@ -1,0 +1,23 @@
+TracerProjectile : "{67FED88E5085F63F}Prefabs/Weapons/Core/Ammo_Bullet_Base.et" {
+ ID "DA5C6308000CDEF2"
+ components {
+  ShellMoveComponent "{851AA4A2AE0A5691}" {
+   ProjectileEffects {
+    ProjectileDamage "{5168BBF3DBD79134}" {
+     DamageValue 85
+    }
+   }
+   InitSpeed 300
+   Mass 0.018
+   AirDrag 0.000004
+   Diameter 20.0
+   PenetrationDepth 5.0
+   PenetrationDensity 4.0
+   PenetrationSpeed 250.0
+  }
+  GC_SG_EnergyProjectileComponent "{6E53473100003052}" {
+   m_eEnergyType 1
+  }
+ }
+ ProjectileModel "{68255D81AC4B02BF}Assets/Props/Sungate/SG_LanceBolt.xob"
+}

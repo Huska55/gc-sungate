@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "6E53473100003032"
+ components {
+  MeshObject "{6E53473100003073}" {
+   Object "{C506B635481ECA26}Assets/Props/Sungate/SG_EnergyLance_Shell.xob"
+  }
+  Hierarchy "{6E53473100003074}" {
+  }
+ }
+}

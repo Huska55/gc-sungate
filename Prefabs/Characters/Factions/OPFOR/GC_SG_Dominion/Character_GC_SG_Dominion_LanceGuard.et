@@ -1,0 +1,42 @@
+SCR_ChimeraCharacter : "{6E53473100002301}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_Base.et" {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_EditableCharacterComponent "{520EA1D2F659C85C}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Dominion Lance Guard"
+   }
+  }
+  CharacterWeaponSlotComponent "{520EA1D2F659CFAB}" {
+   WeaponTemplate "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et"
+  }
+  BaseLoadoutManagerComponent "{520EA1D2DB11821E}" {
+   Slots {
+    LoadoutSlotInfo Hat {
+     Prefab "{08320F2530D6F608}Prefabs/Characters/HeadGear/Helmet_LShZ/variants/Helmet_LShZ_HC_3M_black_SOBR.et"
+    }
+    LoadoutSlotInfo Vest {
+     Prefab "{0684998C1B890BEC}Prefabs/Characters/Vests/Vest_SovietHarness/Variants/Vest_SovietHarness_AR_Black.et"
+    }
+    LoadoutSlotInfo Back {
+     Prefab "{99B347D92F16A6D3}Prefabs/Items/Equipment/Backpacks/backpack_511_rush12/Backpack_511_rush12_od.et"
+    }
+   }
+  }
+  SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
+   InitialInventoryItems {
+    ItemsInitConfigurationItem "6E53473100002302" {
+     TargetStorage "Pants/crye_pants_black.et"
+     PrefabsToSpawn {
+      "{C3F1FA1E2EC2B345}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_USSR_01.et" "{C3F1FA1E2EC2B345}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_USSR_01.et"
+     }
+    }
+    ItemsInitConfigurationItem "6E53473100003001" {
+     TargetStorage "Back/Backpack_511_rush12_od.et"
+     PrefabsToSpawn {
+      "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" "{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et" "{77EAE5E07DC4678A}Prefabs/Weapons/Grenades/Smoke_RDG2.et"
+     }
+    }
+   }
+  }
+ }
+}

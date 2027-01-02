@@ -236,6 +236,101 @@ AudioClass {
    outState 1035
    outStatePort 79879
   }
+  SoundClass {
+   id 15010
+   name "SOUND_SG_PULSE_FIRE"
+   version 5
+   tl 0 1400
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20010
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15011
+   name "SOUND_SG_PULSE_HIT"
+   version 5
+   tl 0 1540
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20011
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15012
+   name "SOUND_SG_PULSE_KILL"
+   version 5
+   tl 0 1680
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20012
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15013
+   name "SOUND_SG_LANCE_FIRE"
+   version 5
+   tl 0 1820
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20013
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
+  SoundClass {
+   id 15014
+   name "SOUND_SG_LANCE_IMPACT"
+   version 5
+   tl 0 1960
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20014
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
  }
  mixers {
   MixerClass {
@@ -278,6 +373,34 @@ AudioClass {
       }
       ConnectionClass connection {
        id 15007
+       port 65
+      }
+      ConnectionClass connection {
+       id 15008
+       port 65
+      }
+      ConnectionClass connection {
+       id 15009
+       port 65
+      }
+      ConnectionClass connection {
+       id 15010
+       port 65
+      }
+      ConnectionClass connection {
+       id 15011
+       port 65
+      }
+      ConnectionClass connection {
+       id 15012
+       port 65
+      }
+      ConnectionClass connection {
+       id 15013
+       port 65
+      }
+      ConnectionClass connection {
+       id 15014
        port 65
       }
      }
@@ -820,6 +943,241 @@ AudioClass {
     7 0
    }
   }
+  ShaderClass {
+   id 20010
+   name "SOUND_SG_PULSE_FIRE Shader"
+   version 5
+   tl -240 1400
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18030
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20011
+   name "SOUND_SG_PULSE_HIT Shader"
+   version 5
+   tl -240 1540
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18031
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20012
+   name "SOUND_SG_PULSE_KILL Shader"
+   version 5
+   tl -240 1680
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18032
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20013
+   name "SOUND_SG_LANCE_FIRE Shader"
+   version 5
+   tl -240 1820
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18033
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20014
+   name "SOUND_SG_LANCE_IMPACT Shader"
+   version 5
+   tl -240 1960
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30740
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18034
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
  }
  amplitudes {
   AmplitudeClass : "{0D21136AFB782262}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-16LUFS_to_-15LUFS.conf" {
@@ -1199,6 +1557,81 @@ AudioClass {
     }
    }
   }
+  BankLocalClass {
+   id 18030
+   name "SOUND_SG_PULSE_FIRE Bank"
+   version 7
+   tl -460 1400
+   Volume 0
+   "Volume variance" 0.25
+   Pitch 0
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{F502A4CC97EA5D53}Sounds/Sungate/Samples/SG_PulseFire.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18031
+   name "SOUND_SG_PULSE_HIT Bank"
+   version 7
+   tl -460 1540
+   Volume 0
+   "Volume variance" 0.25
+   Pitch 0
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{DDCA9AD0800AAB63}Sounds/Sungate/Samples/SG_PulseHit.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18032
+   name "SOUND_SG_PULSE_KILL Bank"
+   version 7
+   tl -460 1680
+   Volume 2
+   "Volume variance" 0.25
+   Pitch 0
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{12CB8751F4FFDE98}Sounds/Sungate/Samples/SG_PulseKill.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18033
+   name "SOUND_SG_LANCE_FIRE Bank"
+   version 7
+   tl -460 1820
+   Volume 2
+   "Volume variance" 0.25
+   Pitch 0
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{CD335B2638A53FE1}Sounds/Sungate/Samples/SG_LanceFire.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18034
+   name "SOUND_SG_LANCE_IMPACT Bank"
+   version 7
+   tl -460 1960
+   Volume 2
+   "Volume variance" 0.25
+   Pitch 0
+   "Pitch variance" 0.25
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{3CF3A661552BEE06}Sounds/Sungate/Samples/SG_LanceImpact.wav"
+    }
+   }
+  }
  }
  spatialities {
   SpatialityClass {
@@ -1257,6 +1690,26 @@ AudioClass {
       }
       ConnectionClass connection {
        id 15009
+       port 5
+      }
+      ConnectionClass connection {
+       id 15010
+       port 5
+      }
+      ConnectionClass connection {
+       id 15011
+       port 5
+      }
+      ConnectionClass connection {
+       id 15012
+       port 5
+      }
+      ConnectionClass connection {
+       id 15013
+       port 5
+      }
+      ConnectionClass connection {
+       id 15014
        port 5
       }
      }

@@ -1,0 +1,23 @@
+TracerProjectile : "{67FED88E5085F63F}Prefabs/Weapons/Core/Ammo_Bullet_Base.et" {
+ ID "DA5C6308000CDEF2"
+ components {
+  ShellMoveComponent "{851AA4A2AE0A5691}" {
+   ProjectileEffects {
+    ProjectileDamage "{5168BBF3DBD79134}" {
+     DamageValue 6
+    }
+   }
+   InitSpeed 240
+   Mass 0.004
+   AirDrag 0.000005
+   Diameter 12.0
+   PenetrationDepth 2.0
+   PenetrationDensity 1.0
+   PenetrationSpeed 100.0
+  }
+  GC_SG_EnergyProjectileComponent "{6E53473100003051}" {
+   m_eEnergyType 0
+  }
+ }
+ ProjectileModel "{5014A26B0304600D}Assets/Props/Sungate/SG_PulseBolt.xob"
+}

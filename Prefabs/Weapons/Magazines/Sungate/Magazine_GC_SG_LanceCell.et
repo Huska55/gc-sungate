@@ -1,0 +1,39 @@
+GenericEntity : "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et" {
+ ID "CA6BE4D6BB2D1077"
+ components {
+  InventoryMagazineComponent "{51EED12B803954CC}" {
+   Attributes SCR_ItemAttributeCollection "{51EED12B86960275}" {
+    ItemDisplayName UIInfo "{51FEE38527BFEA5B}" {
+     Name "Heavy Energy Lance Core"
+     Description "Compressed plasma power core for the Dominion Heavy Energy Lance (24 discharges)."
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{6E53473100003063}" {
+     Weight 0.72
+     SizeSetupStrategy Manual
+     ItemDimensions 3 2 8
+     ItemVolume 120
+     RestingUP Up
+    }
+   }
+   WbPlacementFromAttributes 0
+   WeightPerAmmo 0.002
+  }
+  MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   MagazineWell GC_SG_MagazineWellLance "{6E53473100003064}" {
+   }
+   UIInfo MagazineUIInfo "{57126733AA401586}" {
+    Name "Energy Lance Core"
+    m_sAmmoCaliber "Plasma Core"
+    m_eAmmoTypeFlags AP
+   }
+   MaxAmmo 24
+   AmmoConfig "{6E53473100003002}Configs/Weapons/Sungate/Ammo_GC_SG_Lance.conf"
+   AmmoMapping {
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   }
+  }
+  MeshObject "{CA6BE4D6A23F8EF0}" {
+   Object "{91E663DB2196754F}Assets/Props/Sungate/SG_EnergyCell_Gold.xob"
+  }
+ }
+}

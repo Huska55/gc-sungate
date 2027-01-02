@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "6E53473100003031"
+ components {
+  MeshObject "{6E53473100003071}" {
+   Object "{CE9E6CCE89D1158B}Assets/Props/Sungate/SG_PulseDisruptor_Shell.xob"
+  }
+  Hierarchy "{6E53473100003072}" {
+  }
+ }
+}

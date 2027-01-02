@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6E53473100003001}Configs/Weapons/Sungate/Ammo_GC_SG_Pulse.conf"
+ Configurations {
+  ConfigResourceClass PC {
+  }
+  ConfigResourceClass XBOX_ONE : PC {
+  }
+  ConfigResourceClass XBOX_SERIES : PC {
+  }
+  ConfigResourceClass PS4 : PC {
+  }
+  ConfigResourceClass PS5 : PC {
+  }
+  ConfigResourceClass HEADLESS : PC {
+  }
+ }
+}
