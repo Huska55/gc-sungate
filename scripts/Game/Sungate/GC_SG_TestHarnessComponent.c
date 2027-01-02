@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "Test harness placed only in SungateTest world to verify ROC bunker, hallways, assembly room, random map-wide off-world gate placement, dialing, UI, vortex eruption, alignment, transit overlay, exit facing, and shutdown.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "Test harness placed only in SungateTest world to verify SGC bunker, hallways, assembly room, random map-wide off-world gate placement, dialing, UI, vortex eruption, alignment, transit overlay, exit facing, and shutdown.")]
 class GC_SG_TestHarnessComponentClass : ScriptComponentClass
 {
 }
@@ -65,7 +65,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 			return;
 		}
 
-		Print("[SG_TEST] Scheduling expanded ROC + random map-wide Sungate verification sequence...");
+		Print("[SG_TEST] Scheduling expanded SGC + random map-wide Sungate verification sequence...");
 		GetGame().GetCallqueue().CallLater(Step1_SGCAndRandomGates, 2500, false);
 	}
 
@@ -117,9 +117,9 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void Focused_Step1_ConsoleView()
 	{
-		m_GateSGC = GC_SG_GateNetworkManager.FindGateByName("ROC Prime");
+		m_GateSGC = GC_SG_GateNetworkManager.FindGateByName("SGC Prime");
 		m_GateDest = GC_SG_GateNetworkManager.FindGateByName("R3V-880 Airfield");
-		m_ConsoleSGC = GC_SG_DHDComponent.FindDHDForGate("ROC Prime");
+		m_ConsoleSGC = GC_SG_DHDComponent.FindDHDForGate("SGC Prime");
 		IEntity rampConsoleEnt = GetGame().GetWorld().FindEntityByName("SG_SGC_Console_Ramp");
 		if (rampConsoleEnt)
 			m_ConsoleSGC = GC_SG_DHDComponent.Cast(rampConsoleEnt.FindComponent(GC_SG_DHDComponent));
@@ -130,7 +130,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 			return;
 
 		// Check operator loadout inventory is populated (no empty 0-mag spawns!)
-		IEntity sgChar = GetGame().GetWorld().FindEntityByName("SG_Showcase_RG1_TL");
+		IEntity sgChar = GetGame().GetWorld().FindEntityByName("SG_Showcase_SG1_TL");
 		if (sgChar)
 		{
 			InventoryStorageManagerComponent invMgr = InventoryStorageManagerComponent.Cast(sgChar.FindComponent(InventoryStorageManagerComponent));
@@ -143,7 +143,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 			}
 		}
 
-		// Stand in front of ROC Ramp Console, trigger on-screen Hint HUD, press first 3 keys
+		// Stand in front of SGC Ramp Console, trigger on-screen Hint HUD, press first 3 keys
 		MovePlayerFacingEntity(m_ConsoleSGC.GetOwner(), 1.65, 0.0, 0.05);
 		m_ConsoleSGC.NotifyLocalPlayerInspecting();
 		m_ConsoleSGC.ServerPressKeySlot(m_ConsoleSGC.GetKeySlotForSequenceStep(0), -1);
@@ -169,7 +169,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 		m_ConsoleSGC.ServerEngageDial(-1);
 		AssertCheck("ConsoleStartedDialing", m_GateSGC.GetGateState() == GC_SG_EGateState.DIALING);
 
-		// Move player to clear gateroom view looking straight at ROC Prime ring & top Chevron_0
+		// Move player to clear gateroom view looking straight at SGC Prime ring & top Chevron_0
 		MoveLocalPlayerToSGC(Vector(0.0, 0.10, 4.0), 180.0);
 		m_iSpinCheckCount = 0;
 		m_fPrevSpinDelta = 0.0;
@@ -206,7 +206,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 
 		if (st == GC_SG_EGateState.OPEN_OUTGOING)
 		{
-			AssertCheck("ROCGateOpenedAfterSpin", locked == 7);
+			AssertCheck("SGCGateOpenedAfterSpin", locked == 7);
 			Print("[SG_TEST] PHASE_OPEN_GATE_READY");
 			GetGame().GetCallqueue().CallLater(Focused_Step3_TransitAndCheckWeapon, 1500, false);
 			return;
@@ -287,7 +287,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 		string targetAddr;
 		array<int> glyphs = {};
 		m_DHDOffworld.GetCurrentTargetInfo(targetName, targetAddr, glyphs);
-		AssertCheck("OffworldDHDDefaultsToROCPrime", targetName == "ROC Prime", string.Format("(target=%1 addr=%2)", targetName, targetAddr));
+		AssertCheck("OffworldDHDDefaultsToSGCPrime", targetName == "SGC Prime", string.Format("(target=%1 addr=%2)", targetName, targetAddr));
 
 		m_DHDOffworld.ServerPressKeySlot(m_DHDOffworld.GetKeySlotForSequenceStep(0), -1);
 		m_DHDOffworld.ServerPressKeySlot(m_DHDOffworld.GetKeySlotForSequenceStep(1), -1);
@@ -519,7 +519,7 @@ class GC_SG_TestHarnessComponent : ScriptComponent
 		GC_SG_GateNetworkManager.GetAllGates(gates, false, null);
 		AssertCheck("RegistryCount", gates.Count() >= 6, string.Format("(count=%1)", gates.Count()));
 
-		m_GateSGC = GC_SG_GateNetworkManager.FindGateByName("ROC Prime");
+		m_GateSGC = GC_SG_GateNetworkManager.FindGateByName("SGC Prime");
 		AssertCheck("FindSGC", m_GateSGC != null);
 
 		m_aOffworldGates.Clear();

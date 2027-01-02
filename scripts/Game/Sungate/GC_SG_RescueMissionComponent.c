@@ -18,7 +18,7 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 	[Attribute("SUNGATE OP: GRANITE RECOVERY", UIWidgets.EditBox, "Title displayed on mission objective hints.")]
 	protected string m_sMissionTitle;
 
-	[Attribute("ROC Prime", UIWidgets.EditBox, "Name of the home base Sungate.")]
+	[Attribute("SGC Prime", UIWidgets.EditBox, "Name of the home base Sungate.")]
 	protected string m_sHomeGateName;
 
 	[Attribute("R3V-880 Valley Clearing", UIWidgets.EditBox, "Name of the primary off-world insertion Sungate.")]
@@ -27,10 +27,10 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 	[Attribute("R4M-630 Coastal Ridge", UIWidgets.EditBox, "Name of the secondary off-world flanking Sungate.")]
 	protected string m_sSecondaryOffworldGate;
 
-	[Attribute("RG-5", UIWidgets.EditBox, "Callsign of the captured recon team.")]
+	[Attribute("SG-5", UIWidgets.EditBox, "Callsign of the captured recon team.")]
 	protected string m_sCapturedTeamLabel;
 
-	[Attribute("0", UIWidgets.CheckBox, "Require recovering RG-5 telemetry intel before the main holding pen breach phase.")]
+	[Attribute("0", UIWidgets.CheckBox, "Require recovering SG-5 telemetry intel before the main holding pen breach phase.")]
 	protected bool m_bRequireIntel;
 
 	[Attribute("temple ruins (~250 m from R3V-880)", UIWidgets.EditBox, "Briefing description for the intel site location.")]
@@ -39,19 +39,19 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 	[Attribute("hostile outpost (~490 m SSW of R3V-880)", UIWidgets.EditBox, "Briefing description for the captive holding pen location.")]
 	protected string m_sCaptiveLocationHint;
 
-	[Attribute("RG5_Captive_1", UIWidgets.EditBox, "Entity name of captive operator 1.")]
+	[Attribute("SG5_Captive_1", UIWidgets.EditBox, "Entity name of captive operator 1.")]
 	protected string m_sCaptive1;
 
-	[Attribute("RG5_Captive_2", UIWidgets.EditBox, "Entity name of captive operator 2.")]
+	[Attribute("SG5_Captive_2", UIWidgets.EditBox, "Entity name of captive operator 2.")]
 	protected string m_sCaptive2;
 
-	[Attribute("RG5_Captive_3", UIWidgets.EditBox, "Entity name of captive operator 3.")]
+	[Attribute("SG5_Captive_3", UIWidgets.EditBox, "Entity name of captive operator 3.")]
 	protected string m_sCaptive3;
 
-	[Attribute("RG5_Captive_4", UIWidgets.EditBox, "Entity name of captive operator 4.")]
+	[Attribute("SG5_Captive_4", UIWidgets.EditBox, "Entity name of captive operator 4.")]
 	protected string m_sCaptive4;
 
-	[Attribute("1", UIWidgets.Slider, "Unique players required to extract through ROC Prime to complete the op (raise for full COOP).", "1 38 1")]
+	[Attribute("1", UIWidgets.Slider, "Unique players required to extract through SGC Prime to complete the op (raise for full COOP).", "1 38 1")]
 	protected int m_iRequiredExtractCount;
 
 	[RplProp(onRplName: "OnPhaseChanged")]
@@ -197,7 +197,7 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 
 		m_aCaptives.Insert(ent);
 
-		// Keep captive RG-5 operators safe & non-combatant until secured by players.
+		// Keep captive SG-5 operators safe & non-combatant until secured by players.
 		AIControlComponent aiCtrl = AIControlComponent.Cast(ent.FindComponent(AIControlComponent));
 		if (aiCtrl)
 			aiCtrl.DeactivateAI();
@@ -238,7 +238,7 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 			if (m_aExtractedPlayers.Count() >= required)
 			{
 				SetPhase(GC_SG_ERescuePhase.COMPLETE);
-				NotifyLobbyFlag("rg5_extracted");
+				NotifyLobbyFlag("sg5_extracted");
 				Print(string.Format("[GC_SG_RescueMission] Player %1 extracted (%2/%3) to %4 -> COMPLETE", playerId, m_aExtractedPlayers.Count(), required, destName), LogLevel.NORMAL);
 			}
 			else
@@ -290,7 +290,7 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 		}
 
 		SetPhase(GC_SG_ERescuePhase.EXTRACT);
-		NotifyLobbyFlag("rg5_secured");
+		NotifyLobbyFlag("sg5_secured");
 		Print(string.Format("[GC_SG_RescueMission] %1 secured -> EXTRACT phase", m_sCapturedTeamLabel), LogLevel.NORMAL);
 	}
 
@@ -355,7 +355,7 @@ class GC_SG_RescueMissionComponent : ScriptComponent
 	}
 }
 
-//! UserAction on RG-5's lost telemetry case to advance from RECON_INTEL to LOCATE_AND_SECURE.
+//! UserAction on SG-5's lost telemetry case to advance from RECON_INTEL to LOCATE_AND_SECURE.
 class GC_SG_RecoverIntelAction : ScriptedUserAction
 {
 	//------------------------------------------------------------------------------------------------
@@ -389,7 +389,7 @@ class GC_SG_RecoverIntelAction : ScriptedUserAction
 	override bool GetActionNameScript(out string outName)
 	{
 		GC_SG_RescueMissionComponent mission = GC_SG_RescueMissionComponent.GetInstance();
-		string label = "RG-5";
+		string label = "SG-5";
 		if (mission && !mission.GetCapturedTeamLabel().IsEmpty())
 			label = mission.GetCapturedTeamLabel();
 
@@ -404,7 +404,7 @@ class GC_SG_RecoverIntelAction : ScriptedUserAction
 	}
 }
 
-//! UserAction on the RG-5 comms pack / rescue beacon to secure the captured team and trigger Extraction.
+//! UserAction on the SG-5 comms pack / rescue beacon to secure the captured team and trigger Extraction.
 class GC_SG_RescueTeamAction : ScriptedUserAction
 {
 	//------------------------------------------------------------------------------------------------
@@ -438,7 +438,7 @@ class GC_SG_RescueTeamAction : ScriptedUserAction
 	override bool GetActionNameScript(out string outName)
 	{
 		GC_SG_RescueMissionComponent mission = GC_SG_RescueMissionComponent.GetInstance();
-		string label = "RG-5";
+		string label = "SG-5";
 		if (mission && !mission.GetCapturedTeamLabel().IsEmpty())
 			label = mission.GetCapturedTeamLabel();
 

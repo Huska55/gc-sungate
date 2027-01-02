@@ -98,7 +98,7 @@ FrameWidgetClass {
          VerticalAlign 1
         }
  Color 0.95 0.96 0.98 1
- Text "SUNGATE  /  ROC PRIME"
+ Text "SUNGATE  /  SGC PRIME"
  "Font Size" 22
  "Min Font Size" 20
  "Ignore Cursor" 1

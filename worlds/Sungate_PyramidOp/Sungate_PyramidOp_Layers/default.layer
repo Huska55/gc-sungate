@@ -23,21 +23,21 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
      m_sName "intel_recovered"
     }
     GC_MissionFlag "{6E53473100004131}" {
-     m_sName "rg5_secured"
+     m_sName "sg5_secured"
     }
     GC_MissionFlag "{6E53473100004132}" {
-     m_sName "rg5_extracted"
+     m_sName "sg5_extracted"
     }
    }
    m_aMissionEvents + {
     GC_Event "{6E53473100004140}" {
-     m_sName "BLUFOR Victory - RG-5 Extracted"
+     m_sName "BLUFOR Victory - SG-5 Extracted"
      m_aConditions {
       GC_GameModeStateCondition "{6E53473100004141}" {
        m_eGameModeState 1
       }
       GC_MissionFlagCondition "{6E53473100004142}" {
-       m_sFlagName "rg5_extracted"
+       m_sFlagName "sg5_extracted"
       }
      }
      m_aActions {
@@ -46,7 +46,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
        m_aWinningFactions {
         "US"
        }
-       m_sMessage "RG-5 has been recovered and extracted to Granite Peak Complex."
+       m_sMessage "SG-5 has been recovered and extracted to Granite Peak Complex."
       }
      }
     }
@@ -90,7 +90,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
        m_aWinningFactions {
         "USSR"
        }
-       m_sMessage "The 45-minute extraction window expired before RG-5 returned home."
+       m_sMessage "The 45-minute extraction window expired before SG-5 returned home."
       }
      }
     }
@@ -99,13 +99,13 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004180}" {
      m_iOrder 0
      m_sTitle "Summary"
-     m_sContent "Recon team RG-5 went missing on desert world R3V-880 near ancient pyramid ruins. Deploy from Granite Peak Complex through the Sungate to recover their telemetry, rescue the captured team, and extract back home."
+     m_sContent "Recon team SG-5 went missing on desert world R3V-880 near ancient pyramid ruins. Deploy from Granite Peak Complex through the Sungate to recover their telemetry, rescue the captured team, and extract back home."
      m_eAudience 1
     }
     GC_Briefing "{6E53473100004181}" {
      m_iOrder 1
      m_sTitle "Situation"
-     m_sContent "It is 17:15 under clear skies transitioning into desert twilight on world R3V-880. Six hours ago, RG-5 ceased scheduled check-ins near an ancient pyramid plateau. A brief distress ping originated from the ruined outer temple before going dark."
+     m_sContent "It is 17:15 under clear skies transitioning into desert twilight on world R3V-880. Six hours ago, SG-5 ceased scheduled check-ins near an ancient pyramid plateau. A brief distress ping originated from the ruined outer temple before going dark."
      m_aFactionKeys {
       "US"
      }
@@ -121,7 +121,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004183}" {
      m_iOrder 3
      m_sTitle "Friendly Forces"
-     m_sContent "Rift Operations Command task force of up to 38 personnel staging inside Granite Peak Complex (Level 28): four 4-man RG recon/assault teams (RG-1 through RG-4), Platoon HQ, Security Squad, Heavy Weapons & Demo Section, and Medevac Team. A quadcopter Recon Drone, controller, spare batteries, and Command Station are staged by the Embarkation Ramp and Control Room."
+     m_sContent "Sungate Command (SGC) task force of up to 38 personnel staging inside Granite Peak Complex (Level 28): four 4-man SG recon/assault teams (SG-1 through SG-4), Platoon HQ, Security Squad, Heavy Weapons & Demo Section, and Medevac Team. A quadcopter Recon Drone, controller, spare batteries, and Command Station are staged by the Embarkation Ramp and Control Room."
      m_aFactionKeys {
       "US"
      }
@@ -129,7 +129,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004184}" {
      m_iOrder 4
      m_sTitle "Mission"
-     m_sContent "<p>Deploy through ROC Prime (01-05-12-19-27-34) to <marker name=\"Marker_R3V880\">R3V-880 Great Pyramid LZ</marker> (26-06-14-31-11-29) or flank via <marker name=\"Marker_R4M630\">R4M-630 Western Temple</marker> (04-17-22-09-35-13). Recover RG-5's lost telemetry case at the <marker name=\"Marker_TempleIntel\">ruined outer temple</marker>, breach the holding pen beside the <marker name=\"Marker_GreatPyramid\">Great Pyramid</marker> to secure and rally RG-5, and extract back through an off-world Sungate to ROC Prime within 45 minutes.</p>"
+     m_sContent "<p>Deploy through SGC Prime (01-05-12-19-27-34) to <marker name=\"Marker_R3V880\">R3V-880 Great Pyramid LZ</marker> (26-06-14-31-11-29) or flank via <marker name=\"Marker_R4M630\">R4M-630 Western Temple</marker> (04-17-22-09-35-13). Recover SG-5's lost telemetry case at the <marker name=\"Marker_TempleIntel\">ruined outer temple</marker>, breach the holding pen beside the <marker name=\"Marker_GreatPyramid\">Great Pyramid</marker> to secure and rally SG-5, and extract back through an off-world Sungate to SGC Prime within 45 minutes.</p>"
      m_aFactionKeys {
       "US"
      }
@@ -137,7 +137,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004185}" {
      m_iOrder 5
      m_sTitle "Comsig"
-     m_sContent "Group nets (AN/PRC-152A Ch 1): RG-1 49.0 MHz, RG-2 50.0 MHz, RG-3 51.0 MHz, RG-4 52.0 MHz, ROC HQ 48.0 MHz, Security 53.0 MHz, Weapons 54.0 MHz, Medevac 55.0 MHz. Dialing codes: ROC Prime 01-05-12-19-27-34, R3V-880 26-06-14-31-11-29, R4M-630 04-17-22-09-35-13."
+     m_sContent "Group nets (AN/PRC-152A Ch 1): SG-1 49.0 MHz, SG-2 50.0 MHz, SG-3 51.0 MHz, SG-4 52.0 MHz, SGC HQ 48.0 MHz, Security 53.0 MHz, Weapons 54.0 MHz, Medevac 55.0 MHz. Dialing codes: SGC Prime 01-05-12-19-27-34, R3V-880 26-06-14-31-11-29, R4M-630 04-17-22-09-35-13."
      m_aFactionKeys {
       "US"
      }
@@ -145,7 +145,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004186}" {
      m_iOrder 10
      m_sTitle "Mission Notes"
-     m_sContent "Interact with the 3D buttons on the ROC Dialing Computer or off-world Ring Dialers (an on-screen address hint guides each symbol and target selection). Team leaders, 2ICs, the RG-1 Archaeologist, and Command staff carry Return Transponders: transmit your 4-digit return code (or silent duress code) through an open wormhole before crossing ROC Prime's Titanium Aperture Shield. The Control Room Security Panel seals the armored blast doors, sets alert klaxons, and houses the two-key self-destruct override. Interact with the telemetry case at the ruined temple and the comms pack inside the Great Pyramid holding pen to rally RG-5. Keep clear of the front of the Sungate during vortex eruption. To fly the Recon Drone before deployment, pick up the Drone Controller near the ramp (or use the Control Room Command Station), select Connect To Drone, and use Left Shift/Ctrl for altitude, WASD to fly, N for night sight, and Right Shift to re-enter camera."
+     m_sContent "Interact with the 3D buttons on the SGC Dialing Computer or off-world Ring Dialers (an on-screen address hint guides each symbol and target selection). Team leaders, 2ICs, the SG-1 Archaeologist, and Command staff carry Return Transponders: transmit your 4-digit return code (or silent duress code) through an open wormhole before crossing SGC Prime's Titanium Aperture Shield. The Control Room Security Panel seals the armored blast doors, sets alert klaxons, and houses the two-key self-destruct override. Interact with the telemetry case at the ruined temple and the comms pack inside the Great Pyramid holding pen to rally SG-5. Keep clear of the front of the Sungate during vortex eruption. To fly the Recon Drone before deployment, pick up the Drone Controller near the ramp (or use the Control Room Command Station), select Connect To Drone, and use Left Shift/Ctrl for altitude, WASD to fly, N for night sight, and Right Shift to re-enter camera."
      m_aFactionKeys {
       "US"
      }
@@ -165,23 +165,23 @@ GenericEntity GC_RescueMissionController {
   }
   GC_SG_RescueMissionComponent "{6E53473100004150}" {
    m_sMissionTitle "SUNGATE OP: PYRAMID RECOVERY"
-   m_sHomeGateName "ROC Prime"
+   m_sHomeGateName "SGC Prime"
    m_sPrimaryOffworldGate "R3V-880 Great Pyramid LZ"
    m_sSecondaryOffworldGate "R4M-630 Western Temple"
-   m_sCapturedTeamLabel "RG-5"
+   m_sCapturedTeamLabel "SG-5"
    m_bRequireIntel 1
    m_sIntelLocationHint "ruined outer temple (~180 m SE of R3V-880)"
    m_sCaptiveLocationHint "Great Pyramid holding pen (~215 m SE of the ruined temple)"
-   m_sCaptive1 "RG5_Captive_1"
-   m_sCaptive2 "RG5_Captive_2"
-   m_sCaptive3 "RG5_Captive_3"
-   m_sCaptive4 "RG5_Captive_4"
+   m_sCaptive1 "SG5_Captive_1"
+   m_sCaptive2 "SG5_Captive_2"
+   m_sCaptive3 "SG5_Captive_3"
+   m_sCaptive4 "SG5_Captive_4"
    m_iRequiredExtractCount 4
   }
  }
  coords 2620.0 167.60 1980.0
 }
-GC_SetupZoneEntity ROC_SetupZone : "{6A4D831C2E5079B3}Prefabs/Logic/Mission/SetupZone.et" {
+GC_SetupZoneEntity SGC_SetupZone : "{6A4D831C2E5079B3}Prefabs/Logic/Mission/SetupZone.et" {
  coords 2620.0 167.60 1980.0
  Points {
   ShapePoint "{6E53473100004190}" {
@@ -244,7 +244,7 @@ $grp GenericEntity : "{924D4B5FA0B24B22}Prefabs/Logic/Mission/MapMarker.et" {
     m_bWorldScale 1
     m_fSize 65
     m_Color 0 0.25 0.85 1
-    m_sDescription "ROC Level 28"
+    m_sDescription "SGC Level 28"
     m_aFactionKeys {
      "US"
     }
@@ -313,14 +313,14 @@ $grp GenericEntity : "{924D4B5FA0B24B22}Prefabs/Logic/Mission/MapMarker.et" {
   coords 2075.0 166.81 1525.0
  }
 }
-GenericEntity ROC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
+GenericEntity SGC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
  coords 2620.0 167.60 1980.0
  angles 0 0 0
 }
-GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
+GenericEntity SGC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
  components {
   GC_SG_SungateComponent "{6E53473100000426}" {
-   m_sGateName "ROC Prime"
+   m_sGateName "SGC Prime"
    m_sGateAddress "01-05-12-19-27-34"
    m_iPointOfOrigin 0
    m_bDiscoverableInDirectory 1
@@ -330,85 +330,85 @@ GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Su
  coords 2620.0 167.60 1970.8
  angles 0 0 0
 }
-GenericEntity ROC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+GenericEntity SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 2620.0 171.20 1990.2
  angles 0 180 0
 }
-GenericEntity ROC_SecurityPanel : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
+GenericEntity SGC_SecurityPanel : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
  coords 2617.9 171.20 1990.2
  angles 0 180 0
 }
-GenericEntity ROC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+GenericEntity SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 2615.2 167.60 1976.5
  angles 0 100 0
 }
-GenericEntity ROC_MALP_ReconDrone : "{FDA92D590B9C633B}Prefabs/Drones/DJIBase/DJIBase.et" {
+GenericEntity SGC_MALP_ReconDrone : "{FDA92D590B9C633B}Prefabs/Drones/DJIBase/DJIBase.et" {
  coords 2622.6 167.73 1977.8
  angles 0 180 0
 }
-GenericEntity ROC_MALP_Controller : "{E2434ED1318D8476}Prefabs/Characters/Items/DroneController.et" {
+GenericEntity SGC_MALP_Controller : "{E2434ED1318D8476}Prefabs/Characters/Items/DroneController.et" {
  coords 2623.1 167.73 1978.5
  angles 0 90 0
 }
-GenericEntity ROC_MALP_Battery_1 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
+GenericEntity SGC_MALP_Battery_1 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
  coords 2623.5 167.73 1978.3
  angles 0 0 0
 }
-GenericEntity ROC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
+GenericEntity SGC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
  coords 2623.65 167.73 1978.3
  angles 0 45 0
 }
-GenericEntity ROC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
+GenericEntity SGC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
  coords 2618.2 171.25 1990.4
  angles 0 180 0
 }
-GenericEntity ROC_Armory_PulseDisruptor_1 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
+GenericEntity SGC_Armory_PulseDisruptor_1 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
  coords 2619.15 168.45 2006.35
  angles 0 40 90
 }
-GenericEntity ROC_Armory_PulseDisruptor_2 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
+GenericEntity SGC_Armory_PulseDisruptor_2 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
  coords 2620.85 168.45 2006.35
  angles 0 -40 90
 }
-GenericEntity ROC_Armory_PulseCell_1 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+GenericEntity SGC_Armory_PulseCell_1 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
  coords 2618.95 168.43 2006.75
  angles 0 0 0
 }
-GenericEntity ROC_Armory_PulseCell_2 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+GenericEntity SGC_Armory_PulseCell_2 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
  coords 2619.15 168.43 2006.75
  angles 0 25 0
 }
-GenericEntity ROC_Armory_PulseCell_3 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+GenericEntity SGC_Armory_PulseCell_3 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
  coords 2620.85 168.43 2006.75
  angles 0 -20 0
 }
-GenericEntity ROC_Armory_PulseCell_4 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+GenericEntity SGC_Armory_PulseCell_4 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
  coords 2621.05 168.43 2006.75
  angles 0 10 0
 }
-GenericEntity ROC_Armory_EnergyLance_1 : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
+GenericEntity SGC_Armory_EnergyLance_1 : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
  coords 2620.0 168.45 2007.05
  angles 0 90 90
 }
-GenericEntity ROC_Armory_LanceCell_1 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+GenericEntity SGC_Armory_LanceCell_1 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
  coords 2619.45 168.44 2006.20
  angles 0 15 0
 }
-GenericEntity ROC_Armory_LanceCell_2 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+GenericEntity SGC_Armory_LanceCell_2 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
  coords 2620.00 168.44 2006.20
  angles 0 0 0
 }
-GenericEntity ROC_Armory_LanceCell_3 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+GenericEntity SGC_Armory_LanceCell_3 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
  coords 2620.55 168.44 2006.20
  angles 0 -15 0
 }
@@ -421,7 +421,7 @@ SCR_AIGroup Playable_RG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group
  coords 2617.2 167.70 2001.5
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "RG-1"
+ m_sGC_ManualCallsign "SG-1"
  m_sGC_Description "Recon Team (Lead)"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "0"
@@ -444,7 +444,7 @@ SCR_AIGroup Playable_RG2 : "{6E53473100002102}Prefabs/Groups/BLUFOR/GC_SGC/Group
  coords 2618.8 167.70 2001.5
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "RG-2"
+ m_sGC_ManualCallsign "SG-2"
  m_sGC_Description "Recon Team"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "0"
@@ -467,7 +467,7 @@ SCR_AIGroup Playable_RG3 : "{6E53473100002103}Prefabs/Groups/BLUFOR/GC_SGC/Group
  coords 2621.2 167.70 2001.5
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "RG-3"
+ m_sGC_ManualCallsign "SG-3"
  m_sGC_Description "Assault Team"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "0"
@@ -490,7 +490,7 @@ SCR_AIGroup Playable_RG4 : "{6E53473100002104}Prefabs/Groups/BLUFOR/GC_SGC/Group
  coords 2622.8 167.70 2001.5
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "RG-4"
+ m_sGC_ManualCallsign "SG-4"
  m_sGC_Description "Recon Team"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "0"
@@ -513,7 +513,7 @@ SCR_AIGroup Playable_ROCHQ : "{6E53473100002105}Prefabs/Groups/BLUFOR/GC_SGC/Gro
  coords 2620.0 167.70 1999.2
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "ROC HQ"
+ m_sGC_ManualCallsign "SGC HQ"
  m_sGC_Description "Command & Gate Control"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "0"
@@ -536,7 +536,7 @@ SCR_AIGroup Playable_Security : "{6E53473100002106}Prefabs/Groups/BLUFOR/GC_SGC/
  coords 2614.0 167.70 2000.0
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "ROC Sec"
+ m_sGC_ManualCallsign "SGC Sec"
  m_sGC_Description "Security Squad"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "1"
@@ -559,7 +559,7 @@ SCR_AIGroup Playable_Weapons : "{6E53473100002107}Prefabs/Groups/BLUFOR/GC_SGC/G
  coords 2626.0 167.70 2000.0
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "ROC Wpns"
+ m_sGC_ManualCallsign "SGC Wpns"
  m_sGC_Description "Heavy Weapons & Demo"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "1"
@@ -582,7 +582,7 @@ SCR_AIGroup Playable_Medevac : "{6E53473100002108}Prefabs/Groups/BLUFOR/GC_SGC/G
  coords 2620.0 167.70 2004.5
  angles 0 180 0
  m_bPlayable 1
- m_sGC_ManualCallsign "ROC Med"
+ m_sGC_ManualCallsign "SGC Med"
  m_sGC_Description "Medevac Team"
  m_iGC_CallsignCompany "0"
  m_iGC_CallsignPlatoon "1"
@@ -638,7 +638,7 @@ GenericEntity Offworld_Dialer_R4M630 : "{6E53473100000411}Prefabs/Props/Sungate/
  coords 1249.0 160.00 1092.0
  angles 0 295 0
 }
-GenericEntity RG5_Intel_Telemetry_Case {
+GenericEntity SG5_Intel_Telemetry_Case {
  components {
   MeshObject "{6E53473100004160}" {
    Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
@@ -653,7 +653,7 @@ GenericEntity RG5_Intel_Telemetry_Case {
   ActionsManagerComponent "{6E53473100004163}" {
    ActionContexts {
     UserActionContext "{6E53473100004164}" {
-     ContextName "rg5_intel"
+     ContextName "sg5_intel"
      Position PointInfo "{6E53473100004165}" {
       Offset 0 0.65 0
      }
@@ -663,7 +663,7 @@ GenericEntity RG5_Intel_Telemetry_Case {
    additionalActions {
     GC_SG_RecoverIntelAction "{6E53473100004166}" {
      ParentContextList {
-      "rg5_intel"
+      "sg5_intel"
      }
      VisibilityRange 4.5
     }
@@ -697,7 +697,7 @@ GenericEntity Pyramid_Crate_2 : "{D07C2D4844753F76}Prefabs/Props/Military/Supply
  coords 2078.2 166.81 1527.5
  angles 0 -15 0
 }
-GenericEntity RG5_Rescue_Beacon {
+GenericEntity SG5_Rescue_Beacon {
  components {
   MeshObject "{6E53473100004170}" {
    Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
@@ -732,19 +732,19 @@ GenericEntity RG5_Rescue_Beacon {
  coords 2075.0 166.81 1525.0
  angles 0 0 0
 }
-SCR_ChimeraCharacter RG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+SCR_ChimeraCharacter SG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
  coords 2073.4 166.81 1524.2
  angles 0 90 0
 }
-SCR_ChimeraCharacter RG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+SCR_ChimeraCharacter SG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
  coords 2076.6 166.81 1524.2
  angles 0 -90 0
 }
-SCR_ChimeraCharacter RG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
+SCR_ChimeraCharacter SG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
  coords 2073.8 166.81 1522.8
  angles 0 35 0
 }
-SCR_ChimeraCharacter RG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
+SCR_ChimeraCharacter SG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
  coords 2076.2 166.81 1522.8
  angles 0 -35 0
 }

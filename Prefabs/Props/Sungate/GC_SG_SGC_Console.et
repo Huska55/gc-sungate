@@ -50,7 +50,7 @@ GenericEntity {
    }
   }
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
    m_fAutoLinkRadius 35
    m_bIsComputerConsole 1
    m_fKeyVisualScale 1.0

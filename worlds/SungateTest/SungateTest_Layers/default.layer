@@ -14,7 +14,7 @@ GenericEntity SG_SGC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC
 GenericEntity SG_Gate_SGC : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
  components {
   GC_SG_SungateComponent "{6E53473100000426}" {
-   m_sGateName "ROC Prime"
+   m_sGateName "SGC Prime"
    m_sGateAddress "01-05-12-19-27-34"
    m_iPointOfOrigin 0
    m_bDiscoverableInDirectory 1
@@ -26,7 +26,7 @@ GenericEntity SG_Gate_SGC : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sunga
 GenericEntity SG_SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 1280 42.85 2750.2
@@ -35,7 +35,7 @@ GenericEntity SG_SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/
 GenericEntity SG_SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 1284.8 39.25 2736.5
@@ -150,15 +150,15 @@ GenericEntity SG_Dialer_Thalassa : "{6E53473100000411}Prefabs/Props/Sungate/GC_S
  coords 2007.82 52.2666 3170.16
  angles 0 247.457 0
 }
-SCR_ChimeraCharacter SG_Showcase_RG1_TL : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+SCR_ChimeraCharacter SG_Showcase_SG1_TL : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
  coords 1277.6 39.35 2758.2
  angles 0 155 0
 }
-SCR_ChimeraCharacter SG_Showcase_RG1_2IC : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+SCR_ChimeraCharacter SG_Showcase_SG1_2IC : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
  coords 1278.9 39.35 2757.8
  angles 0 165 0
 }
-SCR_ChimeraCharacter SG_Showcase_RG3_TL : "{6E53473100002021}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_TL.et" {
+SCR_ChimeraCharacter SG_Showcase_SG3_TL : "{6E53473100002021}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG3_TL.et" {
  coords 1281.1 39.35 2757.8
  angles 0 195 0
 }

@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "3D interactable Ring Dialer (DHD) or ROC Dialing Computer linked to a nearby or named Sungate.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "3D interactable Ring Dialer (DHD) or SGC Dialing Computer linked to a nearby or named Sungate.")]
 class GC_SG_DHDComponentClass : ScriptComponentClass
 {
 }
@@ -12,7 +12,7 @@ class GC_SG_DHDComponent : ScriptComponent
 	[Attribute("35", UIWidgets.Slider, "Maximum auto-link distance (metres) when LinkedGateName is empty.", "5 150 1")]
 	protected float m_fAutoLinkRadius;
 
-	[Attribute("0", UIWidgets.CheckBox, "True for ROC Dialing Computers (full CW/CCW spin); false for off-world Ring Dialers (direct lock).")]
+	[Attribute("0", UIWidgets.CheckBox, "True for SGC Dialing Computers (full CW/CCW spin); false for off-world Ring Dialers (direct lock).")]
 	protected bool m_bIsComputerConsole;
 
 	[Attribute("0.32", UIWidgets.Slider, "Visual scale applied to attached 3D Key_0..5 button meshes.", "0.1 1.0 0.02")]
@@ -187,12 +187,12 @@ class GC_SG_DHDComponent : ScriptComponent
 		string homeName = gate.GetGateName();
 		for (int i = 0; i < names.Count(); i++)
 		{
-			if (homeName != "ROC Prime" && names[i] == "ROC Prime")
+			if (homeName != "SGC Prime" && names[i] == "SGC Prime")
 			{
 				preferred = i;
 				break;
 			}
-			if (homeName == "ROC Prime" && names[i].Contains("R3V-880"))
+			if (homeName == "SGC Prime" && names[i].Contains("R3V-880"))
 			{
 				preferred = i;
 				break;
@@ -652,7 +652,7 @@ class GC_SG_DHDComponent : ScriptComponent
 		{
 			string devType = "RING DIALER";
 			if (dhd.m_bIsComputerConsole)
-				devType = "ROC DIALING COMPUTER";
+				devType = "SGC DIALING COMPUTER";
 			s_wHintHeader.SetText(string.Format("%1 // %2", devType, gateName));
 		}
 

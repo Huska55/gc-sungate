@@ -5,7 +5,7 @@ enum GC_SG_EAlertLevel
 	RED_ALERT = 2
 }
 
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "Controls ROC bunker sliding armored blast doors, facility alert level, and two-key self-destruct sequence.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "Controls SGC bunker sliding armored blast doors, facility alert level, and two-key self-destruct sequence.")]
 class GC_SG_FacilitySecurityComponentClass : ScriptComponentClass
 {
 }

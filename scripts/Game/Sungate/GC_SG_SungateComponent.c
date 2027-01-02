@@ -329,7 +329,7 @@ class GC_SG_SungateComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Computes alternating CW (-1) / CCW (+1) spin delta matching authentic SG-1 inner ring choreography.
+	//! Computes alternating CW (-1) / CCW (+1) spin delta matching authentic Sungate inner ring choreography.
 	protected float ComputeAlternatingSpinDelta(float fromAngle, float targetAngle, int dialStep)
 	{
 		// Even steps (0,2,4,6) spin clockwise (-); odd steps (1,3,5) spin counter-clockwise (+).
@@ -380,7 +380,7 @@ class GC_SG_SungateComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Direct off-world Ring Dialer (DHD) activation: locks 7th chevron immediately without slow ROC spin.
+	//! Direct off-world Ring Dialer (DHD) activation: locks 7th chevron immediately without slow SGC spin.
 	bool ServerRequestQuickDHDDial(string address6, int requesterPlayerId = -1)
 	{
 		if (!Replication.IsServer())

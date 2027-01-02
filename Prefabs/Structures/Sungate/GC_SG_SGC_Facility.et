@@ -40,7 +40,7 @@ GenericEntity {
    m_fDetonationRadius 36
   }
   GC_SG_SGC_LightingComponent "{6E53473100000464}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  {

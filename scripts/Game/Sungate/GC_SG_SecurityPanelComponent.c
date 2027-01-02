@@ -6,7 +6,7 @@ class GC_SG_SecurityPanelComponentClass : ScriptComponentClass
 //! Drives 3D emissive indicator lamps on GC_SG_SecurityPanel.et for Lockdown, Alert Level, and Self-Destruct keys.
 class GC_SG_SecurityPanelComponent : ScriptComponent
 {
-	[Attribute("40", UIWidgets.Slider, "Max distance to auto-link the parent ROC FacilitySecurityComponent.", "5 100 1")]
+	[Attribute("40", UIWidgets.Slider, "Max distance to auto-link the parent SGC FacilitySecurityComponent.", "5 100 1")]
 	protected float m_fAutoLinkRadius;
 
 	protected GC_SG_FacilitySecurityComponent m_LinkedFacility;

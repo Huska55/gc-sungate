@@ -1,12 +1,12 @@
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "Carryable ROC Return Transponder storing a team callsign, valid return code, and duress code.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "Carryable SGC Return Transponder storing a team callsign, valid return code, and duress code.")]
 class GC_SG_TransponderItemComponentClass : ScriptComponentClass
 {
 }
 
-//! Carryable return transponder (issued to RG Team Leaders, 2ICs, Archaeologists, and Command staff).
+//! Carryable return transponder (issued to SG Team Leaders, 2ICs, Archaeologists, and Command staff).
 class GC_SG_TransponderItemComponent : ScriptComponent
 {
-	[Attribute("RG-1", UIWidgets.EditBox, "Callsign transmitted to ROC Prime Control Room.")]
+	[Attribute("SG-1", UIWidgets.EditBox, "Callsign transmitted to SGC Prime Control Room.")]
 	protected string m_sTeamCallsign;
 
 	[Attribute("4819", UIWidgets.EditBox, "Valid 4-digit return authorization code.")]
@@ -34,7 +34,7 @@ class GC_SG_TransponderItemComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Finds the first carried ROC Return Transponder inside a character's inventory.
+	//! Finds the first carried SGC Return Transponder inside a character's inventory.
 	static GC_SG_TransponderItemComponent FindOnCharacter(IEntity characterEnt)
 	{
 		if (!characterEnt)

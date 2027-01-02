@@ -35,26 +35,26 @@ GenericEntity GC_RescueMissionController {
    Enabled 1
   }
   GC_SG_RescueMissionComponent "{6E53473100004050}" {
-   m_sHomeGateName "ROC Prime"
+   m_sHomeGateName "SGC Prime"
    m_sPrimaryOffworldGate "R3V-880 Valley Clearing"
    m_sSecondaryOffworldGate "R4M-630 Coastal Ridge"
-   m_sCapturedTeamLabel "RG-5"
-   m_sCaptive1 "RG5_Captive_1"
-   m_sCaptive2 "RG5_Captive_2"
-   m_sCaptive3 "RG5_Captive_3"
-   m_sCaptive4 "RG5_Captive_4"
+   m_sCapturedTeamLabel "SG-5"
+   m_sCaptive1 "SG5_Captive_1"
+   m_sCaptive2 "SG5_Captive_2"
+   m_sCaptive3 "SG5_Captive_3"
+   m_sCaptive4 "SG5_Captive_4"
   }
  }
  coords 1280 39.25 2740
 }
-GenericEntity ROC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
+GenericEntity SGC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
  coords 1280 39.25 2740
  angles 0 0 0
 }
-GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
+GenericEntity SGC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
  components {
   GC_SG_SungateComponent "{6E53473100000426}" {
-   m_sGateName "ROC Prime"
+   m_sGateName "SGC Prime"
    m_sGateAddress "01-05-12-19-27-34"
    m_iPointOfOrigin 0
    m_bDiscoverableInDirectory 1
@@ -64,37 +64,37 @@ GenericEntity ROC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Su
  coords 1280 39.25 2730.8
  angles 0 0 0
 }
-GenericEntity ROC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+GenericEntity SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 1280 42.85 2750.2
  angles 0 180 0
 }
-GenericEntity ROC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+GenericEntity SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
  components {
   GC_SG_DHDComponent "{6E53473100000455}" {
-   m_sLinkedGateName "ROC Prime"
+   m_sLinkedGateName "SGC Prime"
   }
  }
  coords 1284.8 39.25 2736.5
  angles 0 260 0
 }
-SCR_SpawnPoint ROC_Spawn_US : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+SCR_SpawnPoint SGC_Spawn_US : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
  coords 1280 39.35 2761.0
  angles 0 180 0
 }
-SCR_ChimeraCharacter ROC_Ambient_Guard_W : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
+SCR_ChimeraCharacter SGC_Ambient_Guard_W : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
  coords 1274.2 39.30 2742.5
  angles 0 180 0
 }
-SCR_ChimeraCharacter ROC_Ambient_Guard_E : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
+SCR_ChimeraCharacter SGC_Ambient_Guard_E : "{6E53473100002034}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SF_Guard.et" {
  coords 1285.8 39.30 2742.5
  angles 0 180 0
 }
-SCR_ChimeraCharacter ROC_Ambient_GateTech : "{6E53473100002032}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_GateTech.et" {
+SCR_ChimeraCharacter SGC_Ambient_GateTech : "{6E53473100002032}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_GateTech.et" {
  coords 1278.5 42.90 2751.2
  angles 0 180 0
 }
@@ -164,7 +164,7 @@ GenericEntity Outpost_Crate_2 : "{D07C2D4844753F76}Prefabs/Props/Military/Supply
  coords 1859.7 40.34 2706.8
  angles 0 -15 0
 }
-GenericEntity RG5_Rescue_Beacon {
+GenericEntity SG5_Rescue_Beacon {
  components {
   MeshObject "{6E53473100004060}" {
    Object "{A5B131D626B3CFDB}Assets/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01_prop.xob"
@@ -199,19 +199,19 @@ GenericEntity RG5_Rescue_Beacon {
  coords 1856.5 40.34 2704.3
  angles 0 0 0
 }
-SCR_ChimeraCharacter RG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
+SCR_ChimeraCharacter SG5_Captive_1 : "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" {
  coords 1854.9 40.34 2703.5
  angles 0 90 0
 }
-SCR_ChimeraCharacter RG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
+SCR_ChimeraCharacter SG5_Captive_2 : "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" {
  coords 1858.1 40.34 2703.5
  angles 0 -90 0
 }
-SCR_ChimeraCharacter RG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
+SCR_ChimeraCharacter SG5_Captive_3 : "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" {
  coords 1855.3 40.34 2702.1
  angles 0 35 0
 }
-SCR_ChimeraCharacter RG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
+SCR_ChimeraCharacter SG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et" {
  coords 1857.7 40.34 2702.1
  angles 0 -35 0
 }

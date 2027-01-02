@@ -1,4 +1,4 @@
-//! Shared helpers for resolving the target Sungate and 3D Ring Dialer / ROC Computer component.
+//! Shared helpers for resolving the target Sungate and 3D Ring Dialer / SGC Computer component.
 class GC_SG_ActionHelper
 {
 	//------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ class GC_SG_ActionHelper
 	}
 }
 
-//! World-space 3D key button action on Ring Dialers (DHD) and ROC Dialing Computers.
+//! World-space 3D key button action on Ring Dialers (DHD) and SGC Dialing Computers.
 class GC_SG_DHDKeyUserAction : ScriptedUserAction
 {
 	[Attribute("0", UIWidgets.Slider, "Physical 3D key slot index (0-5) mapped to the selected destination's 6 glyphs.", "0 5 1")]
@@ -127,7 +127,7 @@ class GC_SG_DHDKeyUserAction : ScriptedUserAction
 	}
 }
 
-//! 3D Center Dome (Ring Dialer) or Red Execute Button (ROC Console) to engage dialing or close an active wormhole.
+//! 3D Center Dome (Ring Dialer) or Red Execute Button (SGC Console) to engage dialing or close an active wormhole.
 class GC_SG_DHDEngageUserAction : ScriptedUserAction
 {
 	//------------------------------------------------------------------------------------------------
@@ -405,7 +405,7 @@ class GC_SG_DialUserAction : ScriptedUserAction
 	}
 }
 
-//! Toggles the Titanium Aperture Shield (Iris) on an ROC Sungate.
+//! Toggles the Titanium Aperture Shield (Iris) on an SGC Sungate.
 class GC_SG_ToggleIrisUserAction : ScriptedUserAction
 {
 	//------------------------------------------------------------------------------------------------
@@ -597,7 +597,7 @@ class GC_SG_TransmitTransponderUserAction : ScriptedUserAction
 	}
 }
 
-//! Resolves the parent ROC FacilitySecurityComponent for Control Room Security Panel actions.
+//! Resolves the parent SGC FacilitySecurityComponent for Control Room Security Panel actions.
 class GC_SG_SecurityActionHelper
 {
 	static GC_SG_FacilitySecurityComponent ResolveFacility(IEntity owner)
@@ -617,7 +617,7 @@ class GC_SG_SecurityActionHelper
 	}
 }
 
-//! Toggles sliding armored blast doors sealing the ROC Embarkation Room and corridors.
+//! Toggles sliding armored blast doors sealing the SGC Embarkation Room and corridors.
 class GC_SG_ToggleBlastDoorsAction : ScriptedUserAction
 {
 	override bool CanBeShownScript(IEntity user)

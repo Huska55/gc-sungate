@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "Manages ROC interior lighting and red/amber klaxon alert beacons synced to the ROC Sungate state.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "Manages SGC interior lighting and red/amber klaxon alert beacons synced to the SGC Sungate state.")]
 class GC_SG_SGC_LightingComponentClass : ScriptComponentClass
 {
 }
@@ -6,7 +6,7 @@ class GC_SG_SGC_LightingComponentClass : ScriptComponentClass
 //! Spawns moody Gateroom, Control Room, and Staging Bay lighting plus reactive klaxon beacons.
 class GC_SG_SGC_LightingComponent : ScriptComponent
 {
-	[Attribute("ROC Prime", UIWidgets.EditBox, "Name of the Sungate inside this ROC facility for klaxon alerts.")]
+	[Attribute("SGC Prime", UIWidgets.EditBox, "Name of the Sungate inside this SGC facility for klaxon alerts.")]
 	protected string m_sLinkedGateName;
 
 	protected ref array<LightEntity> m_aStaticLights = {};
