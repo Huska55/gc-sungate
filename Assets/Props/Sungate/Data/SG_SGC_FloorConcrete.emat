@@ -4,4 +4,5 @@ MatPBRBasic {
  RoughnessScale 0.74
  DielectricReflectance 0.04
  BCRMap "{6E53473100000604}Assets/Props/Sungate/Data/SG_SGC_FloorConcrete_BCR.edds"
+ NMOMap "{6E53473100000630}Assets/Props/Sungate/Data/SG_SGC_FloorConcrete_NMO.edds"
 }

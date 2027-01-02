@@ -1,9 +1,10 @@
 MatPBRBasic {
- Color 0.92 0.96 1.0 1
- MetalnessScale 0.04
- RoughnessScale 0.18
+ Color 0.88 0.92 0.96 1
+ MetalnessScale 0.0
+ RoughnessScale 0.94
+ DielectricReflectance 0.01
  BCRMap "{6E53473100000607}Assets/Props/Sungate/Data/SG_SGC_Screens_BCR.edds"
  EmissiveMap "{6E53473100000608}Assets/Props/Sungate/Data/SG_SGC_Screens_EM.edds"
- Emissive 0.78 0.92 1.0 1
- EmissiveLV 2.1
+ Emissive 0.80 0.92 1.0 1
+ EmissiveLV 1.95
 }

@@ -369,7 +369,7 @@ GenericEntity SGC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJI
  angles 0 45 0
 }
 GenericEntity SGC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
- coords 2616.5 183.20 1994.8
+ coords 2616.2 183.34 1995.4
  angles 0 180 0
 }
 GenericEntity SGC_Armory_PulseDisruptor_1 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
@@ -397,7 +397,7 @@ GenericEntity SGC_Armory_PulseCell_4 : "{6E53473100003021}Prefabs/Weapons/Magazi
  angles 0 10 0
 }
 GenericEntity SGC_Armory_EnergyLance_1 : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
- coords 2608.20 180.54 2001.72
+ coords 2608.10 180.54 2001.72
  angles 0 90 90
 }
 GenericEntity SGC_Armory_LanceCell_1 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {

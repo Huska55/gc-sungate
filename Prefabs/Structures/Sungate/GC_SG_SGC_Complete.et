@@ -42,7 +42,7 @@ GenericEntity : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility
   }
   GenericEntity : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
    ID "6E53473100000425"
-   coords -11.8 0.94 21.72
+   coords -11.90 0.94 21.72
    angles 0 90 90
   }
   GenericEntity : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
@@ -54,6 +54,46 @@ GenericEntity : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility
    ID "6E53473100000428"
    coords -11.35 0.96 21.50
    angles 0 -35 90
+  }
+  GenericEntity : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+   ID "6E53473100000429"
+   coords -12.36 0.935 21.28
+   angles 0 0 0
+  }
+  GenericEntity : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+   ID "6E53473100000430"
+   coords -12.24 0.935 21.26
+   angles 0 25 0
+  }
+  GenericEntity : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+   ID "6E53473100000431"
+   coords -11.30 0.935 21.26
+   angles 0 -20 0
+  }
+  GenericEntity : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
+   ID "6E53473100000432"
+   coords -11.18 0.935 21.28
+   angles 0 10 0
+  }
+  GenericEntity : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+   ID "6E53473100000433"
+   coords -11.74 0.94 21.25
+   angles 0 12 0
+  }
+  GenericEntity : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+   ID "6E53473100000434"
+   coords -11.60 0.94 21.25
+   angles 0 0 0
+  }
+  GenericEntity : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
+   ID "6E53473100000435"
+   coords -11.46 0.94 21.25
+   angles 0 -12 0
+  }
+  GenericEntity : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
+   ID "6E53473100000436"
+   coords -3.8 3.74 15.4
+   angles 0 180 0
   }
  }
 }

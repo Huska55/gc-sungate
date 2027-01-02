@@ -1,7 +1,7 @@
 MatPBRBasic {
- Color 0.56 0.36 0.22 1
+ Color 0.52 0.30 0.16 1
  MetalnessScale 0.02
- RoughnessScale 0.22
- DielectricReflectance 0.04
+ RoughnessScale 0.56
+ DielectricReflectance 0.03
  BCRMap "{6E53473100000628}Assets/Props/Sungate/Data/SG_SGC_Wood_BCR.edds"
 }
