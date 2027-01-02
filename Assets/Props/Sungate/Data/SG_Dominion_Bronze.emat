@@ -1,6 +1,6 @@
 MatPBRBasic {
- Color 0.42 0.30 0.15 1
- MetalnessScale 0.82
- RoughnessScale 0.34
+ Color 0.46 0.30 0.12 1
+ MetalnessScale 0.85
+ RoughnessScale 0.30
  DielectricReflectance 0.04
 }

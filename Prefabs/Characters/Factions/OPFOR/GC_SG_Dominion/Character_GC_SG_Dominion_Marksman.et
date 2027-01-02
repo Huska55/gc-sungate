@@ -25,7 +25,7 @@ SCR_ChimeraCharacter : "{6E53473100002301}Prefabs/Characters/Factions/OPFOR/GC_S
   SCR_InventoryStorageManagerComponent "{520EA1D2DB118DE5}" {
    InitialInventoryItems {
     ItemsInitConfigurationItem "6E53473100000501" {
-     TargetStorage "Pants/crye_pants_black.et"
+     TargetStorage "Pants/Pants_Trousers_01_DarkGrey.et"
      PrefabsToSpawn {
       "{4A3649DFF8A3F0E3}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Tracer.et" "{4A3649DFF8A3F0E3}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Tracer.et" "{4A3649DFF8A3F0E3}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Tracer.et" "{4A3649DFF8A3F0E3}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Tracer.et"
      }

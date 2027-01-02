@@ -7,9 +7,9 @@ TracerProjectile : "{67FED88E5085F63F}Prefabs/Weapons/Core/Ammo_Bullet_Base.et" 
      DamageValue 85
     }
    }
-   InitSpeed 300
+   InitSpeed 280
    Mass 0.018
-   AirDrag 0.000004
+   AirDrag 0.000001
    Diameter 20.0
    PenetrationDepth 5.0
    PenetrationDensity 4.0

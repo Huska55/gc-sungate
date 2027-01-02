@@ -4,12 +4,21 @@ MetaFileClass {
   TXOResourceClass PC {
    MaterialAssigns {
     MaterialAssignClass "{6C441371972A0102}" {
-     SourceMaterial "SG_PlasmaGold_Glow"
-     AssignedMaterial "{6E53473100000621}Assets/Props/Sungate/Data/SG_PlasmaGold_Glow.emat"
+     SourceMaterial "SG_PlasmaBolt_Hot"
+     AssignedMaterial "{6E53473100000625}Assets/Props/Sungate/Data/SG_PlasmaBolt_Hot.emat"
     }
    }
    MeshParams {
     MeshParam SG_LanceBolt {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_LanceBolt {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
     }
    }
    Common TXOCommonClass "{6C44137194603180}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {

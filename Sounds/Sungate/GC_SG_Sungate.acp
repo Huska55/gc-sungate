@@ -331,6 +331,25 @@ AudioClass {
    outState 1035
    outStatePort 79879
   }
+  SoundClass {
+   id 15015
+   name "SOUND_SG_LANCE_OPEN"
+   version 5
+   tl 0 2100
+   ins {
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 20015
+       port 65
+      }
+     }
+    }
+   }
+   outState 1035
+   outStatePort 79879
+  }
  }
  mixers {
   MixerClass {
@@ -401,6 +420,10 @@ AudioClass {
       }
       ConnectionClass connection {
        id 15014
+       port 65
+      }
+      ConnectionClass connection {
+       id 15015
        port 65
       }
      }
@@ -962,7 +985,7 @@ AudioClass {
      id 1
      links {
       ConnectionClass connection {
-       id 30740
+       id 30739
        port 65
       }
      }
@@ -1009,7 +1032,7 @@ AudioClass {
      id 1
      links {
       ConnectionClass connection {
-       id 30740
+       id 30739
        port 65
       }
      }
@@ -1169,6 +1192,53 @@ AudioClass {
      links {
       ConnectionClass connection {
        id 18034
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+  ShaderClass {
+   id 20015
+   name "SOUND_SG_LANCE_OPEN Shader"
+   version 5
+   tl -240 2100
+   ins {
+    ConnectionsClass connections {
+     id 0
+     links {
+      ConnectionClass connection {
+       id 10268
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 1
+     links {
+      ConnectionClass connection {
+       id 30739
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 2
+     links {
+      ConnectionClass connection {
+       id 11285
+       port 65
+      }
+     }
+    }
+    ConnectionsClass connections {
+     id 64
+     links {
+      ConnectionClass connection {
+       id 18035
        port 65
       }
      }
@@ -1565,7 +1635,7 @@ AudioClass {
    Volume 0
    "Volume variance" 0.25
    Pitch 0
-   "Pitch variance" 0.25
+   "Pitch variance" 0.65
    Samples {
     AudioBankSampleClass Sample {
      Filename "{F502A4CC97EA5D53}Sounds/Sungate/Samples/SG_PulseFire.wav"
@@ -1580,7 +1650,7 @@ AudioClass {
    Volume 0
    "Volume variance" 0.25
    Pitch 0
-   "Pitch variance" 0.25
+   "Pitch variance" 0.65
    Samples {
     AudioBankSampleClass Sample {
      Filename "{DDCA9AD0800AAB63}Sounds/Sungate/Samples/SG_PulseHit.wav"
@@ -1592,10 +1662,10 @@ AudioClass {
    name "SOUND_SG_PULSE_KILL Bank"
    version 7
    tl -460 1680
-   Volume 2
+   Volume -1
    "Volume variance" 0.25
    Pitch 0
-   "Pitch variance" 0.25
+   "Pitch variance" 0.65
    Samples {
     AudioBankSampleClass Sample {
      Filename "{12CB8751F4FFDE98}Sounds/Sungate/Samples/SG_PulseKill.wav"
@@ -1607,10 +1677,10 @@ AudioClass {
    name "SOUND_SG_LANCE_FIRE Bank"
    version 7
    tl -460 1820
-   Volume 2
+   Volume 0
    "Volume variance" 0.25
    Pitch 0
-   "Pitch variance" 0.25
+   "Pitch variance" 0.65
    Samples {
     AudioBankSampleClass Sample {
      Filename "{CD335B2638A53FE1}Sounds/Sungate/Samples/SG_LanceFire.wav"
@@ -1622,13 +1692,28 @@ AudioClass {
    name "SOUND_SG_LANCE_IMPACT Bank"
    version 7
    tl -460 1960
-   Volume 2
+   Volume 0
    "Volume variance" 0.25
    Pitch 0
-   "Pitch variance" 0.25
+   "Pitch variance" 0.65
    Samples {
     AudioBankSampleClass Sample {
      Filename "{3CF3A661552BEE06}Sounds/Sungate/Samples/SG_LanceImpact.wav"
+    }
+   }
+  }
+  BankLocalClass {
+   id 18035
+   name "SOUND_SG_LANCE_OPEN Bank"
+   version 7
+   tl -460 2100
+   Volume -2
+   "Volume variance" 0.2
+   Pitch 0
+   "Pitch variance" 0.65
+   Samples {
+    AudioBankSampleClass Sample {
+     Filename "{77A49CF41C03ADF3}Sounds/Sungate/Samples/SG_LanceOpen.wav"
     }
    }
   }
@@ -1710,6 +1795,10 @@ AudioClass {
       }
       ConnectionClass connection {
        id 15014
+       port 5
+      }
+      ConnectionClass connection {
+       id 15015
        port 5
       }
      }

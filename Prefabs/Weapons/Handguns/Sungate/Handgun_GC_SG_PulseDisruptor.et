@@ -6,6 +6,19 @@ GenericEntity : "{1353C6EAD1DCFE43}Prefabs/Weapons/Handguns/M9/Handgun_M9.et" {
     "{6E53473100000100}Sounds/Sungate/GC_SG_Sungate.acp" "{FF5A03919BDB8B9E}Sounds/Weapons/Handguns/M9/Weapons_Handguns_M9_Handling.acp" "{8D040E18DFEC29AF}Sounds/Weapons/_SharedData/PickUp/Weapons_PickUp_HandGun.acp" "{D32144A00CA494A6}Sounds/Weapons/_SharedData/Drop/Weapons_Drop_Pistol.acp"
    }
   }
+  MeshObject "{CFBAA4B701F95D69}" {
+   CastShadow 0
+   Materials {
+    MaterialAssignClass "{6E53473100003093}" {
+     SourceMaterial "M9_Body"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+    MaterialAssignClass "{6E53473100003094}" {
+     SourceMaterial "M9_Details"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+   }
+  }
   SCR_WeaponAttachmentsStorageComponent "{51F080D5CE45A1A2}" {
    Attributes SCR_ItemAttributeCollection "{51F080D5C64F12C5}" {
     ItemDisplayName WeaponUIInfo "{5222CB07CFF6712A}" {
@@ -17,6 +30,22 @@ GenericEntity : "{1353C6EAD1DCFE43}Prefabs/Weapons/Handguns/M9/Handgun_M9.et" {
   WeaponComponent "{CFBAA4B706BA66E8}" {
    components {
     MuzzleComponent "{50F64C45E7271D47}" {
+     components {
+      CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
+       ParticleEffect ""
+      }
+      SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
+       ParticleEffect ""
+      }
+      CaseEjectingEffectComponent "{5534C5023A57FB91}" {
+       ParticleEffect ""
+      }
+     }
+     FireModes {
+      BaseFireMode "{B80A64F4A8EF8333}" {
+       RoundsPerMinute 300
+      }
+     }
      MagazineWell GC_SG_MagazineWellPulse "{6E5347310000308A}" {
      }
      MagazineTemplate "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et"

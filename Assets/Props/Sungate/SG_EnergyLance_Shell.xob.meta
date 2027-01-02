@@ -8,8 +8,8 @@ MetaFileClass {
      AssignedMaterial "{6E53473100000622}Assets/Props/Sungate/Data/SG_Dominion_Bronze.emat"
     }
     MaterialAssignClass "{6C441371975F358C}" {
-     SourceMaterial "SG_Naquadah_Dark"
-     AssignedMaterial "{6E53473100000221}Assets/Props/Sungate/Data/SG_Naquadah_Dark.emat"
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
     }
     MaterialAssignClass "{6C441371975F3585}" {
      SourceMaterial "SG_PlasmaGold_Glow"
@@ -18,6 +18,15 @@ MetaFileClass {
    }
    MeshParams {
     MeshParam SG_EnergyLance_Shell {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_EnergyLance {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
     }
    }
    Common TXOCommonClass "{6C441371946BB793}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {

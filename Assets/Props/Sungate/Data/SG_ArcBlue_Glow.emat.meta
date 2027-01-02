@@ -1,17 +1,19 @@
 MetaFileClass {
  Name "{6E53473100000620}Assets/Props/Sungate/Data/SG_ArcBlue_Glow.emat"
  Configurations {
-  MaterialResourceClass PC {
+  EMATResourceClass PC {
   }
-  MaterialResourceClass XBOX_ONE : PC {
+  EMATResourceClass XBOX_ONE : PC {
   }
-  MaterialResourceClass XBOX_SERIES : PC {
+  EMATResourceClass XBOX_SERIES : PC {
   }
-  MaterialResourceClass PS4 : PC {
+  EMATResourceClass PS4 : PC {
   }
-  MaterialResourceClass PS5 : PC {
+  EMATResourceClass PS5 : PC {
   }
-  MaterialResourceClass HEADLESS : PC {
+  EMATResourceClass HEADLESS : PC {
+  }
+  EMATResourceClass Xbox : PC {
   }
  }
 }

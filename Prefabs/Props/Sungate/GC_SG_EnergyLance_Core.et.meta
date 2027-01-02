@@ -1,0 +1,7 @@
+MetaFileClass {
+ Name "{6E53473100003034}Prefabs/Props/Sungate/GC_SG_EnergyLance_Core.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+ }
+}

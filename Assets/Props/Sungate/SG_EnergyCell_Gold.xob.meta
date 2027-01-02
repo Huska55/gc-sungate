@@ -11,6 +11,14 @@ MetaFileClass {
      SourceMaterial "SG_PlasmaGold_Glow"
      AssignedMaterial "{6E53473100000621}Assets/Props/Sungate/Data/SG_PlasmaGold_Glow.emat"
     }
+    MaterialAssignClass "{6E53473100000681}" {
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
+    }
+    MaterialAssignClass "{6C442A408E3729A0}" {
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
+    }
    }
    MeshParams {
     MeshParam SG_EnergyCell_Gold {

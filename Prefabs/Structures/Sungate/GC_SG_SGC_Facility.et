@@ -346,7 +346,7 @@ GenericEntity {
   }
   GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
    ID "6E53473100000755"
-   coords 0.0 0.78 26.6
+   coords 5.8 0.78 21.0
    angles 0 0 0
   }
   GenericEntity : "{8712C0B78ED46273}Prefabs/Compositions/Misc/SubCompositions/Decorations/Workbench_Radio_US_01.et" {

@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{46E134AE8520A844}Assets/Props/Sungate/SG_EnergyLance_Petal.xob"
+ Configurations {
+  TXOResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6C4428DC94ED83A1}" {
+     SourceMaterial "SG_Dominion_Bronze"
+     AssignedMaterial "{6E53473100000622}Assets/Props/Sungate/Data/SG_Dominion_Bronze.emat"
+    }
+    MaterialAssignClass "{6C4428DC94ED8051}" {
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
+    }
+    MaterialAssignClass "{6C4428DC94ED8055}" {
+     SourceMaterial "SG_PlasmaGold_Glow"
+     AssignedMaterial "{6E53473100000621}Assets/Props/Sungate/Data/SG_PlasmaGold_Glow.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SG_EnergyLance_Petal {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_LancePetal {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6C4428DC94E11F1D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6C4428DC94E11CE8}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6C4428DC94E11D48}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass PS4 : PC {
+   Common TXOCommonClass "{6C4428DC94E11D31}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass PS5 : PC {
+   Common TXOCommonClass "{6C4428DC94E11DE0}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6C4428DC94E11DA0}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass Xbox : PC {
+   Common TXOCommonClass "{6C4428DC94E11264}" {
+   }
+  }
+ }
+}

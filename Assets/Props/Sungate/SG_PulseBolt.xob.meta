@@ -12,6 +12,15 @@ MetaFileClass {
     MeshParam SG_PulseBolt {
     }
    }
+   GeometryParams {
+    GeometryParam UBX_PulseBolt {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{6C441371947B599D}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
   }

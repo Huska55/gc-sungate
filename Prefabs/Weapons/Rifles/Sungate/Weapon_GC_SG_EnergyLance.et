@@ -6,20 +6,35 @@ GenericEntity : "{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et" {
     "{6E53473100000100}Sounds/Sungate/GC_SG_Sungate.acp" "{1A15B9A1B0C17E1B}Sounds/Weapons/Rifles/AK-74/Weapons_Rifles_AK-74_Handling.acp" "{68E023371FDD3B12}Sounds/Weapons/_SharedData/Drop/Weapons_Drop_Rifle_WoodMetal.acp" "{A84D9F22F2C0D9CE}Sounds/Weapons/_SharedData/PickUp/Weapons_PickUp_Rifle_WoodMetal.acp"
    }
   }
+  GC_SG_EnergyWeaponComponent "{6E53473100003084}" {
+   m_eEnergyType ENERGY_LANCE
+  }
+  MeshObject "{CFBAA4B701F95D69}" {
+   CastShadow 0
+   Materials {
+    MaterialAssignClass "{6E53473100003091}" {
+     SourceMaterial "SVD_body1"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+    MaterialAssignClass "{6E53473100003092}" {
+     SourceMaterial "SVD_body2"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+    MaterialAssignClass "{6E53473100003095}" {
+     SourceMaterial "SVD_body3"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+    MaterialAssignClass "{6E53473100003096}" {
+     SourceMaterial "SVD_body4"
+     AssignedMaterial "{6E53473100000623}Assets/Props/Sungate/Data/SG_Invisible.emat"
+    }
+   }
+  }
   SCR_WeaponAttachmentsStorageComponent "{51F080D5CE45A1A2}" {
    Attributes SCR_ItemAttributeCollection "{51F080D5C64F12C5}" {
     ItemDisplayName WeaponUIInfo "{5222CB07CFF6712A}" {
      Name "Heavy Energy Lance"
      Description "Dominion ceremonial energy weapon firing high-impact amber plasma bolts."
-    }
-   }
-  }
-  WeaponComponent "{CFBAA4B706BA66E8}" {
-   components {
-    MuzzleComponent "{CA6BE4D6B867541F}" {
-     MagazineWell GC_SG_MagazineWellLance "{6E5347310000308B}" {
-     }
-     MagazineTemplate "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et"
     }
    }
   }
@@ -29,10 +44,56 @@ GenericEntity : "{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et" {
      Offset 0 0 0
      Prefab "{6E53473100003032}Prefabs/Props/Sungate/GC_SG_EnergyLance_Shell.et"
     }
+    EntitySlotInfo LanceCore {
+     Offset 0 0 1.05
+     Prefab "{6E53473100003034}Prefabs/Props/Sungate/GC_SG_EnergyLance_Core.et"
+    }
+    EntitySlotInfo PetalTop {
+     Offset 0 0.014 0.94
+     Angles 0 0 0
+     Prefab "{6E53473100003033}Prefabs/Props/Sungate/GC_SG_EnergyLance_Petal.et"
+    }
+    EntitySlotInfo PetalRight {
+     Offset 0.014 0 0.94
+     Angles 0 0 -90
+     Prefab "{6E53473100003033}Prefabs/Props/Sungate/GC_SG_EnergyLance_Petal.et"
+    }
+    EntitySlotInfo PetalBottom {
+     Offset 0 -0.014 0.94
+     Angles 0 0 180
+     Prefab "{6E53473100003033}Prefabs/Props/Sungate/GC_SG_EnergyLance_Petal.et"
+    }
+    EntitySlotInfo PetalLeft {
+     Offset -0.014 0 0.94
+     Angles 0 0 90
+     Prefab "{6E53473100003033}Prefabs/Props/Sungate/GC_SG_EnergyLance_Petal.et"
+    }
    }
   }
-  GC_SG_EnergyWeaponComponent "{6E53473100003084}" {
-   m_eEnergyType 1
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    MuzzleComponent "{CA6BE4D6B867541F}" {
+     components {
+      CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
+       ParticleEffect ""
+      }
+      CaseEjectingEffectComponent "{54ACE712A93C3D27}" {
+       ParticleEffect ""
+      }
+      SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
+       ParticleEffect ""
+      }
+     }
+     FireModes {
+      BaseFireMode "{B80A64F4A8EF8333}" {
+       RoundsPerMinute 95
+      }
+     }
+     MagazineWell GC_SG_MagazineWellLance "{6E5347310000308B}" {
+     }
+     MagazineTemplate "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et"
+    }
+   }
   }
  }
 }

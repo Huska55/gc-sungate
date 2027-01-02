@@ -12,7 +12,7 @@ modded class SCR_CharacterDamageManagerComponent
 	//------------------------------------------------------------------------------------------------
 	override bool HijackDamageHandling(notnull BaseDamageContext damageContext)
 	{
-		if (Replication.IsServer() && damageContext.damageSource && GetState() != EDamageState.DESTROYED)
+		if (Replication.IsServer() && IsDamageHandlingEnabled() && damageContext.damageSource && GetState() != EDamageState.DESTROYED)
 		{
 			int energyType = -1;
 			GC_SG_EnergyProjectileComponent energyComp = GC_SG_EnergyProjectileComponent.Cast(damageContext.damageSource.FindComponent(GC_SG_EnergyProjectileComponent));
@@ -37,6 +37,7 @@ modded class SCR_CharacterDamageManagerComponent
 
 			if (energyType == GC_SG_EEnergyWeaponType.ENERGY_LANCE)
 			{
+				GC_SG_EnergyFXHelper.MarkLanceDirectHit(GetOwner(), damageContext.hitPosition);
 				Rpc(RpcDo_GC_SG_PlayEnergyHitFX, 2, damageContext.hitPosition);
 				RpcDo_GC_SG_PlayEnergyHitFX(2, damageContext.hitPosition);
 			}

@@ -11,6 +11,14 @@ MetaFileClass {
      SourceMaterial "SG_ArcBlue_Glow"
      AssignedMaterial "{6E53473100000620}Assets/Props/Sungate/Data/SG_ArcBlue_Glow.emat"
     }
+    MaterialAssignClass "{6E53473100000682}" {
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
+    }
+    MaterialAssignClass "{6C442A408E200543}" {
+     SourceMaterial "SG_Staff_Shaft"
+     AssignedMaterial "{6E53473100000624}Assets/Props/Sungate/Data/SG_Staff_Shaft.emat"
+    }
    }
    MeshParams {
     MeshParam SG_EnergyCell_Blue {
