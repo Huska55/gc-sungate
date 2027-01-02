@@ -1,8 +1,10 @@
 MatPBRBasic {
- Color 0.04 0.015 0.008 1
- Emissive 1.0 0.22 0.015 1
- EmissiveLV 2.8
+ Color 0.14 0.04 0.01 1
+ Emissive 1.0 0.30 0.025 1
+ EmissiveLV 2.35
  EmissiveAbsoluteLV 0
- MetalnessScale 0.08
- RoughnessScale 0.14
+ MetalnessScale 0.06
+ RoughnessScale 0.12
+ BCRMap "{6E53473100000672}Assets/Props/Sungate/Data/SG_ChevronGlow_EM.edds"
+ EmissiveMap "{6E53473100000672}Assets/Props/Sungate/Data/SG_ChevronGlow_EM.edds"
 }

@@ -439,26 +439,26 @@ modded class SCR_PlayerController
 	}
 
 	//------------------------------------------------------------------------------------------------
-	void GC_SG_SendTeleportToOwner(vector exitPos, vector exitAngles, vector exitVelocity)
+	void GC_SG_SendTeleportToOwner(vector exitPos, vector exitAngles, vector exitVelocity, string destGateName = "")
 	{
 		if (GetPlayerId() == SCR_PlayerController.GetLocalPlayerId())
 		{
-			GC_SG_ExecuteLocalTeleport(exitPos, exitAngles, exitVelocity);
+			GC_SG_ExecuteLocalTeleport(exitPos, exitAngles, exitVelocity, destGateName);
 			return;
 		}
 
-		Rpc(RpcDo_GC_SG_TeleportOwner, exitPos, exitAngles, exitVelocity);
+		Rpc(RpcDo_GC_SG_TeleportOwner, exitPos, exitAngles, exitVelocity, destGateName);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
-	protected void RpcDo_GC_SG_TeleportOwner(vector exitPos, vector exitAngles, vector exitVelocity)
+	protected void RpcDo_GC_SG_TeleportOwner(vector exitPos, vector exitAngles, vector exitVelocity, string destGateName)
 	{
-		GC_SG_ExecuteLocalTeleport(exitPos, exitAngles, exitVelocity);
+		GC_SG_ExecuteLocalTeleport(exitPos, exitAngles, exitVelocity, destGateName);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void GC_SG_ExecuteLocalTeleport(vector exitPos, vector exitAngles, vector exitVelocity)
+	protected void GC_SG_ExecuteLocalTeleport(vector exitPos, vector exitAngles, vector exitVelocity, string destGateName = "")
 	{
 		IEntity entity = GetControlledEntity();
 		if (!entity)
@@ -494,7 +494,14 @@ modded class SCR_PlayerController
 
 		// Play full-screen multi-stage Sungate wormhole tunnel overlay effect (4.2s)
 		m_fGC_SG_TransitDuration = GC_SG_TRANSIT_DURATION;
-		GC_SG_PlayTransitOverlay("WORMHOLE TRANSIT");
+		string transitLabel = "WORMHOLE TRANSIT";
+		if (!destGateName.IsEmpty())
+		{
+			string upperDest = destGateName;
+			upperDest.ToUpper();
+			transitLabel = "TRANSITING TO " + upperDest;
+		}
+		GC_SG_PlayTransitOverlay(transitLabel);
 
 		GC_SG_SungateComponent.NotifyLocalTransitCompleted();
 	}
@@ -557,55 +564,60 @@ modded class SCR_PlayerController
 	//------------------------------------------------------------------------------------------------
 	protected void GC_SG_UpdateTransitOverlayVisuals(float t)
 	{
+		t = Math.Clamp(t, 0.0, 1.0);
 		float flashAlpha = 0.0;
 		float tunnelAlpha = 1.0;
 		float glowAlpha = 0.24;
 		float labelAlpha = 0.0;
 
-		if (t < 0.12)
+		if (t < 0.14)
 		{
-			// Stage 1: Event Horizon immersion flash
-			float p = t / 0.12;
+			// Stage 1: Event Horizon immersion flash into deep sapphire vortex
+			float p = Math.Clamp(t / 0.14, 0.0, 1.0);
 			tunnelAlpha = 1.0;
-			flashAlpha = 0.96 * (1.0 - p * 0.62);
-			glowAlpha = 0.36;
-			labelAlpha = p * 0.85;
+			flashAlpha = 0.86 * Math.Pow(Math.Clamp(1.0 - p, 0.0001, 1.0), 1.55);
+			glowAlpha = 0.28 - 0.10 * p;
+			labelAlpha = Math.Clamp(0.45 + p * 0.55, 0.0, 1.0);
 		}
-		else if (t < 0.82)
+		else if (t < 0.84)
 		{
-			// Stage 2: Deep hyperspace wormhole vortex cruise
-			float p = (t - 0.12) / 0.70;
+			// Stage 2: Exponential hyper-velocity wormhole cruise
+			float p = Math.Clamp((t - 0.14) / 0.70, 0.0, 1.0);
 			tunnelAlpha = 1.0;
-			flashAlpha = 0.12 + 0.08 * Math.Sin(p * Math.PI * 6.0);
-			glowAlpha = 0.20 + 0.16 * Math.Sin(p * Math.PI * 5.0);
-			labelAlpha = 0.82;
+			flashAlpha = 0.05 + 0.05 * Math.Sin(p * Math.PI * 5.0);
+			glowAlpha = 0.16 + 0.12 * Math.Sin(p * Math.PI * 4.0);
+			labelAlpha = 0.98;
 		}
 		else
 		{
-			// Stage 3: Reintegration / emergence flare
-			float p = (t - 0.82) / 0.18;
+			// Stage 3: Reintegration & crisp cyan-white emergence flare
+			float p = Math.Clamp((t - 0.84) / 0.16, 0.0, 1.0);
 			tunnelAlpha = 1.0 - p;
-			flashAlpha = Math.Sin(p * Math.PI) * 0.82;
-			glowAlpha = 0.32 * (1.0 - p);
-			labelAlpha = 0.82 * (1.0 - p);
+			flashAlpha = Math.Sin(p * Math.PI) * 0.86;
+			glowAlpha = 0.30 * (1.0 - p);
+			labelAlpha = 0.98 * (1.0 - p);
 		}
 
 		if (m_wGC_SG_TransitOverlay)
-			m_wGC_SG_TransitOverlay.SetOpacity(Math.Clamp(tunnelAlpha + flashAlpha * 0.5, 0.0, 1.0));
+			m_wGC_SG_TransitOverlay.SetOpacity(Math.Clamp(tunnelAlpha + flashAlpha * 0.65, 0.0, 1.0));
+
+		// Smooth exponential hyper-zoom curve (min >= 3100px so rotated quad NEVER crops 2560x1440 corners!)
+		float zoomBase = Math.Clamp(t, 0.0001, 1.0);
+		float expZoom = Math.Pow(zoomBase, 1.65);
 
 		if (m_wGC_SG_TunnelImage)
 		{
 			m_wGC_SG_TunnelImage.SetOpacity(tunnelAlpha);
-			m_wGC_SG_TunnelImage.SetRotation(t * 420.0);
-			float size = 2050.0 + 1050.0 * Math.Sin(Math.Clamp(t * 1.15, 0.0, 1.0) * Math.PI * 0.5);
+			m_wGC_SG_TunnelImage.SetRotation(t * 360.0 + expZoom * 110.0);
+			float size = 3100.0 + 1700.0 * (0.35 * t + 0.65 * expZoom);
 			FrameSlot.SetSize(m_wGC_SG_TunnelImage, size, size);
 		}
 
 		if (m_wGC_SG_TunnelImage2)
 		{
-			m_wGC_SG_TunnelImage2.SetOpacity(tunnelAlpha * 0.82);
-			m_wGC_SG_TunnelImage2.SetRotation(-t * 680.0);
-			float size2 = 2300.0 + 1350.0 * t;
+			m_wGC_SG_TunnelImage2.SetOpacity(tunnelAlpha * 0.86);
+			m_wGC_SG_TunnelImage2.SetRotation(-t * 560.0 - expZoom * 180.0);
+			float size2 = 3300.0 + 2100.0 * (0.28 * t + 0.72 * expZoom);
 			FrameSlot.SetSize(m_wGC_SG_TunnelImage2, size2, size2);
 		}
 

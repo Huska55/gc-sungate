@@ -197,6 +197,7 @@ class GC_SG_SungateComponent : ScriptComponent
 	protected LightEntity m_GateLight;
 	protected LightEntity m_GateLightBack;
 	protected LightEntity m_ChevronFlashLight;
+	protected LightEntity m_ChevronFlashLight2;
 	protected LightEntity m_IrisSparkLight;
 	protected bool m_bLightIsKawoosh;
 	protected float m_fCurrentRingAngle;
@@ -1346,7 +1347,7 @@ class GC_SG_SungateComponent : ScriptComponent
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerManager().GetPlayerController(playerId));
 		if (pc)
 		{
-			pc.GC_SG_SendTeleportToOwner(exitPos, exitAngles, exitFwd * 2.8);
+			pc.GC_SG_SendTeleportToOwner(exitPos, exitAngles, exitFwd * 2.8, dest.GetGateName());
 		}
 		else
 		{
@@ -1681,28 +1682,35 @@ class GC_SG_SungateComponent : ScriptComponent
 		if (!isFinalSeventh && physicalChevronIdx >= 0 && physicalChevronIdx < m_aChevronFlashTimers.Count())
 			m_aChevronFlashTimers[physicalChevronIdx] = 0.45;
 
-		SpawnChevronFlashLight(0);
+		SpawnChevronFlashLight(0, physicalChevronIdx, isFinalSeventh);
 		PlayOneShotSound("SOUND_SG_CHEVRON_LOCK");
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void SpawnChevronFlashLight(int physicalChevronIdx)
+	protected void SpawnChevronFlashLight(int primaryIdx, int secondaryIdx = -1, bool isFinal = false)
 	{
-		if (System.IsConsoleApp() || physicalChevronIdx < 0 || physicalChevronIdx >= 9)
+		if (System.IsConsoleApp() || primaryIdx < 0 || primaryIdx >= 9)
 			return;
 
 		ClearChevronFlashLight();
-		float degCw = physicalChevronIdx * 40.0;
-		float rad = degCw * Math.DEG2RAD;
-		vector localPos = Vector(CHEVRON_SLOT_RADIUS * Math.Sin(rad), GATE_CENTER_Y + CHEVRON_SLOT_RADIUS * Math.Cos(rad), 0.55);
-		vector worldPos = GetOwner().CoordToParent(localPos);
-		m_ChevronFlashLight = LightEntity.CreateLight(LightType.POINT, 0, 7.0, Color.FromRGBA(255, 118, 28, 255), 3.4, worldPos, vector.Zero);
+		float rad0 = primaryIdx * 40.0 * Math.DEG2RAD;
+		vector localPos0 = Vector(CHEVRON_SLOT_RADIUS * Math.Sin(rad0), GATE_CENTER_Y + CHEVRON_SLOT_RADIUS * Math.Cos(rad0), 0.55);
+		vector worldPos0 = GetOwner().CoordToParent(localPos0);
+		m_ChevronFlashLight = LightEntity.CreateLight(LightType.POINT, 0, 7.2, Color.FromRGBA(255, 118, 28, 255), 3.6, worldPos0, vector.Zero);
 		if (m_ChevronFlashLight)
 			GetOwner().AddChild(m_ChevronFlashLight, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
 
+		if (!isFinal && secondaryIdx >= 0 && secondaryIdx < 9 && secondaryIdx != primaryIdx)
+		{
+			float rad1 = secondaryIdx * 40.0 * Math.DEG2RAD;
+			vector localPos1 = Vector(CHEVRON_SLOT_RADIUS * Math.Sin(rad1), GATE_CENTER_Y + CHEVRON_SLOT_RADIUS * Math.Cos(rad1), 0.55);
+			vector worldPos1 = GetOwner().CoordToParent(localPos1);
+			m_ChevronFlashLight2 = LightEntity.CreateLight(LightType.POINT, 0, 6.2, Color.FromRGBA(255, 128, 36, 255), 2.8, worldPos1, vector.Zero);
+			if (m_ChevronFlashLight2)
+				GetOwner().AddChild(m_ChevronFlashLight2, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
+		}
+
 		GetGame().GetCallqueue().Remove(ClearChevronFlashLight);
-		GetGame().GetCallqueue().Remove(ClearIrisSparkLight);
-		GetGame().GetCallqueue().Remove(PlayLocalDHDKeySound);
 		GetGame().GetCallqueue().CallLater(ClearChevronFlashLight, 450, false);
 	}
 
@@ -1713,6 +1721,11 @@ class GC_SG_SungateComponent : ScriptComponent
 		{
 			SCR_EntityHelper.DeleteEntityAndChildren(m_ChevronFlashLight);
 			m_ChevronFlashLight = null;
+		}
+		if (m_ChevronFlashLight2)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_ChevronFlashLight2);
+			m_ChevronFlashLight2 = null;
 		}
 	}
 
@@ -2114,8 +2127,8 @@ class GC_SG_SungateComponent : ScriptComponent
 			else
 			{
 				color = Color.FromRGBA(42, 168, 255, 255);
-				radius = 20.0;
-				ev = 3.8;
+				radius = 22.5;
+				ev = 4.2;
 			}
 
 			m_GateLight = LightEntity.CreateLight(LightType.POINT, 0, radius, color, ev, center + fwd * 1.1, vector.Zero);
@@ -2126,6 +2139,20 @@ class GC_SG_SungateComponent : ScriptComponent
 			if (m_GateLightBack)
 				GetOwner().AddChild(m_GateLightBack, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void UpdateGateLightShimmer()
+	{
+		if (System.IsConsoleApp() || !m_GateLight || m_bLightIsKawoosh)
+			return;
+
+		float driftX = 0.24 * Math.Sin(m_fHorizonPulseTime * 1.9) + 0.08 * Math.Cos(m_fHorizonPulseTime * 4.3);
+		float driftY = 0.16 * Math.Cos(m_fHorizonPulseTime * 2.3) + 0.06 * Math.Sin(m_fHorizonPulseTime * 5.1);
+		float driftZ = 0.14 * Math.Sin(m_fHorizonPulseTime * 2.9);
+		m_GateLight.SetOrigin(GetOwner().CoordToParent(Vector(driftX, GATE_CENTER_Y + driftY, 1.15 + driftZ)));
+		if (m_GateLightBack)
+			m_GateLightBack.SetOrigin(GetOwner().CoordToParent(Vector(-driftX * 0.7, GATE_CENTER_Y - driftY * 0.7, -1.15)));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2286,66 +2313,90 @@ class GC_SG_SungateComponent : ScriptComponent
 
 		if (m_KawooshVortex)
 		{
-			if (m_eState == GC_SG_EGateState.KAWOOSH)
+			bool suppressKawoosh = (m_bHasIris && m_bIrisClosed);
+			if (m_eState == GC_SG_EGateState.KAWOOSH && !suppressKawoosh)
 			{
 				m_fKawooshTimer += timeSlice;
 				float t = Math.Clamp(m_fKawooshTimer / KAWOOSH_DURATION, 0.0, 1.0);
-				float surge = Math.Clamp(Math.Sin(t * Math.PI), 0.0, 1.0);
-				float easedSurge = 0.0;
-				if (surge > 0.0001)
-					easedSurge = Math.Pow(surge, 0.72);
-				float zOffset = -4.6 + 4.95 * easedSurge;
-				float uScale = 0.68 + 0.36 * surge;
+				// Asymmetric Kawoosh surge: 0->0.32 explosive burst, 0.32->0.58 billowing crest flare, 0.58->1.0 elastic recoil
+				float surge = 0.0;
+				if (t < 0.32)
+				{
+					float b = Math.Clamp(1.0 - (t / 0.32), 0.0001, 1.0);
+					surge = 1.0 - Math.Pow(b, 2.6);
+				}
+				else if (t < 0.58)
+				{
+					float s = Math.Clamp((t - 0.32) / 0.26, 0.0, 1.0);
+					surge = 1.0 + 0.08 * Math.Sin(s * Math.PI);
+				}
+				else
+				{
+					float r = Math.Clamp(1.0 - ((t - 0.58) / 0.42), 0.0, 1.0);
+					if (r > 0.0001)
+						surge = Math.Pow(r, 1.65);
+					else
+						surge = 0.0;
+				}
+
+				float zOffset = -4.2 + 4.45 * surge;
+				float uScale = 0.72 + 0.24 * Math.Min(1.06, surge);
 
 				m_KawooshVortex.SetFlags(EntityFlags.VISIBLE, true);
-				SetGateChildTransform(m_KawooshVortex, m_fHorizonPulseTime * 55.0, zOffset, uScale);
+				SetGateChildTransform(m_KawooshVortex, m_fHorizonPulseTime * 58.0, zOffset, uScale);
 				if (m_KawooshMat)
-				{
-					int kawooshMul = 0;
-					if (surge > 0.05)
-						kawooshMul = Math.Max(1, Math.Round(2.0 * surge));
-					m_KawooshMat.SetEmissiveMultiplier(kawooshMul);
-				}
+					m_KawooshMat.SetEmissiveMultiplier(1);
 
 				if (m_KawooshCore)
 				{
 					m_KawooshCore.SetFlags(EntityFlags.VISIBLE, true);
-					SetGateChildTransform(m_KawooshCore, -m_fHorizonPulseTime * 95.0, zOffset + 0.15, uScale * 0.92);
+					SetGateChildTransform(m_KawooshCore, -m_fHorizonPulseTime * 102.0, zOffset + 0.20, uScale * 0.90);
 					if (m_KawooshCoreMat)
-					{
-						int coreMul = 0;
-						if (surge > 0.05)
-							coreMul = Math.Max(1, Math.Round(3.0 * surge));
-						m_KawooshCoreMat.SetEmissiveMultiplier(coreMul);
-					}
+						m_KawooshCoreMat.SetEmissiveMultiplier(1);
 				}
 			}
 			else
 			{
+				if (m_eState == GC_SG_EGateState.KAWOOSH && suppressKawoosh)
+					m_fKawooshTimer += timeSlice;
 				m_KawooshVortex.ClearFlags(EntityFlags.VISIBLE, true);
 				if (m_KawooshCore)
 					m_KawooshCore.ClearFlags(EntityFlags.VISIBLE, true);
 			}
 		}
 
-		bool showHorizon = (m_eState == GC_SG_EGateState.OPEN_OUTGOING || m_eState == GC_SG_EGateState.OPEN_INCOMING || m_eState == GC_SG_EGateState.OPEN_INTERWORLD || (m_eState == GC_SG_EGateState.KAWOOSH && m_fKawooshTimer >= 0.45) || m_eState == GC_SG_EGateState.CLOSING);
+		bool showHorizon = (m_eState == GC_SG_EGateState.OPEN_OUTGOING || m_eState == GC_SG_EGateState.OPEN_INCOMING || m_eState == GC_SG_EGateState.OPEN_INTERWORLD || (m_eState == GC_SG_EGateState.KAWOOSH && m_fKawooshTimer >= 0.38) || m_eState == GC_SG_EGateState.CLOSING);
 		if (showHorizon)
 		{
 			float scale = 1.0;
-			if (m_eState == GC_SG_EGateState.CLOSING)
+			float collapseSpin = 0.0;
+			if (m_eState == GC_SG_EGateState.KAWOOSH)
+			{
+				// Radial Event Horizon emergence from throat behind the erupting Kawoosh (0.38 -> 0.90s)
+				float et = Math.Clamp((m_fKawooshTimer - 0.38) / 0.52, 0.0, 1.0);
+				float er = Math.Clamp(1.0 - et, 0.0, 1.0);
+				if (er > 0.0001)
+					scale = 0.15 + 0.85 * (1.0 - Math.Pow(er, 2.2));
+				else
+					scale = 1.0;
+			}
+			else if (m_eState == GC_SG_EGateState.CLOSING)
 			{
 				m_fClosingTimer += timeSlice;
 				float ct = Math.Clamp(m_fClosingTimer / CLOSING_DURATION, 0.0, 1.0);
-				scale = Math.Max(0.05, 1.0 - ct);
+				float rem = Math.Clamp(1.0 - ct, 0.0, 1.0);
+				scale = Math.Max(0.03, rem * rem);
+				collapseSpin = ct * 220.0;
 			}
 
 			// SetEmissiveMultiplier is integer-typed; keep both layers steady at 1 (no <1 truncation to 0 flicker)
 			// and keep Z separated beyond the +/-0.04 m mesh ripple amplitude so layers never swap sort order.
+			float breathe = 1.0 + 0.012 * Math.Sin(m_fHorizonPulseTime * 1.9) + 0.006 * Math.Cos(m_fHorizonPulseTime * 4.3);
 			if (m_EventHorizon)
 			{
 				m_EventHorizon.SetFlags(EntityFlags.VISIBLE, true);
-				float zWave1 = 0.055 + 0.01 * Math.Sin(m_fHorizonPulseTime * 2.4);
-				SetGateChildTransform(m_EventHorizon, m_fHorizonPulseTime * 9.0, zWave1, scale);
+				float zWave1 = 0.055 + 0.012 * Math.Sin(m_fHorizonPulseTime * 2.4) + 0.005 * Math.Cos(m_fHorizonPulseTime * 4.9);
+				SetGateChildTransform(m_EventHorizon, m_fHorizonPulseTime * 9.5 + collapseSpin, zWave1, scale * breathe);
 				if (m_EventHorizonMat)
 					m_EventHorizonMat.SetEmissiveMultiplier(1);
 			}
@@ -2353,8 +2404,8 @@ class GC_SG_SungateComponent : ScriptComponent
 			if (m_EventHorizon2)
 			{
 				m_EventHorizon2.SetFlags(EntityFlags.VISIBLE, true);
-				float zWave2 = -0.055 - 0.01 * Math.Sin(m_fHorizonPulseTime * 2.1);
-				SetGateChildTransform(m_EventHorizon2, -m_fHorizonPulseTime * 6.5, zWave2, scale);
+				float zWave2 = -0.055 - 0.012 * Math.Sin(m_fHorizonPulseTime * 2.1) - 0.005 * Math.Sin(m_fHorizonPulseTime * 3.7);
+				SetGateChildTransform(m_EventHorizon2, -m_fHorizonPulseTime * 7.2 - collapseSpin * 1.35, zWave2, scale * (2.0 - breathe));
 				if (m_EventHorizon2Mat)
 					m_EventHorizon2Mat.SetEmissiveMultiplier(1);
 			}
@@ -2406,7 +2457,10 @@ class GC_SG_SungateComponent : ScriptComponent
 
 		// Avoid redundant world-matrix updates on hidden horizon/kawoosh when idle
 		if (m_eState != GC_SG_EGateState.IDLE)
+		{
 			UpdateHorizonAndKawoosh(timeSlice);
+			UpdateGateLightShimmer();
+		}
 
 		UpdateLocalPlayerCrossing();
 

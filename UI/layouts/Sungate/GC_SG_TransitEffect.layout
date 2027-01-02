@@ -95,15 +95,30 @@ FrameWidgetClass {
     OffsetLeft 0
     PositionY 0
     OffsetTop 0
-    SizeX 420
-    OffsetRight -420
-    SizeY 42
-    OffsetBottom -42
+    SizeX 560
+    OffsetRight -560
+    SizeY 44
+    OffsetBottom -44
     Alignment 0.5 0.5
    }
-   Color 0.01 0.03 0.07 0.72
+   Color 0.008 0.022 0.068 0.84
    style full
    "Ignore Cursor" 1
+   {
+    PanelWidgetClass "{6E53473100003216}" {
+     Name "TransitLabelAccent"
+     Slot FrameWidgetSlot "{6E53473100003217}" {
+      Anchor 0 0 1 0
+      OffsetLeft 0
+      OffsetTop 0
+      OffsetRight 0
+      OffsetBottom -2
+     }
+     Color 0.22 0.78 1.0 0.96
+     style full
+     "Ignore Cursor" 1
+    }
+   }
   }
   TextWidgetClass "{6E53473100003212}" {
    Name "TransitLabel"
@@ -111,15 +126,15 @@ FrameWidgetClass {
     Anchor 0.5 0.88 0.5 0.88
     PositionX 0
     OffsetLeft 0
-    PositionY 0
-    OffsetTop 0
-    SizeX 600
-    OffsetRight -600
+    PositionY 2
+    OffsetTop 2
+    SizeX 540
+    OffsetRight -540
     SizeY 36
-    OffsetBottom -36
+    OffsetBottom -38
     Alignment 0.5 0.5
    }
-   Color 0.90 0.97 1.0 0.98
+   Color 0.95 0.99 1.0 1.0
    Text "WORMHOLE TRANSIT"
    "Font Size" 22
    "Horizontal Alignment" Center

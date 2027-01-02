@@ -1,14 +1,19 @@
 MatPBRBasic {
- Color 0.04 0.34 0.92 1
- Emissive 0.08 0.54 1.0 1
- EmissiveLV 1.15
+ Color 0.92 0.96 1.0 1
+ MetalnessScale 0.58
+ RoughnessScale 0.10
+ DielectricReflectance 0.08
+ Emissive 0.48 0.78 1.0 1
+ EmissiveLV 0.92
  EmissiveAbsoluteLV 0
  Cull none
  Sort translucent
  CastShadow 0
  ReceiveShadow 0
- AlphaMul 0.98
+ AlphaMul 0.99
  BlendMode AlphaBlend
+ BCRMap "{6E53473100000675}Assets/Props/Sungate/Data/SG_EventHorizon_BCR.edds"
+ NMOMap "{6E53473100000674}Assets/Props/Sungate/Data/SG_EventHorizon_NMO.edds"
  EmissiveMap "{6E53473100000214}Assets/Props/Sungate/Data/SG_EventHorizon_EM.edds"
- OpacityMap "{6E53473100000214}Assets/Props/Sungate/Data/SG_EventHorizon_EM.edds"
+ OpacityMap "{6E53473100000676}Assets/Props/Sungate/Data/SG_EventHorizon_OP.edds"
 }

@@ -25,5 +25,7 @@ MetaFileClass {
    FormatCompress Best
    ColorSpace ToSRGB
   }
+  PNGResourceClass Xbox : PC {
+  }
  }
 }
