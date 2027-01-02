@@ -16,37 +16,37 @@ GenericEntity {
   SlotManagerComponent "{6E53473100000435}" {
    Slots {
     EntitySlotInfo Dome {
-     Offset 0.000 1.139 -0.048
+     Offset 0.000 0.900 -0.042
      Angles 26 0 0
      Prefab "{6E53473100000405}Prefabs/Props/Sungate/GC_SG_DHD_Dome.et"
     }
     EntitySlotInfo Key_0 {
-     Offset -0.128 1.240 0.150
+     Offset -0.110 0.958 0.128
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
     EntitySlotInfo Key_1 {
-     Offset 0.128 1.240 0.150
+     Offset 0.110 0.958 0.128
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
     EntitySlotInfo Key_2 {
-     Offset -0.255 1.143 -0.048
+     Offset -0.215 0.880 -0.032
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
     EntitySlotInfo Key_3 {
-     Offset 0.255 1.143 -0.048
+     Offset 0.215 0.880 -0.032
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
     EntitySlotInfo Key_4 {
-     Offset -0.128 1.046 -0.247
+     Offset -0.110 0.802 -0.192
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
     EntitySlotInfo Key_5 {
-     Offset 0.128 1.046 -0.247
+     Offset 0.110 0.802 -0.192
      Angles 26 0 0
      Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
     }
@@ -56,66 +56,66 @@ GenericEntity {
    m_sLinkedGateName ""
    m_fAutoLinkRadius 35
    m_bIsComputerConsole 0
-   m_fKeyVisualScale 1.0
-   m_fDomeVisualScale 1.0
+   m_fKeyVisualScale 0.82
+   m_fDomeVisualScale 0.78
   }
   ActionsManagerComponent "{6E53473100000437}" {
    ActionContexts {
     UserActionContext "{6E53473100000701}" {
      ContextName "dhd_key_0"
      Position PointInfo "{6E53473100000711}" {
-      Offset -0.128 1.262 0.139
+      Offset -0.110 0.980 0.118
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000702}" {
      ContextName "dhd_key_1"
      Position PointInfo "{6E53473100000712}" {
-      Offset 0.128 1.262 0.139
+      Offset 0.110 0.980 0.118
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000703}" {
      ContextName "dhd_key_2"
      Position PointInfo "{6E53473100000713}" {
-      Offset -0.255 1.165 -0.059
+      Offset -0.215 0.902 -0.042
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000704}" {
      ContextName "dhd_key_3"
      Position PointInfo "{6E53473100000714}" {
-      Offset 0.255 1.165 -0.059
+      Offset 0.215 0.902 -0.042
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000705}" {
      ContextName "dhd_key_4"
      Position PointInfo "{6E53473100000715}" {
-      Offset -0.128 1.068 -0.258
+      Offset -0.110 0.824 -0.202
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000706}" {
      ContextName "dhd_key_5"
      Position PointInfo "{6E53473100000716}" {
-      Offset 0.128 1.068 -0.258
+      Offset 0.110 0.824 -0.202
      }
-     Radius 0.12
+     Radius 0.11
     }
     UserActionContext "{6E53473100000707}" {
      ContextName "dhd_dome"
      Position PointInfo "{6E53473100000717}" {
-      Offset 0.000 1.170 -0.062
+      Offset 0.000 0.930 -0.056
      }
-     Radius 0.16
+     Radius 0.15
     }
     UserActionContext "{6E53473100000708}" {
      ContextName "dhd_util"
      Position PointInfo "{6E53473100000718}" {
-      Offset 0 0.88 -0.45
+      Offset 0 0.68 -0.38
      }
-     Radius 0.28
+     Radius 0.26
     }
    }
    additionalActions {

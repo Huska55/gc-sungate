@@ -234,8 +234,8 @@ class GC_SG_SungateComponent : ScriptComponent
 
 	// Physical chevron lock order: chevrons 1, 2, 3, 6, 7, 8, then top 0 locks 7th!
 	protected static const int CHEVRON_LOCK_ORDER[7] = { 1, 2, 3, 6, 7, 8, 0 };
-	protected static const float GATE_CENTER_Y = 3.05;
-	protected static const float CHEVRON_SLOT_RADIUS = 3.02;
+	protected static const float GATE_CENTER_Y = 2.58;
+	protected static const float CHEVRON_SLOT_RADIUS = 2.74;
 	protected static const float KAWOOSH_DURATION = 2.2;
 	protected static const float CLOSING_DURATION = 1.0;
 	protected static const float TRANSIT_COOLDOWN_SEC = 1.5;
@@ -1244,7 +1244,7 @@ class GC_SG_SungateComponent : ScriptComponent
 
 			vector localPos = GetOwner().CoordToLocal(ent.GetOrigin() + Vector(0, 1.0, 0));
 			float radDist = Math.Sqrt(localPos[0] * localPos[0] + (localPos[1] - GATE_CENTER_Y) * (localPos[1] - GATE_CENTER_Y));
-			if (localPos[2] < 0.05 || localPos[2] > 6.0 || radDist > 2.25)
+			if (localPos[2] < 0.05 || localPos[2] > 5.4 || radDist > 2.10)
 				continue;
 
 			DamageManagerComponent dmg = DamageManagerComponent.Cast(ent.FindComponent(DamageManagerComponent));
@@ -1263,6 +1263,10 @@ class GC_SG_SungateComponent : ScriptComponent
 	protected bool CollectKawooshVictim(IEntity ent)
 	{
 		if (!ent || !m_aTempHitList)
+			return true;
+
+		// Never detach/teleport child entities (equipped weapons, vests, backpacks, optics, magazines) from characters or vehicles!
+		if (ent.GetParent() != null || ent.GetRootParent() != ent)
 			return true;
 
 		if (ChimeraCharacter.Cast(ent) || Vehicle.Cast(ent))
@@ -1301,6 +1305,11 @@ class GC_SG_SungateComponent : ScriptComponent
 		if (!playerEnt)
 			return;
 
+		// Skip dead player bodies so ragdolls never get teleported through active gates.
+		DamageManagerComponent dmg = DamageManagerComponent.Cast(playerEnt.FindComponent(DamageManagerComponent));
+		if (dmg && dmg.GetState() == EDamageState.DESTROYED)
+			return;
+
 		// Validate player is actually near this gate's aperture (anti-exploit / sanity check)
 		vector gateCenter = GetApertureCenterWorld();
 		if (vector.Distance(playerEnt.GetOrigin() + Vector(0, 1.0, 0), gateCenter) > 5.5)
@@ -1335,7 +1344,11 @@ class GC_SG_SungateComponent : ScriptComponent
 			if (!m_bAllowVehicles)
 				return;
 
+			vector prevVehOrigin = vehicleEnt.GetOrigin();
 			TeleportEntityDirect(vehicleEnt, exitPos, exitAngles, exitFwd, 6.0);
+			RplComponent vehRpl = RplComponent.Cast(vehicleEnt.FindComponent(RplComponent));
+			if (vehRpl)
+				vehRpl.ForceNodeMovement(prevVehOrigin);
 			m_iTotalTransitCount++;
 			Replication.BumpMe();
 			BroadcastTransitFX(dest);
@@ -1344,6 +1357,7 @@ class GC_SG_SungateComponent : ScriptComponent
 			return;
 		}
 
+		vector prevPlayerOrigin = playerEnt.GetOrigin();
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerManager().GetPlayerController(playerId));
 		if (pc)
 		{
@@ -1353,6 +1367,11 @@ class GC_SG_SungateComponent : ScriptComponent
 		{
 			TeleportEntityDirect(playerEnt, exitPos, exitAngles, exitFwd, 2.8);
 		}
+
+		// Force replication node movement across the jump so child entities (equipped weapons/gear) snap immediately.
+		RplComponent playerRpl = RplComponent.Cast(playerEnt.FindComponent(RplComponent));
+		if (playerRpl)
+			playerRpl.ForceNodeMovement(prevPlayerOrigin);
 
 		m_iTotalTransitCount++;
 		Replication.BumpMe();
@@ -1487,14 +1506,27 @@ class GC_SG_SungateComponent : ScriptComponent
 		if (!ent)
 			return;
 
+		vector prevOrigin = ent.GetOrigin();
 		vector transform[4];
-		Math3D.AnglesToMatrix(exitAngles, transform);
-		transform[3] = exitPos;
+		if (ChimeraCharacter.Cast(ent))
+		{
+			ent.GetWorldTransform(transform);
+			transform[3] = exitPos;
+		}
+		else
+		{
+			Math3D.AnglesToMatrix(exitAngles, transform);
+			transform[3] = exitPos;
+		}
 
 		float speed = minSpeed;
 		Physics phys = ent.GetPhysics();
 		if (phys)
+		{
 			speed = Math.Max(minSpeed, phys.GetVelocity().Length());
+			phys.SetVelocity(vector.Zero);
+			phys.SetAngularVelocity(vector.Zero);
+		}
 
 		BaseGameEntity gameEnt = BaseGameEntity.Cast(ent);
 		if (gameEnt)
@@ -1504,8 +1536,25 @@ class GC_SG_SungateComponent : ScriptComponent
 
 		if (phys)
 		{
-			phys.SetVelocity(exitFwd * speed);
+			if (ChimeraCharacter.Cast(ent))
+				phys.SetVelocity(vector.Zero);
+			else
+				phys.SetVelocity(exitFwd * speed);
 			phys.SetAngularVelocity(vector.Zero);
+		}
+
+		if (ChimeraCharacter.Cast(ent))
+		{
+			CharacterControllerComponent charCtrl = CharacterControllerComponent.Cast(ent.FindComponent(CharacterControllerComponent));
+			if (charCtrl)
+				charCtrl.SetHeadingAngle(exitAngles[0] * Math.DEG2RAD, true);
+		}
+
+		if (Replication.IsServer())
+		{
+			RplComponent rplComp = RplComponent.Cast(ent.FindComponent(RplComponent));
+			if (rplComp)
+				rplComp.ForceNodeMovement(prevOrigin);
 		}
 	}
 
@@ -1543,6 +1592,10 @@ class GC_SG_SungateComponent : ScriptComponent
 			if (!ent || ent == GetOwner())
 				continue;
 
+			// Never detach/teleport child entities (equipped weapons, vests, backpacks, optics, magazines) from characters or vehicles!
+			if (ent.GetParent() != null || ent.GetRootParent() != ent)
+				continue;
+
 			// Skip player-controlled characters (handled via client/owner path)
 			if (GetGame().GetPlayerManager().GetPlayerIdFromControlledEntity(ent) > 0)
 				continue;
@@ -1563,6 +1616,14 @@ class GC_SG_SungateComponent : ScriptComponent
 			bool crossed = (Math.AbsFloat(localPos[2]) < 0.40) || (hasPrev && prevLocal[2] * localPos[2] <= 0.0);
 			if (crossed && radDist < m_fApertureRadius)
 			{
+				// Respect closed Iris for non-player objects/drones/vehicles too!
+				if (dest.HasIris() && dest.IsIrisClosed())
+				{
+					m_mEntityCooldowns.Set(ent, nowSec + TRANSIT_COOLDOWN_SEC);
+					dest.ServerRecordIrisImpact(ent);
+					continue;
+				}
+
 				vector exitPos, exitAngles, exitFwd;
 				dest.ComputeExitPose(Math.Clamp(localPos[0], -1.2, 1.2), exitPos, exitAngles, exitFwd);
 				m_mEntityCooldowns.Set(ent, nowSec + TRANSIT_COOLDOWN_SEC);
@@ -1579,6 +1640,10 @@ class GC_SG_SungateComponent : ScriptComponent
 	protected bool CollectTransitCandidate(IEntity ent)
 	{
 		if (!ent || !m_aTempHitList)
+			return true;
+
+		// Never detach/teleport child entities (equipped weapons, vests, backpacks, optics, magazines) from characters or vehicles!
+		if (ent.GetParent() != null || ent.GetRootParent() != ent)
 			return true;
 
 		if (ChimeraCharacter.Cast(ent) || Vehicle.Cast(ent))

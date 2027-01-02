@@ -3,4 +3,5 @@ MatPBRBasic {
  MetalnessScale 0.56
  RoughnessScale 0.40
  DielectricReflectance 0.04
+ NMOMap "{6E5347310000067B}Assets/Props/Sungate/Data/SG_Chevron_Frame_NMO.edds"
 }

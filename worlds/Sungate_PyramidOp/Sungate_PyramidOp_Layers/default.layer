@@ -614,7 +614,7 @@ GenericEntity Offworld_Dialer_R3V880 : "{6E53473100000411}Prefabs/Props/Sungate/
    m_sLinkedGateName "R3V-880 Great Pyramid LZ"
   }
  }
- coords 1934.0 165.53 1726.0
+ coords 1945.2 165.53 1725.8
  angles 0 315 0
 }
 GenericEntity Offworld_Gate_R4M630 : "{6E53473100000410}Prefabs/Props/Sungate/GC_SG_Sungate.et" {
@@ -803,11 +803,11 @@ GenericEntity Dominion_Obelisk_LZ2 : "{6E53473100000416}Prefabs/Props/Sungate/GC
  angles 0 135 0
 }
 GenericEntity Dominion_Brazier_LZ1 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
- coords 1937.0 165.53 1725.5
+ coords 1940.5 165.53 1723.5
  angles 0 0 0
 }
 GenericEntity Dominion_Brazier_LZ2 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
- coords 1943.5 165.53 1725.5
+ coords 1946.2 165.53 1728.6
  angles 0 0 0
 }
 GenericEntity Dominion_Banner_Temple1 : "{6E53473100000418}Prefabs/Props/Sungate/GC_SG_DominionBanner.et" {

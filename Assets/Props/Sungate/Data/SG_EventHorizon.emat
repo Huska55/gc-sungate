@@ -7,13 +7,9 @@ MatPBRBasic {
  EmissiveLV 0.92
  EmissiveAbsoluteLV 0
  Cull none
- Sort translucent
  CastShadow 0
  ReceiveShadow 0
- AlphaMul 0.99
- BlendMode AlphaBlend
  BCRMap "{6E53473100000675}Assets/Props/Sungate/Data/SG_EventHorizon_BCR.edds"
  NMOMap "{6E53473100000674}Assets/Props/Sungate/Data/SG_EventHorizon_NMO.edds"
  EmissiveMap "{6E53473100000214}Assets/Props/Sungate/Data/SG_EventHorizon_EM.edds"
- OpacityMap "{6E53473100000676}Assets/Props/Sungate/Data/SG_EventHorizon_OP.edds"
 }

@@ -9,6 +9,8 @@ modded class SCR_PlayerController
 	protected float m_fGC_SG_TransitTimer;
 	protected float m_fGC_SG_TransitDuration = 4.20;
 	protected float m_fGC_SG_LastRpcTimeSec;
+	protected WeaponSlotComponent m_pGC_SG_SavedWeaponSlot;
+	protected bool m_bGC_SG_SavedWeaponRaised;
 
 	protected static const float GC_SG_TRANSIT_DURATION = 4.20;
 	protected static const ResourceName GC_SG_TRANSIT_LAYOUT = "{6E53473100000302}UI/layouts/Sungate/GC_SG_TransitEffect.layout";
@@ -464,16 +466,35 @@ modded class SCR_PlayerController
 		if (!entity)
 			return;
 
+		// Snapshot active weapon slot & raised state before teleporting so post-transit verification can restore if needed.
+		m_pGC_SG_SavedWeaponSlot = null;
+		m_bGC_SG_SavedWeaponRaised = false;
+		BaseWeaponManagerComponent wpnMgr = BaseWeaponManagerComponent.Cast(entity.FindComponent(BaseWeaponManagerComponent));
+		if (wpnMgr)
+			m_pGC_SG_SavedWeaponSlot = wpnMgr.GetCurrentSlot();
+		CharacterControllerComponent charCtrl = CharacterControllerComponent.Cast(entity.FindComponent(CharacterControllerComponent));
+		if (charCtrl)
+			m_bGC_SG_SavedWeaponRaised = charCtrl.IsWeaponRaised();
+
 		float exitYawDeg = exitAngles[0];
 		while (exitYawDeg < 0.0)
 			exitYawDeg += 360.0;
 		while (exitYawDeg >= 360.0)
 			exitYawDeg -= 360.0;
 
-		vector cleanAngles = Vector(exitYawDeg, 0.0, 0.0);
+		// Preserve character's current world transform orientation (mirrors SCR_Global.TeleportPlayer & GC_BoundaryMovement)
+		// to avoid desyncing upper-body/weapon attachment transforms via a freshly synthesized AnglesToMatrix.
 		vector transform[4];
-		Math3D.AnglesToMatrix(cleanAngles, transform);
+		entity.GetWorldTransform(transform);
 		transform[3] = exitPos;
+
+		// Zero linear and angular velocity cleanly BOTH before and after Teleport to prevent controller/camera/weapon desync.
+		Physics phys = entity.GetPhysics();
+		if (phys)
+		{
+			phys.SetVelocity(vector.Zero);
+			phys.SetAngularVelocity(vector.Zero);
+		}
 
 		BaseGameEntity gameEnt = BaseGameEntity.Cast(entity);
 		if (gameEnt)
@@ -481,8 +502,6 @@ modded class SCR_PlayerController
 		else
 			entity.SetWorldTransform(transform);
 
-		// Zero linear and angular velocity cleanly (mirrors SCR_Global.TeleportPlayer) to prevent controller/camera desync.
-		Physics phys = entity.GetPhysics();
 		if (phys)
 		{
 			phys.SetVelocity(vector.Zero);
@@ -491,6 +510,10 @@ modded class SCR_PlayerController
 
 		// Align character heading without overwriting local aiming/look-at angles or calling SetYawPitchRoll post-Teleport.
 		GC_SG_ApplyExitFacing(entity, exitYawDeg);
+
+		// Post-transit safety check to guarantee the equipped weapon stays selected, visible, and attached to the player.
+		GetGame().GetCallqueue().Remove(GC_SG_VerifyPostTransitWeapon);
+		GetGame().GetCallqueue().CallLater(GC_SG_VerifyPostTransitWeapon, 120, false);
 
 		// Play full-screen multi-stage Sungate wormhole tunnel overlay effect (4.2s)
 		m_fGC_SG_TransitDuration = GC_SG_TRANSIT_DURATION;
@@ -504,6 +527,42 @@ modded class SCR_PlayerController
 		GC_SG_PlayTransitOverlay(transitLabel);
 
 		GC_SG_SungateComponent.NotifyLocalTransitCompleted();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void GC_SG_VerifyPostTransitWeapon()
+	{
+		IEntity entity = GetControlledEntity();
+		if (!entity)
+			return;
+
+		BaseWeaponManagerComponent wpnMgr = BaseWeaponManagerComponent.Cast(entity.FindComponent(BaseWeaponManagerComponent));
+		CharacterControllerComponent charCtrl = CharacterControllerComponent.Cast(entity.FindComponent(CharacterControllerComponent));
+		if (!wpnMgr || !charCtrl)
+			return;
+
+		BaseWeaponComponent cur = wpnMgr.GetCurrentWeapon();
+		if (!cur && m_pGC_SG_SavedWeaponSlot && m_pGC_SG_SavedWeaponSlot.GetWeaponEntity())
+		{
+			charCtrl.SelectWeapon(m_pGC_SG_SavedWeaponSlot);
+			cur = wpnMgr.GetCurrentWeapon();
+		}
+
+		if (cur)
+		{
+			IEntity wEnt = cur.GetOwner();
+			if (wEnt && (wEnt.GetFlags() & EntityFlags.VISIBLE) == 0)
+				wEnt.SetFlags(EntityFlags.VISIBLE, true);
+		}
+		else if (m_pGC_SG_SavedWeaponSlot)
+		{
+			IEntity savedEnt = m_pGC_SG_SavedWeaponSlot.GetWeaponEntity();
+			if (savedEnt && (savedEnt.GetFlags() & EntityFlags.VISIBLE) == 0)
+				savedEnt.SetFlags(EntityFlags.VISIBLE, true);
+		}
+
+		if (m_bGC_SG_SavedWeaponRaised && !charCtrl.IsWeaponRaised())
+			charCtrl.SetWeaponRaised(true);
 	}
 
 	//------------------------------------------------------------------------------------------------

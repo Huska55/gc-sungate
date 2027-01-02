@@ -16,71 +16,71 @@ GenericEntity {
   SlotManagerComponent "{6E53473100000425}" {
    Slots {
     EntitySlotInfo GlyphRing {
-     Offset 0 3.05 0
+     Offset 0 2.58 0
      Prefab "{6E53473100000401}Prefabs/Props/Sungate/GC_SG_GlyphRing.et"
     }
     EntitySlotInfo EventHorizon {
-     Offset 0 3.05 0
+     Offset 0 2.58 0
      Prefab "{6E53473100000403}Prefabs/Props/Sungate/GC_SG_EventHorizon.et"
     }
     EntitySlotInfo EventHorizon2 {
-     Offset 0 3.05 0
+     Offset 0 2.58 0
      Prefab "{6E53473100000406}Prefabs/Props/Sungate/GC_SG_EventHorizon2.et"
     }
     EntitySlotInfo KawooshVortex {
-     Offset 0 3.05 0
+     Offset 0 2.58 0
      Prefab "{6E53473100000404}Prefabs/Props/Sungate/GC_SG_Kawoosh.et"
     }
     EntitySlotInfo KawooshCore {
-     Offset 0 3.05 0
+     Offset 0 2.58 0
      Prefab "{6E53473100000407}Prefabs/Props/Sungate/GC_SG_KawooshCore.et"
     }
     EntitySlotInfo Iris {
-     Offset 0 3.05 0.16
+     Offset 0 2.58 0.16
      Prefab "{6E53473100000640}Prefabs/Props/Sungate/GC_SG_Iris.et"
     }
     EntitySlotInfo Chevron_0 {
-     Offset 0.0000 6.0700 0
+     Offset 0.0000 5.3200 0
      Angles 0 0 0.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_1 {
-     Offset 1.9412 5.3635 0
+     Offset 1.7612 4.6790 0
      Angles 0 0 40.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_2 {
-     Offset 2.9741 3.5744 0
+     Offset 2.6984 3.0558 0
      Angles 0 0 80.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_3 {
-     Offset 2.6154 1.5400 0
+     Offset 2.3729 1.2100 0
      Angles 0 0 120.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_4 {
-     Offset 1.0329 0.2121 0
+     Offset 0.9371 0.0052 0
      Angles 0 0 160.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_5 {
-     Offset -1.0329 0.2121 0
+     Offset -0.9371 0.0052 0
      Angles 0 0 200.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_6 {
-     Offset -2.6154 1.5400 0
+     Offset -2.3729 1.2100 0
      Angles 0 0 240.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_7 {
-     Offset -2.9741 3.5744 0
+     Offset -2.6984 3.0558 0
      Angles 0 0 280.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
     EntitySlotInfo Chevron_8 {
-     Offset -1.9412 5.3635 0
+     Offset -1.7612 4.6790 0
      Angles 0 0 320.00
      Prefab "{6E53473100000402}Prefabs/Props/Sungate/GC_SG_Chevron.et"
     }
@@ -95,9 +95,9 @@ GenericEntity {
    m_fMaxOpenDuration 2280
    m_bLethalKawoosh 1
    m_bAllowVehicles 1
-   m_fApertureRadius 2.25
-   m_fExitForwardOffset 2.4
-   m_fExitHeightOffset 0.58
+   m_fApertureRadius 2.18
+   m_fExitForwardOffset 2.3
+   m_fExitHeightOffset 0.32
    m_bHasIris 1
    m_bIsDefaultArrivalGate 1
   }
