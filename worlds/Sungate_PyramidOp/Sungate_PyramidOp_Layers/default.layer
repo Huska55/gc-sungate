@@ -153,10 +153,10 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
    }
   }
  }
- coords 2620.0 167.60 1980.0
+ coords 2620.0 179.60 1980.0
 }
 SCR_AIWorld PyramidOp_AIWorld : "{3D0FE80570D5BFCC}Prefabs/AI/SCR_AIWorld_Anizay.et" {
- coords 2620.0 167.60 1980.0
+ coords 2620.0 179.60 1980.0
 }
 GenericEntity GC_RescueMissionController {
  components {
@@ -179,10 +179,10 @@ GenericEntity GC_RescueMissionController {
    m_iRequiredExtractCount 4
   }
  }
- coords 2620.0 167.60 1980.0
+ coords 2620.0 179.60 1980.0
 }
 GC_SetupZoneEntity SGC_SetupZone : "{6A4D831C2E5079B3}Prefabs/Logic/Mission/SetupZone.et" {
- coords 2620.0 167.60 1980.0
+ coords 2620.0 179.60 1980.0
  Points {
   ShapePoint "{6E53473100004190}" {
    Position -38 0 -30
@@ -250,7 +250,7 @@ $grp GenericEntity : "{924D4B5FA0B24B22}Prefabs/Logic/Mission/MapMarker.et" {
     }
    }
   }
-  coords 2620.0 167.60 1980.0
+  coords 2620.0 179.60 1980.0
  }
  Marker_R3V880 {
   components {
@@ -314,7 +314,7 @@ $grp GenericEntity : "{924D4B5FA0B24B22}Prefabs/Logic/Mission/MapMarker.et" {
  }
 }
 GenericEntity SGC_Facility : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
- coords 2620.0 167.60 1980.0
+ coords 2620.0 179.60 1980.0
  angles 0 0 0
 }
 GenericEntity SGC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
@@ -327,7 +327,7 @@ GenericEntity SGC_Gate_Prime : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Su
    m_bHasIris 1
   }
  }
- coords 2620.0 167.60 1970.8
+ coords 2620.0 179.60 1970.8
  angles 0 0 0
 }
 GenericEntity SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
@@ -336,11 +336,11 @@ GenericEntity SGC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_
    m_sLinkedGateName "SGC Prime"
   }
  }
- coords 2620.0 171.20 1990.2
+ coords 2620.0 183.20 1990.2
  angles 0 180 0
 }
 GenericEntity SGC_SecurityPanel : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
- coords 2617.9 171.20 1990.2
+ coords 2617.9 183.20 1990.2
  angles 0 180 0
 }
 GenericEntity SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
@@ -349,76 +349,76 @@ GenericEntity SGC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_
    m_sLinkedGateName "SGC Prime"
   }
  }
- coords 2615.2 167.60 1976.5
+ coords 2615.2 179.60 1976.5
  angles 0 100 0
 }
 GenericEntity SGC_MALP_ReconDrone : "{FDA92D590B9C633B}Prefabs/Drones/DJIBase/DJIBase.et" {
- coords 2622.6 167.73 1977.8
+ coords 2622.6 179.73 1977.8
  angles 0 180 0
 }
 GenericEntity SGC_MALP_Controller : "{E2434ED1318D8476}Prefabs/Characters/Items/DroneController.et" {
- coords 2623.1 167.73 1978.5
+ coords 2623.1 179.73 1978.5
  angles 0 90 0
 }
 GenericEntity SGC_MALP_Battery_1 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
- coords 2623.5 167.73 1978.3
+ coords 2623.5 179.73 1978.3
  angles 0 0 0
 }
 GenericEntity SGC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJIBattery.et" {
- coords 2623.65 167.73 1978.3
+ coords 2623.65 179.73 1978.3
  angles 0 45 0
 }
 GenericEntity SGC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
- coords 2618.2 171.25 1990.4
+ coords 2618.2 183.25 1990.4
  angles 0 180 0
 }
 GenericEntity SGC_Armory_PulseDisruptor_1 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
- coords 2619.15 168.45 2006.35
- angles 0 40 90
+ coords 2619.55 180.50 2006.56
+ angles 0 35 90
 }
 GenericEntity SGC_Armory_PulseDisruptor_2 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
- coords 2620.85 168.45 2006.35
- angles 0 -40 90
+ coords 2620.45 180.50 2006.56
+ angles 0 -35 90
 }
 GenericEntity SGC_Armory_PulseCell_1 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2618.95 168.43 2006.75
+ coords 2619.42 180.48 2006.40
  angles 0 0 0
 }
 GenericEntity SGC_Armory_PulseCell_2 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2619.15 168.43 2006.75
+ coords 2619.56 180.48 2006.38
  angles 0 25 0
 }
 GenericEntity SGC_Armory_PulseCell_3 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2620.85 168.43 2006.75
+ coords 2620.44 180.48 2006.38
  angles 0 -20 0
 }
 GenericEntity SGC_Armory_PulseCell_4 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2621.05 168.43 2006.75
+ coords 2620.58 180.48 2006.40
  angles 0 10 0
 }
 GenericEntity SGC_Armory_EnergyLance_1 : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
- coords 2620.0 168.45 2007.05
+ coords 2619.70 180.52 2006.82
  angles 0 90 90
 }
 GenericEntity SGC_Armory_LanceCell_1 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2619.45 168.44 2006.20
+ coords 2619.82 180.49 2006.40
  angles 0 15 0
 }
 GenericEntity SGC_Armory_LanceCell_2 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2620.00 168.44 2006.20
+ coords 2620.00 180.49 2006.40
  angles 0 0 0
 }
 GenericEntity SGC_Armory_LanceCell_3 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2620.55 168.44 2006.20
+ coords 2620.18 180.49 2006.40
  angles 0 -15 0
 }
-SCR_AIGroup Playable_RG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG1_Recon.et" {
+SCR_AIGroup Playable_SG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG1_Recon.et" {
  components {
   AIFormationComponent "{507E9DC12F541FE6}" {
    DefaultFormation "File"
   }
  }
- coords 2617.2 167.70 2001.5
+ coords 2617.2 179.70 2001.5
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SG-1"
@@ -435,13 +435,13 @@ SCR_AIGroup Playable_RG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group
   }
  }
 }
-SCR_AIGroup Playable_RG2 : "{6E53473100002102}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG2_Recon.et" {
+SCR_AIGroup Playable_SG2 : "{6E53473100002102}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG2_Recon.et" {
  components {
   AIFormationComponent "{507E9DC12F541FE6}" {
    DefaultFormation "File"
   }
  }
- coords 2618.8 167.70 2001.5
+ coords 2618.8 179.70 2001.5
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SG-2"
@@ -458,13 +458,13 @@ SCR_AIGroup Playable_RG2 : "{6E53473100002102}Prefabs/Groups/BLUFOR/GC_SGC/Group
   }
  }
 }
-SCR_AIGroup Playable_RG3 : "{6E53473100002103}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG3_Assault.et" {
+SCR_AIGroup Playable_SG3 : "{6E53473100002103}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG3_Assault.et" {
  components {
   AIFormationComponent "{507E9DC12F541FE6}" {
    DefaultFormation "File"
   }
  }
- coords 2621.2 167.70 2001.5
+ coords 2621.2 179.70 2001.5
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SG-3"
@@ -481,13 +481,13 @@ SCR_AIGroup Playable_RG3 : "{6E53473100002103}Prefabs/Groups/BLUFOR/GC_SGC/Group
   }
  }
 }
-SCR_AIGroup Playable_RG4 : "{6E53473100002104}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG4_Recon.et" {
+SCR_AIGroup Playable_SG4 : "{6E53473100002104}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG4_Recon.et" {
  components {
   AIFormationComponent "{507E9DC12F541FE6}" {
    DefaultFormation "File"
   }
  }
- coords 2622.8 167.70 2001.5
+ coords 2622.8 179.70 2001.5
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SG-4"
@@ -504,13 +504,13 @@ SCR_AIGroup Playable_RG4 : "{6E53473100002104}Prefabs/Groups/BLUFOR/GC_SGC/Group
   }
  }
 }
-SCR_AIGroup Playable_ROCHQ : "{6E53473100002105}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_PlatoonHQ.et" {
+SCR_AIGroup Playable_SGCHQ : "{6E53473100002105}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_PlatoonHQ.et" {
  components {
   AIFormationComponent "{507E9DC12F541FE6}" {
    DefaultFormation "File"
   }
  }
- coords 2620.0 167.70 1999.2
+ coords 2620.0 179.70 1999.2
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SGC HQ"
@@ -533,7 +533,7 @@ SCR_AIGroup Playable_Security : "{6E53473100002106}Prefabs/Groups/BLUFOR/GC_SGC/
    DefaultFormation "File"
   }
  }
- coords 2614.0 167.70 2000.0
+ coords 2614.0 179.70 2000.0
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SGC Sec"
@@ -556,7 +556,7 @@ SCR_AIGroup Playable_Weapons : "{6E53473100002107}Prefabs/Groups/BLUFOR/GC_SGC/G
    DefaultFormation "File"
   }
  }
- coords 2626.0 167.70 2000.0
+ coords 2626.0 179.70 2000.0
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SGC Wpns"
@@ -579,7 +579,7 @@ SCR_AIGroup Playable_Medevac : "{6E53473100002108}Prefabs/Groups/BLUFOR/GC_SGC/G
    DefaultFormation "File"
   }
  }
- coords 2620.0 167.70 2004.5
+ coords 2620.0 179.70 2004.5
  angles 0 180 0
  m_bPlayable 1
  m_sGC_ManualCallsign "SGC Med"
