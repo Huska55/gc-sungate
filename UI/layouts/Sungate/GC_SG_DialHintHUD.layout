@@ -20,8 +20,8 @@ FrameWidgetClass {
     OffsetTop 110
     SizeX 468
     OffsetRight -468
-    SizeY 224
-    OffsetBottom -334
+    SizeY 258
+    OffsetBottom -368
     Alignment 1 0
    }
    "Ignore Cursor" 1
@@ -123,7 +123,7 @@ FrameWidgetClass {
         FillWeight 1
        }
        Color 0.82 0.90 0.95 0.95
-       Text "ENTERED: [__] [__] [__] [__] [__] [__]"
+       Text "ENTERED: [--] [--] [--] [--] [--] [--]"
        "Font Size" 16
        "Horizontal Alignment" Left
        "Vertical Alignment" Center
@@ -137,6 +137,19 @@ FrameWidgetClass {
        }
        Color 0.62 0.72 0.82 0.95
        Text "STATUS: READY"
+       "Font Size" 14
+       "Horizontal Alignment" Left
+       "Vertical Alignment" Center
+       "Ignore Cursor" 1
+      }
+      TextWidgetClass "{6E53473100003330}" {
+       Name "HintSecurity"
+       Slot LayoutSlot "{6E53473100003331}" {
+        SizeMode Fill
+        FillWeight 1.05
+       }
+       Color 0.66 0.75 0.84 0.95
+       Text "SHIELD: OPEN  |  TRANSPONDER STANDBY"
        "Font Size" 14
        "Horizontal Alignment" Left
        "Vertical Alignment" Center

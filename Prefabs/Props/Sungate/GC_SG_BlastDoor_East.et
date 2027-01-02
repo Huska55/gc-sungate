@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "6E5347310000041B"
+ components {
+  MeshObject "{6E534731000041B1}" {
+   Object "{CA55A204698F07DD}Assets/Props/Sungate/SG_BlastDoor_East.xob"
+  }
+  RigidBody "{6E534731000041B2}" {
+   Mass 5000
+   ModelGeometry 1
+   Static 0
+   Kinematic 1
+  }
+  Hierarchy "{6E534731000041B3}" {
+  }
+ }
+}

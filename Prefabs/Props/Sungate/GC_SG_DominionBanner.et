@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "6E53473100000418"
+ components {
+  MeshObject "{6E53473100004181}" {
+   Object "{9CB95CFE9D81AD04}Assets/Props/Sungate/SG_Dominion_Banner.xob"
+  }
+  RigidBody "{6E53473100004182}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100004183}" {
+  }
+ }
+}

@@ -8,6 +8,6 @@ SCR_AIGroup : "{DDF3799FA1387848}Prefabs/Groups/BLUFOR/Group_US_RifleSquad.et" {
   }
  }
  m_aUnitPrefabSlots {
-  "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et" "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et"
+  "{6E53473100002011}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Leader.et" "{6E53473100002012}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_2IC.et" "{6E53473100002015}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Archaeologist.et" "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et"
  }
 }

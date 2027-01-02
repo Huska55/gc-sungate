@@ -1,0 +1,10 @@
+GenericEntity : "{61D4F80E49BF9B12}Prefabs/Items/Equipment/Compass/Compass_SY183.et" {
+ ID "6E53473100000415"
+ components {
+  GC_SG_TransponderItemComponent "{6E53473100000416}" {
+   m_sTeamCallsign "RG-1"
+   m_sAuthorizedCode "4819"
+   m_sDuressCode "9110"
+  }
+ }
+}

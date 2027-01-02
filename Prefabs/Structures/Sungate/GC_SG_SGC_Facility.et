@@ -10,6 +10,35 @@ GenericEntity {
   }
   Hierarchy "{6E53473100000463}" {
   }
+  RplComponent "{6E53473100000465}" {
+   Enabled 1
+  }
+  SlotManagerComponent "{6E53473100000466}" {
+   Slots {
+    EntitySlotInfo BlastDoor_CenterL {
+     Offset -5.12 0 8.68
+     Prefab "{6E5347310000041A}Prefabs/Props/Sungate/GC_SG_BlastDoor_Leaf.et"
+    }
+    EntitySlotInfo BlastDoor_CenterR {
+     Offset 5.12 0 8.68
+     Prefab "{6E5347310000041A}Prefabs/Props/Sungate/GC_SG_BlastDoor_Leaf.et"
+    }
+    EntitySlotInfo BlastDoor_East {
+     Offset 12.35 3.26 8.68
+     Prefab "{6E5347310000041B}Prefabs/Props/Sungate/GC_SG_BlastDoor_East.et"
+    }
+    EntitySlotInfo BlastDoor_West {
+     Offset -9.90 2.76 12.80
+     Angles 0 90 0
+     Prefab "{6E5347310000041C}Prefabs/Props/Sungate/GC_SG_BlastDoor_West.et"
+    }
+   }
+  }
+  GC_SG_FacilitySecurityComponent "{6E53473100000467}" {
+   m_iSelfDestructDuration 60
+   m_iKeyTimeoutSeconds 25
+   m_fDetonationRadius 36
+  }
   GC_SG_SGC_LightingComponent "{6E53473100000464}" {
    m_sLinkedGateName "ROC Prime"
   }
@@ -35,15 +64,45 @@ GenericEntity {
    coords 5.6 0 2.8
    angles 0 -12 0
   }
-  GameEntity : "{0E94F28FD722B1D8}Prefabs/Props/Military/Generators/GeneratorFloodlight_US_01.et" {
+  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
    ID "6E53473100000705"
-   coords -8.8 0 -2.6
-   angles 0 42 0
+   coords -13.8 5.4 -4.5
+   angles 0 90 0
   }
-  GameEntity : "{0E94F28FD722B1D8}Prefabs/Props/Military/Generators/GeneratorFloodlight_US_01.et" {
+  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
    ID "6E53473100000706"
-   coords 8.8 0 -2.6
-   angles 0 -42 0
+   coords 13.8 5.4 -4.5
+   angles 0 -90 0
+  }
+  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
+   ID "6E53473100000776"
+   coords -13.8 5.4 1.5
+   angles 0 90 0
+  }
+  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
+   ID "6E53473100000777"
+   coords 13.8 5.4 1.5
+   angles 0 -90 0
+  }
+  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
+   ID "6E53473100000778"
+   coords -13.4 0 -0.4
+   angles 0 90 0
+  }
+  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
+   ID "6E53473100000779"
+   coords 13.4 0 -0.4
+   angles 0 -90 0
+  }
+  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
+   ID "6E5347310000077A"
+   coords -12.7 0 1.4
+   angles 0 85 0
+  }
+  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
+   ID "6E5347310000077B"
+   coords 12.7 0 1.4
+   angles 0 -85 0
   }
   SCR_DestructibleBuildingEntity : "{C4EAB3F9F0AB37B2}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01_double.et" {
    ID "6E53473100000707"

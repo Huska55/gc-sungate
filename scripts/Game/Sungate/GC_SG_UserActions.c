@@ -512,3 +512,285 @@ class GC_SG_ShutdownUserAction : ScriptedUserAction
 		return false;
 	}
 }
+
+//! Transmits a carried Return Transponder authorization or duress code through an active outgoing wormhole.
+class GC_SG_TransmitTransponderUserAction : ScriptedUserAction
+{
+	[Attribute("0", UIWidgets.CheckBox, "True to transmit the silent duress code instead of the standard return code.")]
+	protected bool m_bDuressMode;
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		GC_SG_SungateComponent gate = GC_SG_ActionHelper.ResolveGate(GetOwner());
+		if (!gate || gate.GetGateState() != GC_SG_EGateState.OPEN_OUTGOING)
+			return false;
+
+		if (!gate.HasLinkedIrisDestination())
+			return false;
+
+		return GC_SG_TransponderItemComponent.FindOnCharacter(user) != null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		GC_SG_SungateComponent gate = GC_SG_ActionHelper.ResolveGate(pOwnerEntity);
+		GC_SG_TransponderItemComponent trans = GC_SG_TransponderItemComponent.FindOnCharacter(pUserEntity);
+		if (!gate || !trans)
+			return;
+
+		string code = trans.GetAuthorizedCode();
+		if (m_bDuressMode)
+			code = trans.GetDuressCode();
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (pc)
+		{
+			pc.GC_SG_RequestTransmitCode(gate.GetGateRplId(), code, trans.GetTeamCallsign());
+			return;
+		}
+
+		if (Replication.IsServer())
+		{
+			GC_SG_SungateComponent dest = gate.GetLinkedTargetGate();
+			if (dest)
+				dest.ServerReceiveTransponder(code, trans.GetTeamCallsign(), -1);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		IEntity user = SCR_PlayerController.GetLocalControlledEntity();
+		GC_SG_TransponderItemComponent trans = GC_SG_TransponderItemComponent.FindOnCharacter(user);
+		string code = "4819";
+		if (trans)
+		{
+			if (m_bDuressMode)
+				code = trans.GetDuressCode();
+			else
+				code = trans.GetAuthorizedCode();
+		}
+		else if (m_bDuressMode)
+		{
+			code = "9110";
+		}
+
+		if (m_bDuressMode)
+			outName = string.Format("Transmit DURESS Code [%1]", code);
+		else
+			outName = string.Format("Transmit Return Code [%1]", code);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}
+
+//! Resolves the parent ROC FacilitySecurityComponent for Control Room Security Panel actions.
+class GC_SG_SecurityActionHelper
+{
+	static GC_SG_FacilitySecurityComponent ResolveFacility(IEntity owner)
+	{
+		if (!owner)
+			return null;
+
+		GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.Cast(owner.FindComponent(GC_SG_FacilitySecurityComponent));
+		if (fac)
+			return fac;
+
+		GC_SG_SecurityPanelComponent panel = GC_SG_SecurityPanelComponent.Cast(owner.FindComponent(GC_SG_SecurityPanelComponent));
+		if (panel)
+			return panel.GetLinkedFacility();
+
+		return GC_SG_FacilitySecurityComponent.FindNearest(owner.GetOrigin(), 40.0);
+	}
+}
+
+//! Toggles sliding armored blast doors sealing the ROC Embarkation Room and corridors.
+class GC_SG_ToggleBlastDoorsAction : ScriptedUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		return GC_SG_SecurityActionHelper.ResolveFacility(GetOwner()) != null;
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(pOwnerEntity);
+		if (!fac)
+			return;
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (pc)
+			pc.GC_SG_RequestToggleBlastDoors(fac.GetFacilityRplId());
+		else if (Replication.IsServer())
+			fac.ServerToggleBlastDoors();
+	}
+
+	override bool GetActionNameScript(out string outName)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(GetOwner());
+		if (fac && fac.AreBlastDoorsSealed())
+			outName = "Open Armored Blast Doors";
+		else
+			outName = "Seal Armored Blast Doors";
+		return true;
+	}
+
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}
+
+//! Cycles Granite Peak Complex alert status (Normal / Standby Amber / Red Alert).
+class GC_SG_CycleAlertLevelAction : ScriptedUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		return GC_SG_SecurityActionHelper.ResolveFacility(GetOwner()) != null;
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(pOwnerEntity);
+		if (!fac)
+			return;
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (pc)
+			pc.GC_SG_RequestCycleAlertLevel(fac.GetFacilityRplId());
+		else if (Replication.IsServer())
+			fac.ServerCycleAlertLevel();
+	}
+
+	override bool GetActionNameScript(out string outName)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(GetOwner());
+		if (fac)
+			outName = string.Format("Cycle Alert Level (%1)", fac.GetAlertLevelLabel());
+		else
+			outName = "Cycle Alert Level";
+		return true;
+	}
+
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}
+
+//! Turns one of the two Self-Destruct authorization keys (A or B).
+class GC_SG_TurnDestructKeyAction : ScriptedUserAction
+{
+	[Attribute("0", UIWidgets.Slider, "Key index: 0 = Key A, 1 = Key B.", "0 1 1")]
+	protected int m_iKeyIndex;
+
+	override bool CanBeShownScript(IEntity user)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(GetOwner());
+		if (!fac)
+			return false;
+
+		return !fac.IsSelfDestructArmed() && !fac.IsKeyTurned(m_iKeyIndex);
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(pOwnerEntity);
+		if (!fac)
+			return;
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (pc)
+			pc.GC_SG_RequestTurnDestructKey(fac.GetFacilityRplId(), m_iKeyIndex);
+		else if (Replication.IsServer())
+			fac.ServerTurnDestructKey(m_iKeyIndex, -1);
+	}
+
+	override bool GetActionNameScript(out string outName)
+	{
+		string label = "A";
+		if (m_iKeyIndex == 1)
+			label = "B";
+		outName = string.Format("Turn Self-Destruct Key %1", label);
+		return true;
+	}
+
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}
+
+//! Aborts an active or partially keyed Self-Destruct sequence.
+class GC_SG_AbortDestructAction : ScriptedUserAction
+{
+	override bool CanBeShownScript(IEntity user)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(GetOwner());
+		if (!fac)
+			return false;
+
+		return fac.IsSelfDestructArmed() || fac.IsKeyTurned(0) || fac.IsKeyTurned(1);
+	}
+
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(pOwnerEntity);
+		if (!fac)
+			return;
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (pc)
+			pc.GC_SG_RequestAbortDestruct(fac.GetFacilityRplId());
+		else if (Replication.IsServer())
+			fac.ServerAbortSelfDestruct();
+	}
+
+	override bool GetActionNameScript(out string outName)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_SecurityActionHelper.ResolveFacility(GetOwner());
+		if (fac && fac.IsSelfDestructArmed())
+			outName = string.Format("ABORT SELF-DESTRUCT (T-%1s)", fac.GetSelfDestructSecondsLeft());
+		else
+			outName = "Reset Destruct Keys";
+		return true;
+	}
+
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+}

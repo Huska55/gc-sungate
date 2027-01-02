@@ -160,6 +160,155 @@ modded class SCR_PlayerController
 	}
 
 	//------------------------------------------------------------------------------------------------
+	void GC_SG_RequestTransmitCode(RplId sourceGateRplId, string code, string teamCallsign)
+	{
+		if (!sourceGateRplId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+		{
+			GC_SG_SungateComponent src = GC_SG_GateNetworkManager.FindGateByRplId(sourceGateRplId);
+			if (src && src.GetGateState() == GC_SG_EGateState.OPEN_OUTGOING)
+			{
+				GC_SG_SungateComponent dest = src.GetLinkedTargetGate();
+				if (dest)
+					dest.ServerReceiveTransponder(code, teamCallsign, GetPlayerId());
+			}
+			return;
+		}
+
+		Rpc(RpcAsk_GC_SG_TransmitCode, sourceGateRplId, code, teamCallsign);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_GC_SG_TransmitCode(RplId sourceGateRplId, string code, string teamCallsign)
+	{
+		GC_SG_SungateComponent src = GC_SG_GateNetworkManager.FindGateByRplId(sourceGateRplId);
+		if (!src || !GC_SG_ValidateInteract(src.GetOwner(), 18.0, 0.50))
+			return;
+
+		if (src.GetGateState() != GC_SG_EGateState.OPEN_OUTGOING)
+			return;
+
+		GC_SG_SungateComponent dest = src.GetLinkedTargetGate();
+		if (dest)
+			dest.ServerReceiveTransponder(code, teamCallsign, GetPlayerId());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void GC_SG_RequestToggleBlastDoors(RplId facilityRplId)
+	{
+		if (!facilityRplId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+		{
+			GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+			if (fac)
+				fac.ServerToggleBlastDoors();
+			return;
+		}
+
+		Rpc(RpcAsk_GC_SG_ToggleBlastDoors, facilityRplId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_GC_SG_ToggleBlastDoors(RplId facilityRplId)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+		if (!fac || !GC_SG_ValidateInteract(fac.GetOwner(), 28.0, 0.40))
+			return;
+
+		fac.ServerToggleBlastDoors();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void GC_SG_RequestCycleAlertLevel(RplId facilityRplId)
+	{
+		if (!facilityRplId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+		{
+			GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+			if (fac)
+				fac.ServerCycleAlertLevel();
+			return;
+		}
+
+		Rpc(RpcAsk_GC_SG_CycleAlertLevel, facilityRplId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_GC_SG_CycleAlertLevel(RplId facilityRplId)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+		if (!fac || !GC_SG_ValidateInteract(fac.GetOwner(), 28.0, 0.40))
+			return;
+
+		fac.ServerCycleAlertLevel();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void GC_SG_RequestTurnDestructKey(RplId facilityRplId, int keyIndex)
+	{
+		if (!facilityRplId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+		{
+			GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+			if (fac)
+				fac.ServerTurnDestructKey(keyIndex, GetPlayerId());
+			return;
+		}
+
+		Rpc(RpcAsk_GC_SG_TurnDestructKey, facilityRplId, keyIndex);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_GC_SG_TurnDestructKey(RplId facilityRplId, int keyIndex)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+		if (!fac || !GC_SG_ValidateInteract(fac.GetOwner(), 28.0, 0.40))
+			return;
+
+		fac.ServerTurnDestructKey(keyIndex, GetPlayerId());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void GC_SG_RequestAbortDestruct(RplId facilityRplId)
+	{
+		if (!facilityRplId.IsValid())
+			return;
+
+		if (Replication.IsServer())
+		{
+			GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+			if (fac)
+				fac.ServerAbortSelfDestruct();
+			return;
+		}
+
+		Rpc(RpcAsk_GC_SG_AbortDestruct, facilityRplId);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_GC_SG_AbortDestruct(RplId facilityRplId)
+	{
+		GC_SG_FacilitySecurityComponent fac = GC_SG_FacilitySecurityComponent.FindByRplId(facilityRplId);
+		if (!fac || !GC_SG_ValidateInteract(fac.GetOwner(), 28.0, 0.40))
+			return;
+
+		fac.ServerAbortSelfDestruct();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	void GC_SG_RequestDHDKeyPress(RplId dhdRplId, int keySlot)
 	{
 		if (!dhdRplId.IsValid())

@@ -179,6 +179,20 @@ GenericEntity {
      }
      VisibilityRange 3.5
     }
+    GC_SG_TransmitTransponderUserAction "{6E53473100000730}" {
+     ParentContextList {
+      "dhd_util"
+     }
+     VisibilityRange 4.0
+     m_bDuressMode 0
+    }
+    GC_SG_TransmitTransponderUserAction "{6E53473100000731}" {
+     ParentContextList {
+      "dhd_util"
+     }
+     VisibilityRange 4.0
+     m_bDuressMode 1
+    }
    }
   }
  }

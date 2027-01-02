@@ -18,5 +18,10 @@ GenericEntity {
    coords 0 3.6 9.6
    angles 0 180 0
   }
+  GenericEntity : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
+   ID "6E53473100002215"
+   coords -2.1 3.6 9.6
+   angles 0 180 0
+  }
  }
 }

@@ -9,6 +9,14 @@ enum GC_SG_EGateState
 	OPEN_INTERWORLD = 6
 }
 
+enum GC_SG_ETransponderStatus
+{
+	NONE = 0,
+	VALID = 1,
+	INVALID = 2,
+	DURESS = 3
+}
+
 //! Configured external-map destination (triggers whole-server scenario transition when dialed).
 [BaseContainerProps()]
 class GC_SG_ExternalWorldEntry
@@ -69,6 +77,12 @@ class GC_SG_SungateComponent : ScriptComponent
 
 	[Attribute("0", UIWidgets.CheckBox, "Eliminate incoming entities that strike the closed Iris (false = block and repel safely).")]
 	protected bool m_bLethalIris;
+
+	[Attribute("4819", UIWidgets.EditBox, "Valid 4-digit Return Transponder code accepted through this gate's Aperture Shield.")]
+	protected string m_sAuthorizedTransponderCode;
+
+	[Attribute("9110", UIWidgets.EditBox, "Silent duress code indicating a hostile or compromised incoming team.")]
+	protected string m_sDuressTransponderCode;
 
 	[Attribute("0", UIWidgets.CheckBox, "Treat this gate as the default arrival gate after an interworld scenario jump.")]
 	protected bool m_bIsDefaultArrivalGate;
@@ -137,6 +151,18 @@ class GC_SG_SungateComponent : ScriptComponent
 	[RplProp()]
 	protected int m_iIrisImpactCount;
 
+	[RplProp(onRplName: "OnGateStateChanged")]
+	protected int m_eTransponderStatus;
+
+	[RplProp(onRplName: "OnGateStateChanged")]
+	protected string m_sTransponderTeam;
+
+	[RplProp(onRplName: "OnGateStateChanged")]
+	protected string m_sTransponderCode;
+
+	[RplProp(onRplName: "OnGateStateChanged")]
+	protected int m_iTransponderSeqId;
+
 	// Mission-maker ScriptInvokers
 	protected ref ScriptInvoker m_OnGateOpened;
 	protected ref ScriptInvoker m_OnGateClosed;
@@ -171,6 +197,7 @@ class GC_SG_SungateComponent : ScriptComponent
 	protected LightEntity m_GateLight;
 	protected LightEntity m_GateLightBack;
 	protected LightEntity m_ChevronFlashLight;
+	protected LightEntity m_IrisSparkLight;
 	protected bool m_bLightIsKawoosh;
 	protected float m_fCurrentRingAngle;
 	protected float m_fServerRingAngle;
@@ -460,6 +487,77 @@ class GC_SG_SungateComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	int GetTransponderStatus()
+	{
+		return m_eTransponderStatus;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetTransponderTeam()
+	{
+		return m_sTransponderTeam;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetTransponderCode()
+	{
+		return m_sTransponderCode;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool HasLinkedIrisDestination()
+	{
+		GC_SG_SungateComponent dest = ResolveTargetGate();
+		return dest && dest.HasIris();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	GC_SG_SungateComponent GetLinkedTargetGate()
+	{
+		return ResolveTargetGate();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void ServerReceiveTransponder(string code, string teamCallsign, int senderPlayerId = -1)
+	{
+		if (!Replication.IsServer())
+			return;
+
+		if (m_eState != GC_SG_EGateState.OPEN_INCOMING && m_eState != GC_SG_EGateState.KAWOOSH)
+			return;
+
+		string cleanCode = code;
+		cleanCode.TrimInPlace();
+		string cleanTeam = teamCallsign;
+		cleanTeam.TrimInPlace();
+		if (cleanTeam.IsEmpty())
+			cleanTeam = "UNKNOWN";
+
+		if (!m_sAuthorizedTransponderCode.IsEmpty() && cleanCode == m_sAuthorizedTransponderCode)
+		{
+			m_eTransponderStatus = GC_SG_ETransponderStatus.VALID;
+			m_sLastStatusMessage = string.Format("CODE VALID: %1 [%2]", cleanTeam, cleanCode);
+		}
+		else if (!m_sDuressTransponderCode.IsEmpty() && cleanCode == m_sDuressTransponderCode)
+		{
+			m_eTransponderStatus = GC_SG_ETransponderStatus.DURESS;
+			m_sLastStatusMessage = string.Format("!!! DURESS: %1 [%2] !!!", cleanTeam, cleanCode);
+		}
+		else
+		{
+			m_eTransponderStatus = GC_SG_ETransponderStatus.INVALID;
+			m_sLastStatusMessage = string.Format("INVALID CODE: %1", cleanTeam);
+		}
+
+		m_sTransponderTeam = cleanTeam;
+		m_sTransponderCode = cleanCode;
+		m_iTransponderSeqId++;
+		SyncState();
+		Rpc(RpcDo_PlayTransponderAlert, m_eTransponderStatus);
+		RpcDo_PlayTransponderAlert(m_eTransponderStatus);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	int GetEmbarkedPlayerCount()
 	{
 		return m_aEmbarkedPlayers.Count();
@@ -533,9 +631,9 @@ class GC_SG_SungateComponent : ScriptComponent
 
 		m_bIrisClosed = closed;
 		if (closed)
-			m_sLastStatusMessage = "IRIS CLOSED";
+			m_sLastStatusMessage = "SHIELD CLOSED";
 		else
-			m_sLastStatusMessage = "IRIS OPEN";
+			m_sLastStatusMessage = "SHIELD OPEN";
 
 		SyncState();
 		Rpc(RpcDo_PlayIrisMove);
@@ -956,8 +1054,15 @@ class GC_SG_SungateComponent : ScriptComponent
 		m_iTargetGateRplId = sourceGateRplId;
 		m_sActiveTargetName = sourceName;
 		m_iLockedChevrons = 7;
+		m_eTransponderStatus = GC_SG_ETransponderStatus.NONE;
+		m_sTransponderTeam = "";
+		m_sTransponderCode = "";
+		m_iIrisImpactCount = 0;
 		m_eState = GC_SG_EGateState.KAWOOSH;
-		m_sLastStatusMessage = string.Format("INCOMING <- %1", sourceName);
+		if (m_bHasIris)
+			m_sLastStatusMessage = "UNIDENTIFIED INCOMING - CLOSE SHIELD";
+		else
+			m_sLastStatusMessage = string.Format("INCOMING <- %1", sourceName);
 		SyncState();
 		Rpc(RpcDo_PlayKawoosh);
 		RpcDo_PlayKawoosh();
@@ -1099,6 +1204,10 @@ class GC_SG_SungateComponent : ScriptComponent
 		m_ActiveExternalWorld = null;
 		m_aEmbarkedPlayers.Clear();
 		m_bInterworldJumpScheduled = false;
+		m_eTransponderStatus = GC_SG_ETransponderStatus.NONE;
+		m_sTransponderTeam = "";
+		m_sTransponderCode = "";
+		m_iIrisImpactCount = 0;
 		m_sLastStatusMessage = "READY";
 		m_mPrevEntityLocalPos.Clear();
 		SyncState();
@@ -1258,7 +1367,7 @@ class GC_SG_SungateComponent : ScriptComponent
 			return;
 
 		m_iIrisImpactCount++;
-		m_sLastStatusMessage = "IRIS IMPACT DETECTED";
+		m_sLastStatusMessage = "SHIELD IMPACT DETECTED";
 		SyncState();
 		Rpc(RpcDo_PlayIrisImpact);
 		RpcDo_PlayIrisImpact();
@@ -1592,6 +1701,8 @@ class GC_SG_SungateComponent : ScriptComponent
 			GetOwner().AddChild(m_ChevronFlashLight, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
 
 		GetGame().GetCallqueue().Remove(ClearChevronFlashLight);
+		GetGame().GetCallqueue().Remove(ClearIrisSparkLight);
+		GetGame().GetCallqueue().Remove(PlayLocalDHDKeySound);
 		GetGame().GetCallqueue().CallLater(ClearChevronFlashLight, 450, false);
 	}
 
@@ -1668,6 +1779,48 @@ class GC_SG_SungateComponent : ScriptComponent
 	{
 		PlayOneShotSound("SOUND_SG_IRIS_IMPACT");
 		SpawnSplashParticle(0.25);
+		SpawnIrisSparkLight();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SpawnIrisSparkLight()
+	{
+		if (System.IsConsoleApp() || !GetOwner())
+			return;
+
+		ClearIrisSparkLight();
+		vector worldPos = GetOwner().CoordToParent(Vector(0.0, GATE_CENTER_Y, 0.30));
+		m_IrisSparkLight = LightEntity.CreateLight(LightType.POINT, 0, 11.0, Color.FromRGBA(255, 165, 55, 255), 5.2, worldPos, vector.Zero);
+		if (m_IrisSparkLight)
+			GetOwner().AddChild(m_IrisSparkLight, -1, EAddChildFlags.AUTO_TRANSFORM | EAddChildFlags.RECALC_LOCAL_TRANSFORM);
+
+		GetGame().GetCallqueue().Remove(ClearIrisSparkLight);
+		GetGame().GetCallqueue().CallLater(ClearIrisSparkLight, 250, false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ClearIrisSparkLight()
+	{
+		if (m_IrisSparkLight)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_IrisSparkLight);
+			m_IrisSparkLight = null;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Broadcast)]
+	protected void RpcDo_PlayTransponderAlert(int status)
+	{
+		if (status == GC_SG_ETransponderStatus.VALID)
+		{
+			PlayOneShotSound("SOUND_SG_DHD_KEY");
+			GetGame().GetCallqueue().CallLater(PlayLocalDHDKeySound, 180, false);
+		}
+		else
+		{
+			PlayOneShotSound("SOUND_SG_DIAL_FAIL");
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -2316,6 +2469,8 @@ class GC_SG_SungateComponent : ScriptComponent
 		GetGame().GetCallqueue().Remove(SpawnKawooshBurstMid);
 		GetGame().GetCallqueue().Remove(SpawnKawooshBurstFar);
 		GetGame().GetCallqueue().Remove(ClearChevronFlashLight);
+		GetGame().GetCallqueue().Remove(ClearIrisSparkLight);
+		GetGame().GetCallqueue().Remove(PlayLocalDHDKeySound);
 
 		if (m_bSpinPlaying)
 		{
@@ -2338,6 +2493,7 @@ class GC_SG_SungateComponent : ScriptComponent
 			m_GateLightBack = null;
 		}
 		ClearChevronFlashLight();
+		ClearIrisSparkLight();
 
 		super.OnDelete(owner);
 	}

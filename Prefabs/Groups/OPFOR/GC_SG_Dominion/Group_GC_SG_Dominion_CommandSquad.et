@@ -1,0 +1,13 @@
+SCR_AIGroup : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+ ID "0000000000000001"
+ components {
+  SCR_EditableGroupComponent "{50D291F6C83FA532}" {
+   m_UIInfo SCR_EditableGroupUIInfo "{5298E609432D192D}" {
+    Name "Dominion Command Squad (5-man)"
+   }
+  }
+ }
+ m_aUnitPrefabSlots {
+  "{6E53473100002306}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_Commander.et" "{6E53473100002303}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_TempleGuard.et" "{6E53473100002303}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_TempleGuard.et" "{6E53473100002304}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_Heavy.et" "{6E53473100002305}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_Marksman.et"
+ }
+}

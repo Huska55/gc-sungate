@@ -113,7 +113,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004182}" {
      m_iOrder 2
      m_sTitle "Enemy Forces"
-     m_sContent "Approximately a reinforced platoon of hostile light infantry holds the ruined outer temple and the base of the Great Pyramid. Expect mobile patrols across the plateau, machine-gun overwatch, and static sentries guarding both sites. No armor has been reported."
+     m_sContent "Approximately a reinforced platoon of hostile Dominion Guards and armored Temple Guards holds the ruined outer temple and the base of the Great Pyramid. Expect mobile patrols across the plateau, heavy gunner overwatch, and static sentries guarding both sites. No armor has been reported."
      m_aFactionKeys {
       "US"
      }
@@ -145,7 +145,7 @@ GC_LobbyGameMode PyramidOp_LobbyMode : "{A79C4E0A43DEB821}Prefabs/MP/Modes/GC_Lo
     GC_Briefing "{6E53473100004186}" {
      m_iOrder 10
      m_sTitle "Mission Notes"
-     m_sContent "Interact with the 3D buttons on the ROC Dialing Computer or off-world Ring Dialers (an on-screen address hint guides each symbol and target selection). Interact with the telemetry case at the ruined temple and the comms pack inside the Great Pyramid holding pen to rally RG-5. Keep clear of the front of the Sungate during vortex eruption. To fly the Recon Drone before deployment, pick up the Drone Controller near the ramp (or use the Control Room Command Station), select Connect To Drone, and use Left Shift/Ctrl for altitude, WASD to fly, N for night sight, and Right Shift to re-enter camera."
+     m_sContent "Interact with the 3D buttons on the ROC Dialing Computer or off-world Ring Dialers (an on-screen address hint guides each symbol and target selection). Team leaders, 2ICs, the RG-1 Archaeologist, and Command staff carry Return Transponders: transmit your 4-digit return code (or silent duress code) through an open wormhole before crossing ROC Prime's Titanium Aperture Shield. The Control Room Security Panel seals the armored blast doors, sets alert klaxons, and houses the two-key self-destruct override. Interact with the telemetry case at the ruined temple and the comms pack inside the Great Pyramid holding pen to rally RG-5. Keep clear of the front of the Sungate during vortex eruption. To fly the Recon Drone before deployment, pick up the Drone Controller near the ramp (or use the Control Room Command Station), select Connect To Drone, and use Left Shift/Ctrl for altitude, WASD to fly, N for night sight, and Right Shift to re-enter camera."
      m_aFactionKeys {
       "US"
      }
@@ -337,6 +337,10 @@ GenericEntity ROC_Console_Control : "{6E53473100000413}Prefabs/Props/Sungate/GC_
   }
  }
  coords 2620.0 171.20 1990.2
+ angles 0 180 0
+}
+GenericEntity ROC_SecurityPanel : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
+ coords 2617.9 171.20 1990.2
  angles 0 180 0
 }
 GenericEntity ROC_Console_Ramp : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
@@ -704,7 +708,7 @@ SCR_ChimeraCharacter RG5_Captive_4 : "{6E53473100002014}Prefabs/Characters/Facti
  coords 2076.2 166.81 1522.8
  angles 0 -35 0
 }
-$grp SCR_ChimeraCharacter : "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et" {
+$grp SCR_ChimeraCharacter : "{6E53473100002303}Prefabs/Characters/Factions/OPFOR/GC_SG_Dominion/Character_GC_SG_Dominion_TempleGuard.et" {
  {
   components {
    ChimeraAIControlComponent "{520EA1D2DB109F34}" {
@@ -750,6 +754,42 @@ $grp SCR_ChimeraCharacter : "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR
   angleY 180
  }
 }
+GenericEntity Dominion_Obelisk_LZ1 : "{6E53473100000416}Prefabs/Props/Sungate/GC_SG_Obelisk.et" {
+ coords 1933.5 165.53 1735.5
+ angles 0 135 0
+}
+GenericEntity Dominion_Obelisk_LZ2 : "{6E53473100000416}Prefabs/Props/Sungate/GC_SG_Obelisk.et" {
+ coords 1946.5 165.53 1735.5
+ angles 0 135 0
+}
+GenericEntity Dominion_Brazier_LZ1 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
+ coords 1937.0 165.53 1725.5
+ angles 0 0 0
+}
+GenericEntity Dominion_Brazier_LZ2 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
+ coords 1943.5 165.53 1725.5
+ angles 0 0 0
+}
+GenericEntity Dominion_Banner_Temple1 : "{6E53473100000418}Prefabs/Props/Sungate/GC_SG_DominionBanner.et" {
+ coords 2044.0 166.81 1592.0
+ angles 0 315 0
+}
+GenericEntity Dominion_Banner_Temple2 : "{6E53473100000418}Prefabs/Props/Sungate/GC_SG_DominionBanner.et" {
+ coords 2052.0 166.81 1592.0
+ angles 0 315 0
+}
+GenericEntity Dominion_Brazier_Pyramid1 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
+ coords 2069.5 166.81 1530.5
+ angles 0 0 0
+}
+GenericEntity Dominion_Brazier_Pyramid2 : "{6E53473100000417}Prefabs/Props/Sungate/GC_SG_Brazier.et" {
+ coords 2080.5 166.81 1530.5
+ angles 0 0 0
+}
+GenericEntity Dominion_Obelisk_Pyramid : "{6E53473100000416}Prefabs/Props/Sungate/GC_SG_Obelisk.et" {
+ coords 2075.0 166.81 1515.5
+ angles 0 0 0
+}
 SCR_DefendWaypoint WP_Temple_Defend : "{93291E72AC23930F}Prefabs/AI/Waypoints/AIWaypoint_Defend.et" {
  coords 2048.0 166.81 1595.0
  CompletionRadius 35
@@ -781,37 +821,37 @@ AIWaypointCycle WP_Patrol_Cycle : "{35BD6541CBB8AC08}Prefabs/AI/Waypoints/AIWayp
   "WP_Patrol_1" "WP_Patrol_2" "WP_Patrol_3"
  }
 }
-SCR_AIGroup OPFOR_Temple_Guards : "{657590C1EC9E27D3}Prefabs/Groups/OPFOR/Group_USSR_LightFireTeam.et" {
+SCR_AIGroup OPFOR_Temple_Guards : "{6E53473100002401}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_Patrol.et" {
  coords 2042.0 166.81 1588.0
  m_aStaticWaypoints {
   "WP_Temple_Defend"
  }
 }
-SCR_AIGroup OPFOR_Temple_Sentry : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+SCR_AIGroup OPFOR_Temple_Sentry : "{6E53473100002401}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_Patrol.et" {
  coords 2025.0 166.81 1620.0
  m_aStaticWaypoints {
   "WP_Temple_Defend"
  }
 }
-SCR_AIGroup OPFOR_Pyramid_Garrison : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+SCR_AIGroup OPFOR_Pyramid_Garrison : "{6E53473100002402}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_TempleGuard.et" {
  coords 2083.0 166.81 1531.0
  m_aStaticWaypoints {
   "WP_Pyramid_Defend"
  }
 }
-SCR_AIGroup OPFOR_Pyramid_MG : "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et" {
+SCR_AIGroup OPFOR_Pyramid_MG : "{6E53473100002403}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_HeavyTeam.et" {
  coords 2125.0 166.81 1485.0
  m_aStaticWaypoints {
   "WP_MG_Overwatch"
  }
 }
-SCR_AIGroup OPFOR_Dune_Patrol : "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et" {
+SCR_AIGroup OPFOR_Dune_Patrol : "{6E53473100002404}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_CommandSquad.et" {
  coords 2085.0 166.81 1545.0
  m_aStaticWaypoints {
   "WP_Patrol_Cycle"
  }
 }
-SCR_AIGroup OPFOR_West_Flank_Sentry : "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et" {
+SCR_AIGroup OPFOR_West_Flank_Sentry : "{6E53473100002401}Prefabs/Groups/OPFOR/GC_SG_Dominion/Group_GC_SG_Dominion_Patrol.et" {
  coords 1420.0 162.91 1180.0
  m_aStaticWaypoints {
   "WP_West_Sentry"

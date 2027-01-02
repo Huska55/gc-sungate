@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{E6EDFEFC27A3E431}Assets/Props/Sungate/SG_BlastDoor_West.xob"
+ Configurations {
+  TXOResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6C44062ACF9A4EAE}" {
+     SourceMaterial "SG_SGC_Metal"
+     AssignedMaterial "{6E5347310000022D}Assets/Props/Sungate/Data/SG_SGC_Metal.emat"
+    }
+    MaterialAssignClass "{6C44062ACF9A4F49}" {
+     SourceMaterial "SG_Chevron_Glow"
+     AssignedMaterial "{6E53473100000225}Assets/Props/Sungate/Data/SG_Chevron_Glow.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SG_BlastDoor_West {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_SG_BlastDoor_West {
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{6C44062ACF5EF8CB}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6C44062ACF5EF8A5}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{6C44062ACF5EF943}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass PS4 : PC {
+   Common TXOCommonClass "{6C44062ACF5EF960}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass PS5 : PC {
+   Common TXOCommonClass "{6C44062ACF5EF909}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6C44062ACF5EF928}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  TXOResourceClass Xbox : PC {
+   Common TXOCommonClass "{6C44062ACF5EF9CE}" {
+   }
+  }
+ }
+}

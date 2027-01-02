@@ -13,6 +13,10 @@ SCR_LoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutMana
    m_sLoadoutName "RG Recon Medic"
    m_sLoadoutResource "{6E53473100002013}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Medic.et"
   }
+  SCR_FactionPlayerLoadout "{6E53473100004030}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
+   m_sLoadoutName "RG Recon Archaeologist (M9)"
+   m_sLoadoutResource "{6E53473100002015}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Archaeologist.et"
+  }
   SCR_FactionPlayerLoadout "{6E53473100004023}" : "{CD2D7DE9699701DB}Configs/Loadouts/US/Regular/Loadout_US_Base.conf" {
    m_sLoadoutName "RG Recon Heavy"
    m_sLoadoutResource "{6E53473100002014}Prefabs/Characters/Factions/BLUFOR/GC_SGC/Character_GC_SGC_SG_Heavy.et"

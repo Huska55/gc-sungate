@@ -1,0 +1,112 @@
+GenericEntity {
+ ID "6E53473100000419"
+ components {
+  MeshObject "{6E53473100000901}" {
+   Object "{DB3E59A1A43A5B7B}Assets/Props/Sungate/SG_SecurityPanel.xob"
+  }
+  RigidBody "{6E53473100000902}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100000903}" {
+  }
+  RplComponent "{6E53473100000904}" {
+   Enabled 1
+  }
+  SlotManagerComponent "{6E53473100000905}" {
+   Slots {
+    EntitySlotInfo Lamp_Lockdown {
+     Offset -0.45 0.96 0.14
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Lamp_Alert {
+     Offset -0.15 0.96 0.14
+     Prefab "{6E53473100000408}Prefabs/Props/Sungate/GC_SG_DHD_Key.et"
+    }
+    EntitySlotInfo Lamp_KeyA {
+     Offset 0.20 0.96 0.14
+     Prefab "{6E53473100000409}Prefabs/Props/Sungate/GC_SG_Console_Engage.et"
+    }
+    EntitySlotInfo Lamp_KeyB {
+     Offset 0.48 0.96 0.14
+     Prefab "{6E53473100000409}Prefabs/Props/Sungate/GC_SG_Console_Engage.et"
+    }
+   }
+  }
+  GC_SG_SecurityPanelComponent "{6E53473100000906}" {
+   m_fAutoLinkRadius 40
+  }
+  ActionsManagerComponent "{6E53473100000907}" {
+   ActionContexts {
+    UserActionContext "{6E53473100000911}" {
+     ContextName "sec_lockdown"
+     Position PointInfo "{6E53473100000921}" {
+      Offset -0.45 0.99 0.14
+     }
+     Radius 0.20
+    }
+    UserActionContext "{6E53473100000912}" {
+     ContextName "sec_alert"
+     Position PointInfo "{6E53473100000922}" {
+      Offset -0.15 0.99 0.14
+     }
+     Radius 0.20
+    }
+    UserActionContext "{6E53473100000913}" {
+     ContextName "sec_key_a"
+     Position PointInfo "{6E53473100000923}" {
+      Offset 0.20 0.99 0.14
+     }
+     Radius 0.18
+    }
+    UserActionContext "{6E53473100000914}" {
+     ContextName "sec_key_b"
+     Position PointInfo "{6E53473100000924}" {
+      Offset 0.48 0.99 0.14
+     }
+     Radius 0.18
+    }
+   }
+   additionalActions {
+    GC_SG_ToggleBlastDoorsAction "{6E53473100000931}" {
+     ParentContextList {
+      "sec_lockdown"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_CycleAlertLevelAction "{6E53473100000932}" {
+     ParentContextList {
+      "sec_alert"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_TurnDestructKeyAction "{6E53473100000933}" {
+     ParentContextList {
+      "sec_key_a"
+     }
+     VisibilityRange 3.5
+     m_iKeyIndex 0
+    }
+    GC_SG_AbortDestructAction "{6E53473100000934}" {
+     ParentContextList {
+      "sec_key_a"
+     }
+     VisibilityRange 3.5
+    }
+    GC_SG_TurnDestructKeyAction "{6E53473100000935}" {
+     ParentContextList {
+      "sec_key_b"
+     }
+     VisibilityRange 3.5
+     m_iKeyIndex 1
+    }
+    GC_SG_AbortDestructAction "{6E53473100000936}" {
+     ParentContextList {
+      "sec_key_b"
+     }
+     VisibilityRange 3.5
+    }
+   }
+  }
+ }
+}

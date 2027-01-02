@@ -13,10 +13,16 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 	protected LightEntity m_KlaxonLeft;
 	protected LightEntity m_KlaxonRight;
 	protected LightEntity m_KlaxonAssembly;
+	protected LightEntity m_KlaxonControl;
+	protected LightEntity m_AmberLeft;
+	protected LightEntity m_AmberRight;
 	protected GC_SG_SungateComponent m_LinkedGate;
+	protected GC_SG_FacilitySecurityComponent m_FacilitySecurity;
 	protected float m_fKlaxonTimer;
+	protected float m_fKlaxonSoundTimer;
 	protected bool m_bAlertActive;
 	protected bool m_bKlaxonsVisible;
+	protected bool m_bAmberVisible;
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -61,6 +67,20 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 			m_aStaticLights.Insert(l);
 
 		l = CreateFacilityLight(owner, Vector(8.2, 9.4, -7.8), Color.FromRGBA(198, 212, 228, 255), 16.0, 3.1);
+		if (l)
+			m_aStaticLights.Insert(l);
+
+		// Wall-mounted bunker sconce illumination replacing wheeled floodlight trailers
+		l = CreateFacilityLight(owner, Vector(-12.6, 5.2, -4.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.2);
+		if (l)
+			m_aStaticLights.Insert(l);
+		l = CreateFacilityLight(owner, Vector(12.6, 5.2, -4.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.2);
+		if (l)
+			m_aStaticLights.Insert(l);
+		l = CreateFacilityLight(owner, Vector(-12.6, 5.2, 1.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.0);
+		if (l)
+			m_aStaticLights.Insert(l);
+		l = CreateFacilityLight(owner, Vector(12.6, 5.2, 1.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.0);
 		if (l)
 			m_aStaticLights.Insert(l);
 
@@ -121,8 +141,32 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 		m_KlaxonLeft = CreateFacilityLight(owner, Vector(-9.5, 6.2, -9.2), Color.FromRGBA(255, 56, 18, 255), 15.0, 4.5);
 		m_KlaxonRight = CreateFacilityLight(owner, Vector(9.5, 6.2, -9.2), Color.FromRGBA(255, 56, 18, 255), 15.0, 4.5);
 		m_KlaxonAssembly = CreateFacilityLight(owner, Vector(0.0, 3.1, 17.4), Color.FromRGBA(255, 56, 18, 255), 12.0, 4.1);
+		m_KlaxonControl = CreateFacilityLight(owner, Vector(0.0, 6.9, 10.6), Color.FromRGBA(255, 42, 18, 255), 11.0, 3.8);
+		m_AmberLeft = CreateFacilityLight(owner, Vector(-9.5, 6.2, -9.2), Color.FromRGBA(255, 168, 32, 255), 15.0, 3.9);
+		m_AmberRight = CreateFacilityLight(owner, Vector(9.5, 6.2, -9.2), Color.FromRGBA(255, 168, 32, 255), 15.0, 3.9);
 		m_bKlaxonsVisible = true;
+		m_bAmberVisible = true;
 		SetKlaxonsVisible(false);
+		SetAmberVisible(false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SetAmberVisible(bool visible)
+	{
+		if (m_bAmberVisible == visible)
+			return;
+
+		m_bAmberVisible = visible;
+		if (visible)
+		{
+			if (m_AmberLeft) m_AmberLeft.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_AmberRight) m_AmberRight.SetFlags(EntityFlags.VISIBLE, false);
+		}
+		else
+		{
+			if (m_AmberLeft) m_AmberLeft.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_AmberRight) m_AmberRight.ClearFlags(EntityFlags.VISIBLE, false);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -140,6 +184,8 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 				m_KlaxonRight.SetFlags(EntityFlags.VISIBLE, false);
 			if (m_KlaxonAssembly)
 				m_KlaxonAssembly.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonControl)
+				m_KlaxonControl.SetFlags(EntityFlags.VISIBLE, false);
 		}
 		else
 		{
@@ -149,6 +195,8 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 				m_KlaxonRight.ClearFlags(EntityFlags.VISIBLE, false);
 			if (m_KlaxonAssembly)
 				m_KlaxonAssembly.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonControl)
+				m_KlaxonControl.ClearFlags(EntityFlags.VISIBLE, false);
 		}
 	}
 
@@ -161,27 +209,71 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 		if (!m_LinkedGate && !m_sLinkedGateName.IsEmpty())
 			m_LinkedGate = GC_SG_GateNetworkManager.FindGateByName(m_sLinkedGateName);
 
-		bool wantAlert = false;
-		if (m_LinkedGate)
+		if (!m_FacilitySecurity)
+			m_FacilitySecurity = GC_SG_FacilitySecurityComponent.Cast(owner.FindComponent(GC_SG_FacilitySecurityComponent));
+
+		bool wantRed = false;
+		bool wantAmber = false;
+		bool facilityRed = false;
+		if (m_FacilitySecurity)
 		{
-			GC_SG_EGateState st = m_LinkedGate.GetGateState();
-			wantAlert = (st == GC_SG_EGateState.DIALING || st == GC_SG_EGateState.KAWOOSH || st == GC_SG_EGateState.OPEN_INCOMING);
+			if (m_FacilitySecurity.IsSelfDestructArmed() || m_FacilitySecurity.GetAlertLevel() == GC_SG_EAlertLevel.RED_ALERT)
+			{
+				wantRed = true;
+				facilityRed = true;
+			}
+			else if (m_FacilitySecurity.GetAlertLevel() == GC_SG_EAlertLevel.STANDBY_AMBER)
+			{
+				wantAmber = true;
+			}
 		}
 
-		if (!wantAlert)
+		if (!wantRed && m_LinkedGate)
+		{
+			GC_SG_EGateState st = m_LinkedGate.GetGateState();
+			wantRed = (st == GC_SG_EGateState.DIALING || st == GC_SG_EGateState.KAWOOSH || st == GC_SG_EGateState.OPEN_INCOMING);
+		}
+
+		if (!wantRed && !wantAmber)
 		{
 			if (m_bAlertActive)
 			{
 				SetKlaxonsVisible(false);
+				SetAmberVisible(false);
 				m_bAlertActive = false;
 			}
+			m_fKlaxonSoundTimer = 0.0;
 			return;
 		}
 
 		m_bAlertActive = true;
 		m_fKlaxonTimer += timeSlice;
-		bool pulseOn = (Math.Sin(m_fKlaxonTimer * 5.2) > 0.0);
-		SetKlaxonsVisible(pulseOn);
+		if (wantRed)
+		{
+			SetAmberVisible(false);
+			float freq = 5.2;
+			if (facilityRed)
+				freq = 7.5;
+			SetKlaxonsVisible(Math.Sin(m_fKlaxonTimer * freq) > 0.0);
+			if (facilityRed)
+			{
+				m_fKlaxonSoundTimer += timeSlice;
+				if (m_fKlaxonSoundTimer >= 3.2)
+				{
+					m_fKlaxonSoundTimer = 0.0;
+					vector mat[4];
+					owner.GetWorldTransform(mat);
+					mat[3] = owner.CoordToParent(Vector(0.0, 6.2, 0.0));
+					AudioSystem.PlayEvent("{6E53473100000100}Sounds/Sungate/GC_SG_Sungate.acp", "SOUND_SG_DIAL_FAIL", mat);
+				}
+			}
+		}
+		else
+		{
+			SetKlaxonsVisible(false);
+			SetAmberVisible(Math.Sin(m_fKlaxonTimer * 3.0) > 0.0);
+			m_fKlaxonSoundTimer = 0.0;
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -201,6 +293,21 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 		{
 			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonAssembly);
 			m_KlaxonAssembly = null;
+		}
+		if (m_KlaxonControl)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonControl);
+			m_KlaxonControl = null;
+		}
+		if (m_AmberLeft)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_AmberLeft);
+			m_AmberLeft = null;
+		}
+		if (m_AmberRight)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_AmberRight);
+			m_AmberRight = null;
 		}
 		foreach (LightEntity light : m_aStaticLights)
 		{

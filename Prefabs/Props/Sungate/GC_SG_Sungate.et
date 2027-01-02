@@ -112,6 +112,20 @@ GenericEntity {
      }
      VisibilityRange 4.5
     }
+    GC_SG_TransmitTransponderUserAction "{6E5347310000042C}" {
+     ParentContextList {
+      "sungate_controls"
+     }
+     VisibilityRange 4.5
+     m_bDuressMode 0
+    }
+    GC_SG_TransmitTransponderUserAction "{6E5347310000042D}" {
+     ParentContextList {
+      "sungate_controls"
+     }
+     VisibilityRange 4.5
+     m_bDuressMode 1
+    }
    }
   }
  }

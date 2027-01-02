@@ -51,6 +51,7 @@ class GC_SG_DHDComponent : ScriptComponent
 	protected static TextWidget s_wHintNext;
 	protected static TextWidget s_wHintBuffer;
 	protected static TextWidget s_wHintStatus;
+	protected static TextWidget s_wHintSecurity;
 
 	// Maps sequence symbol index (0..5) to physical 3D key slot index (0..5) so players read the hint & press around the console.
 	protected static const int KEY_LAYOUT_ORDER[6] = { 2, 5, 0, 4, 1, 3 };
@@ -607,6 +608,7 @@ class GC_SG_DHDComponent : ScriptComponent
 		s_wHintNext = TextWidget.Cast(s_wHintHUD.FindAnyWidget("HintNext"));
 		s_wHintBuffer = TextWidget.Cast(s_wHintHUD.FindAnyWidget("HintBuffer"));
 		s_wHintStatus = TextWidget.Cast(s_wHintHUD.FindAnyWidget("HintStatus"));
+		s_wHintSecurity = TextWidget.Cast(s_wHintHUD.FindAnyWidget("HintSecurity"));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -623,6 +625,7 @@ class GC_SG_DHDComponent : ScriptComponent
 		s_wHintNext = null;
 		s_wHintBuffer = null;
 		s_wHintStatus = null;
+		s_wHintSecurity = null;
 		s_ActiveHintDHD = null;
 	}
 
@@ -752,6 +755,51 @@ class GC_SG_DHDComponent : ScriptComponent
 				s_wHintStatus.SetText(string.Format("%1  |  Cycle: %2", statusText, nextDest));
 			else
 				s_wHintStatus.SetText(string.Format("STATUS: %1", statusText));
+		}
+
+		if (s_wHintSecurity)
+		{
+			if (!gate || !gate.HasIris())
+			{
+				s_wHintSecurity.SetVisible(false);
+			}
+			else
+			{
+				s_wHintSecurity.SetVisible(true);
+				string shieldPart = "SHIELD: OPEN";
+				if (gate.IsIrisClosed())
+					shieldPart = string.Format("SHIELD: CLOSED (IMPACTS: %1)", gate.GetIrisImpactCount());
+
+				int tStatus = gate.GetTransponderStatus();
+				string tTeam = gate.GetTransponderTeam();
+				string tCode = gate.GetTransponderCode();
+				string transPart = "TRANSPONDER STANDBY";
+				Color secCol = Color.FromRGBA(168, 192, 214, 240);
+
+				if (tStatus == GC_SG_ETransponderStatus.VALID)
+				{
+					transPart = string.Format("CODE VALID: %1 [%2]", tTeam, tCode);
+					secCol = Color.FromRGBA(64, 242, 115, 255);
+				}
+				else if (tStatus == GC_SG_ETransponderStatus.DURESS)
+				{
+					transPart = string.Format("!!! DURESS: %1 [%2] !!!", tTeam, tCode);
+					secCol = Color.FromRGBA(255, 56, 56, 255);
+				}
+				else if (tStatus == GC_SG_ETransponderStatus.INVALID)
+				{
+					transPart = string.Format("INVALID CODE: %1", tTeam);
+					secCol = Color.FromRGBA(255, 115, 46, 255);
+				}
+				else if (state == GC_SG_EGateState.OPEN_INCOMING || state == GC_SG_EGateState.KAWOOSH)
+				{
+					transPart = "UNIDENTIFIED INCOMING!";
+					secCol = Color.FromRGBA(255, 184, 38, 255);
+				}
+
+				s_wHintSecurity.SetColor(secCol);
+				s_wHintSecurity.SetText(string.Format("%1  |  %2", shieldPart, transPart));
+			}
 		}
 	}
 

@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "6E53473100000417"
+ components {
+  MeshObject "{6E53473100004171}" {
+   Object "{B5CA9B7F964001B8}Assets/Props/Sungate/SG_Dominion_Brazier.xob"
+  }
+  RigidBody "{6E53473100004172}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E53473100004173}" {
+  }
+  GC_SG_BrazierLightComponent "{6E53473100000479}" {
+   m_fFlameHeight 1.55
+   m_fLightRadius 10.5
+  }
+ }
+}
