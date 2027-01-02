@@ -1,7 +1,6 @@
 MatPBRBasic {
- Color 0.86 0.87 0.88 1
+ Color 0.20 0.22 0.25 1
  MetalnessScale 0.02
- RoughnessScale 0.84
+ RoughnessScale 0.88
  DielectricReflectance 0.04
- BCRMap "{6E53473100000218}Assets/Props/Sungate/Data/SG_SGC_Concrete_BCR.edds"
 }

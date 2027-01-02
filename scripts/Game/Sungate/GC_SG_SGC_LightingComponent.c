@@ -1,9 +1,9 @@
-[ComponentEditorProps(category: "GameScripted/Sungate", description: "Manages SGC interior lighting and red/amber klaxon alert beacons synced to the SGC Sungate state.")]
+[ComponentEditorProps(category: "GameScripted/Sungate", description: "Manages cinematic multi-zone SGC Level 28/27 interior lighting and red/amber klaxon alert beacons synced to the SGC Sungate state.")]
 class GC_SG_SGC_LightingComponentClass : ScriptComponentClass
 {
 }
 
-//! Spawns moody Gateroom, Control Room, and Staging Bay lighting plus reactive klaxon beacons.
+//! Spawns focused multi-zone lighting across Gate Silo, Control Room, Level 27 Briefing & Commander's Office, Armory, Infirmary, Staging, Self-Destruct Alcove, Stairwells, and Main Elevator Lobby.
 class GC_SG_SGC_LightingComponent : ScriptComponent
 {
 	[Attribute("SGC Prime", UIWidgets.EditBox, "Name of the Sungate inside this SGC facility for klaxon alerts.")]
@@ -14,6 +14,8 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 	protected LightEntity m_KlaxonRight;
 	protected LightEntity m_KlaxonAssembly;
 	protected LightEntity m_KlaxonControl;
+	protected LightEntity m_KlaxonBriefing;
+	protected LightEntity m_KlaxonLobby;
 	protected LightEntity m_AmberLeft;
 	protected LightEntity m_AmberRight;
 	protected GC_SG_SungateComponent m_LinkedGate;
@@ -53,95 +55,70 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected void AddLight(IEntity owner, vector localPos, Color color, float radius, float ev)
+	{
+		LightEntity l = CreateFacilityLight(owner, localPos, color, radius, ev);
+		if (l)
+			m_aStaticLights.Insert(l);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void SpawnStaticLights(IEntity owner)
 	{
-		LightEntity l;
+		// === Embarkation Room / Gate Silo (moody upper silo + crisp focused gate/ramp pools) ===
+		AddLight(owner, Vector(0.0, 13.8, -6.1), Color.FromRGBA(162, 184, 212, 255), 18.0, 2.3);
+		AddLight(owner, Vector(0.0, 7.6, -5.8), Color.FromRGBA(218, 228, 240, 255), 18.0, 3.7);
+		AddLight(owner, Vector(0.0, 5.2, 0.8), Color.FromRGBA(232, 222, 204, 255), 15.0, 3.0);
+		AddLight(owner, Vector(-13.8, 5.0, -4.8), Color.FromRGBA(224, 216, 198, 255), 12.0, 2.5);
+		AddLight(owner, Vector(13.8, 5.0, -4.8), Color.FromRGBA(224, 216, 198, 255), 12.0, 2.5);
+		AddLight(owner, Vector(-13.8, 5.0, 2.0), Color.FromRGBA(224, 216, 198, 255), 12.0, 2.4);
+		AddLight(owner, Vector(13.8, 5.0, 2.0), Color.FromRGBA(224, 216, 198, 255), 12.0, 2.4);
 
-		// === Gateroom Silo (Z=-15..+8.5, ceiling Y=12.2) ===
-		l = CreateFacilityLight(owner, Vector(0.0, 10.6, -4.5), Color.FromRGBA(218, 224, 232, 255), 22.0, 3.8);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Level 28.5 Control Room (cool cyan/slate console glow) ===
+		AddLight(owner, Vector(-3.4, 6.4, 12.0), Color.FromRGBA(145, 206, 245, 255), 11.5, 2.9);
+		AddLight(owner, Vector(3.4, 6.4, 12.0), Color.FromRGBA(145, 206, 245, 255), 11.5, 2.9);
 
-		l = CreateFacilityLight(owner, Vector(-8.2, 9.4, -7.8), Color.FromRGBA(198, 212, 228, 255), 16.0, 3.1);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Level 27 Briefing Room (warm 3600K command glow visible behind upper glass!) ===
+		AddLight(owner, Vector(2.6, 10.2, 13.8), Color.FromRGBA(255, 210, 148, 255), 14.0, 3.8);
+		AddLight(owner, Vector(7.0, 9.8, 13.8), Color.FromRGBA(240, 204, 158, 255), 10.0, 2.8);
 
-		l = CreateFacilityLight(owner, Vector(8.2, 9.4, -7.8), Color.FromRGBA(198, 212, 228, 255), 16.0, 3.1);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Level 27 Base Commander's Office (warm executive lamp feel) ===
+		AddLight(owner, Vector(-7.0, 9.8, 13.0), Color.FromRGBA(255, 200, 138, 255), 11.0, 3.5);
 
-		// Wall-mounted bunker sconce illumination replacing wheeled floodlight trailers
-		l = CreateFacilityLight(owner, Vector(-12.6, 5.2, -4.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.2);
-		if (l)
-			m_aStaticLights.Insert(l);
-		l = CreateFacilityLight(owner, Vector(12.6, 5.2, -4.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.2);
-		if (l)
-			m_aStaticLights.Insert(l);
-		l = CreateFacilityLight(owner, Vector(-12.6, 5.2, 1.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.0);
-		if (l)
-			m_aStaticLights.Insert(l);
-		l = CreateFacilityLight(owner, Vector(12.6, 5.2, 1.5), Color.FromRGBA(218, 224, 232, 255), 14.0, 3.0);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Level 27 Rear Gallery ===
+		AddLight(owner, Vector(0.0, 10.0, 21.8), Color.FromRGBA(222, 224, 228, 255), 12.0, 2.6);
 
-		l = CreateFacilityLight(owner, Vector(0.0, 7.8, 3.8), Color.FromRGBA(228, 222, 206, 255), 16.0, 3.3);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Center Blast Passage & Self-Destruct Alcove ===
+		AddLight(owner, Vector(0.0, 2.8, 12.8), Color.FromRGBA(232, 214, 182, 255), 10.0, 2.7);
+		AddLight(owner, Vector(6.8, 2.8, 12.8), Color.FromRGBA(255, 164, 122, 255), 9.0, 2.5);
 
-		// West staircase landing illumination
-		l = CreateFacilityLight(owner, Vector(-12.2, 5.4, 5.6), Color.FromRGBA(224, 214, 192, 255), 10.0, 2.7);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Ground Corridors & Dual Stairwells ===
+		AddLight(owner, Vector(11.9, 2.9, 12.8), Color.FromRGBA(222, 214, 196, 255), 10.0, 2.5);
+		AddLight(owner, Vector(-11.9, 2.9, 12.8), Color.FromRGBA(222, 214, 196, 255), 10.0, 2.5);
+		AddLight(owner, Vector(-15.0, 5.2, 12.0), Color.FromRGBA(226, 218, 202, 255), 9.5, 2.5);
+		AddLight(owner, Vector(15.0, 5.2, 12.0), Color.FromRGBA(226, 218, 202, 255), 9.5, 2.5);
 
-		// === Control Room (Y=3.6..8.0, Z=+8.5..+16.5) ===
-		l = CreateFacilityLight(owner, Vector(-3.2, 6.8, 12.2), Color.FromRGBA(158, 206, 236, 255), 12.0, 3.0);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === West Armory & Munitions Room ===
+		AddLight(owner, Vector(-12.2, 3.6, 21.5), Color.FromRGBA(232, 226, 210, 255), 12.0, 3.1);
 
-		l = CreateFacilityLight(owner, Vector(3.2, 6.8, 12.2), Color.FromRGBA(158, 206, 236, 255), 12.0, 3.0);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === Center Staging & Locker Ready Room ===
+		AddLight(owner, Vector(-3.6, 3.6, 21.5), Color.FromRGBA(226, 222, 212, 255), 13.0, 2.9);
+		AddLight(owner, Vector(3.6, 3.6, 21.5), Color.FromRGBA(226, 222, 212, 255), 13.0, 2.9);
 
-		// === Center Blast Passage Tunnel (X=-3.4..+3.4, Z=+8.5..+17.0) ===
-		l = CreateFacilityLight(owner, Vector(0.0, 2.9, 12.8), Color.FromRGBA(232, 216, 184, 255), 11.0, 2.8);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === East Infirmary / Medical Bay (crisp clinical 5500K cool-white) ===
+		AddLight(owner, Vector(12.4, 3.5, 21.4), Color.FromRGBA(224, 242, 255, 255), 12.5, 3.6);
 
-		// === East & West Military Security Corridors ===
-		l = CreateFacilityLight(owner, Vector(12.4, 3.0, 14.0), Color.FromRGBA(222, 214, 196, 255), 10.5, 2.7);
-		if (l)
-			m_aStaticLights.Insert(l);
+		// === North Main Elevator Lobby & Security Checkpoint ===
+		AddLight(owner, Vector(-6.0, 3.6, 29.2), Color.FromRGBA(224, 222, 214, 255), 12.0, 2.8);
+		AddLight(owner, Vector(6.0, 3.6, 29.2), Color.FromRGBA(224, 222, 214, 255), 12.0, 2.8);
 
-		l = CreateFacilityLight(owner, Vector(12.4, 3.9, 23.0), Color.FromRGBA(222, 214, 196, 255), 11.5, 2.9);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		l = CreateFacilityLight(owner, Vector(-12.4, 3.0, 14.0), Color.FromRGBA(222, 214, 196, 255), 10.5, 2.7);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		l = CreateFacilityLight(owner, Vector(-12.4, 3.9, 23.0), Color.FromRGBA(222, 214, 196, 255), 11.5, 2.9);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		// === Troop Assembly / Briefing & Armory Ready Room (X=-9.6..+9.6, Z=+17..+29) ===
-		l = CreateFacilityLight(owner, Vector(-4.8, 4.1, 22.5), Color.FromRGBA(232, 224, 206, 255), 14.0, 3.2);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		l = CreateFacilityLight(owner, Vector(4.8, 4.1, 22.5), Color.FromRGBA(232, 224, 206, 255), 14.0, 3.2);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		l = CreateFacilityLight(owner, Vector(0.0, 4.1, 26.8), Color.FromRGBA(220, 228, 236, 255), 12.0, 3.0);
-		if (l)
-			m_aStaticLights.Insert(l);
-
-		// Pre-spawn persistent klaxon beacons (hidden until alert) to avoid Create/Delete thrashing.
+		// Pre-spawn persistent klaxon beacons (hidden until alert)
 		m_KlaxonLeft = CreateFacilityLight(owner, Vector(-9.5, 6.2, -9.2), Color.FromRGBA(255, 56, 18, 255), 15.0, 4.5);
 		m_KlaxonRight = CreateFacilityLight(owner, Vector(9.5, 6.2, -9.2), Color.FromRGBA(255, 56, 18, 255), 15.0, 4.5);
-		m_KlaxonAssembly = CreateFacilityLight(owner, Vector(0.0, 3.1, 17.4), Color.FromRGBA(255, 56, 18, 255), 12.0, 4.1);
-		m_KlaxonControl = CreateFacilityLight(owner, Vector(0.0, 6.9, 10.6), Color.FromRGBA(255, 42, 18, 255), 11.0, 3.8);
+		m_KlaxonAssembly = CreateFacilityLight(owner, Vector(0.0, 3.1, 17.6), Color.FromRGBA(255, 56, 18, 255), 12.0, 4.0);
+		m_KlaxonControl = CreateFacilityLight(owner, Vector(0.0, 6.6, 10.6), Color.FromRGBA(255, 42, 18, 255), 11.0, 3.8);
+		m_KlaxonBriefing = CreateFacilityLight(owner, Vector(1.8, 10.4, 13.8), Color.FromRGBA(255, 46, 18, 255), 11.0, 3.8);
+		m_KlaxonLobby = CreateFacilityLight(owner, Vector(0.0, 3.2, 29.5), Color.FromRGBA(255, 46, 18, 255), 12.0, 3.8);
 		m_AmberLeft = CreateFacilityLight(owner, Vector(-9.5, 6.2, -9.2), Color.FromRGBA(255, 168, 32, 255), 15.0, 3.9);
 		m_AmberRight = CreateFacilityLight(owner, Vector(9.5, 6.2, -9.2), Color.FromRGBA(255, 168, 32, 255), 15.0, 3.9);
 		m_bKlaxonsVisible = true;
@@ -178,25 +155,21 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 		m_bKlaxonsVisible = visible;
 		if (visible)
 		{
-			if (m_KlaxonLeft)
-				m_KlaxonLeft.SetFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonRight)
-				m_KlaxonRight.SetFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonAssembly)
-				m_KlaxonAssembly.SetFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonControl)
-				m_KlaxonControl.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonLeft) m_KlaxonLeft.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonRight) m_KlaxonRight.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonAssembly) m_KlaxonAssembly.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonControl) m_KlaxonControl.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonBriefing) m_KlaxonBriefing.SetFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonLobby) m_KlaxonLobby.SetFlags(EntityFlags.VISIBLE, false);
 		}
 		else
 		{
-			if (m_KlaxonLeft)
-				m_KlaxonLeft.ClearFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonRight)
-				m_KlaxonRight.ClearFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonAssembly)
-				m_KlaxonAssembly.ClearFlags(EntityFlags.VISIBLE, false);
-			if (m_KlaxonControl)
-				m_KlaxonControl.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonLeft) m_KlaxonLeft.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonRight) m_KlaxonRight.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonAssembly) m_KlaxonAssembly.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonControl) m_KlaxonControl.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonBriefing) m_KlaxonBriefing.ClearFlags(EntityFlags.VISIBLE, false);
+			if (m_KlaxonLobby) m_KlaxonLobby.ClearFlags(EntityFlags.VISIBLE, false);
 		}
 	}
 
@@ -279,36 +252,14 @@ class GC_SG_SGC_LightingComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
-		if (m_KlaxonLeft)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonLeft);
-			m_KlaxonLeft = null;
-		}
-		if (m_KlaxonRight)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonRight);
-			m_KlaxonRight = null;
-		}
-		if (m_KlaxonAssembly)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonAssembly);
-			m_KlaxonAssembly = null;
-		}
-		if (m_KlaxonControl)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonControl);
-			m_KlaxonControl = null;
-		}
-		if (m_AmberLeft)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_AmberLeft);
-			m_AmberLeft = null;
-		}
-		if (m_AmberRight)
-		{
-			SCR_EntityHelper.DeleteEntityAndChildren(m_AmberRight);
-			m_AmberRight = null;
-		}
+		if (m_KlaxonLeft) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonLeft); m_KlaxonLeft = null; }
+		if (m_KlaxonRight) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonRight); m_KlaxonRight = null; }
+		if (m_KlaxonAssembly) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonAssembly); m_KlaxonAssembly = null; }
+		if (m_KlaxonControl) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonControl); m_KlaxonControl = null; }
+		if (m_KlaxonBriefing) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonBriefing); m_KlaxonBriefing = null; }
+		if (m_KlaxonLobby) { SCR_EntityHelper.DeleteEntityAndChildren(m_KlaxonLobby); m_KlaxonLobby = null; }
+		if (m_AmberLeft) { SCR_EntityHelper.DeleteEntityAndChildren(m_AmberLeft); m_AmberLeft = null; }
+		if (m_AmberRight) { SCR_EntityHelper.DeleteEntityAndChildren(m_AmberRight); m_AmberRight = null; }
 		foreach (LightEntity light : m_aStaticLights)
 		{
 			if (light)

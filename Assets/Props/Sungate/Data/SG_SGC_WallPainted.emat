@@ -1,7 +1,7 @@
 MatPBRBasic {
- Color 0.92 0.92 0.94 1
- MetalnessScale 0.02
- RoughnessScale 0.78
+ Color 0.86 0.88 0.90 1
+ MetalnessScale 0.04
+ RoughnessScale 0.82
  DielectricReflectance 0.04
  BCRMap "{6E53473100000602}Assets/Props/Sungate/Data/SG_SGC_WallPainted_BCR.edds"
  NMOMap "{6E53473100000603}Assets/Props/Sungate/Data/SG_SGC_WallPainted_NMO.edds"

@@ -3,33 +3,49 @@ MetaFileClass {
  Configurations {
   TXOResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6E534731000002A0}" {
+    MaterialAssignClass "{6E53473100000900}" {
      SourceMaterial "SG_SGC_Concrete"
      AssignedMaterial "{6E5347310000022C}Assets/Props/Sungate/Data/SG_SGC_Concrete.emat"
     }
-    MaterialAssignClass "{6E534731000002A1}" {
+    MaterialAssignClass "{6E53473100000901}" {
      SourceMaterial "SG_SGC_Metal"
      AssignedMaterial "{6E5347310000022D}Assets/Props/Sungate/Data/SG_SGC_Metal.emat"
     }
-    MaterialAssignClass "{6E534731000002A2}" {
+    MaterialAssignClass "{6E53473100000902}" {
      SourceMaterial "SG_SGC_Glass"
      AssignedMaterial "{6E5347310000022E}Assets/Props/Sungate/Data/SG_SGC_Glass.emat"
     }
-    MaterialAssignClass "{6E53473100000621}" {
+    MaterialAssignClass "{6E53473100000903}" {
      SourceMaterial "SG_SGC_WallPainted"
      AssignedMaterial "{6E53473100000611}Assets/Props/Sungate/Data/SG_SGC_WallPainted.emat"
     }
-    MaterialAssignClass "{6E53473100000622}" {
+    MaterialAssignClass "{6E53473100000904}" {
      SourceMaterial "SG_SGC_FloorConcrete"
      AssignedMaterial "{6E53473100000612}Assets/Props/Sungate/Data/SG_SGC_FloorConcrete.emat"
     }
-    MaterialAssignClass "{6E53473100000623}" {
+    MaterialAssignClass "{6E53473100000905}" {
      SourceMaterial "SG_SGC_Signage"
      AssignedMaterial "{6E53473100000613}Assets/Props/Sungate/Data/SG_SGC_Signage.emat"
     }
-    MaterialAssignClass "{6E53473100000624}" {
+    MaterialAssignClass "{6E53473100000906}" {
      SourceMaterial "SG_SGC_Screens"
      AssignedMaterial "{6E53473100000614}Assets/Props/Sungate/Data/SG_SGC_Screens.emat"
+    }
+    MaterialAssignClass "{6E53473100000907}" {
+     SourceMaterial "SG_SGC_Wood"
+     AssignedMaterial "{6E53473100000626}Assets/Props/Sungate/Data/SG_SGC_Wood.emat"
+    }
+    MaterialAssignClass "{6E53473100000908}" {
+     SourceMaterial "SG_SGC_Infirmary"
+     AssignedMaterial "{6E53473100000627}Assets/Props/Sungate/Data/SG_SGC_Infirmary.emat"
+    }
+    MaterialAssignClass "{6E53473100000909}" {
+     SourceMaterial "SG_PlasmaGold_Glow"
+     AssignedMaterial "{6E53473100000621}Assets/Props/Sungate/Data/SG_PlasmaGold_Glow.emat"
+    }
+    MaterialAssignClass "{6E5347310000090A}" {
+     SourceMaterial "SG_ArcBlue_Glow"
+     AssignedMaterial "{6E53473100000620}Assets/Props/Sungate/Data/SG_ArcBlue_Glow.emat"
     }
    }
    MeshParams {
@@ -37,7 +53,7 @@ MetaFileClass {
     }
    }
    GeometryParams {
-    GeometryParam UBX_Floor {
+    GeometryParam UBX_FloorMain {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -45,7 +61,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CeilGate {
+    GeometryParam UBX_WallSouth {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -53,7 +69,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CeilWing {
+    GeometryParam UBX_WallNorth {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -61,7 +77,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_BulkheadSouth {
+    GeometryParam UBX_WallWestMain {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -69,7 +85,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallBack {
+    GeometryParam UBX_WallWestRear {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -77,7 +93,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallFront {
+    GeometryParam UBX_WallEastMain {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -85,7 +101,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallLeftGate {
+    GeometryParam UBX_WallEastRear {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -93,7 +109,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallRightGate {
+    GeometryParam UBX_RoofRear {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -101,7 +117,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallLeftWing {
+    GeometryParam UBX_RoofL27 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -109,7 +125,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WallRightWing {
+    GeometryParam UBX_RearCeilSeal {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -117,7 +133,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilA_L {
+    GeometryParam UBX_L27RearSkirt {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -125,7 +141,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilB_L {
+    GeometryParam UBX_SiloCap {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -133,7 +149,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilC_L {
+    GeometryParam UBX_SiloHatchL {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -141,7 +157,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_GatePier_L {
+    GeometryParam UBX_SiloHatchR {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -149,7 +165,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilA_R {
+    GeometryParam UBX_PilW_9 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -157,7 +173,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilB_R {
+    GeometryParam UBX_PilE_9 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -165,7 +181,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PilC_R {
+    GeometryParam UBX_PilW_13 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -173,7 +189,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_GatePier_R {
+    GeometryParam UBX_PilE_13 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -181,7 +197,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PitRear {
+    GeometryParam UBX_PilW_18 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -189,7 +205,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PitLeft {
+    GeometryParam UBX_PilE_18 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -197,7 +213,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_PitRight {
+    GeometryParam UBX_PilW_23 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -205,7 +221,79 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Ramp {
+    GeometryParam UBX_PilE_23 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtLowW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtMidW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtHiW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtLowE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtMidE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ButtHiE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_GatePlinth {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_RampCurbL {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_RampCurbR {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -221,7 +309,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_RampCurb_L {
+    GeometryParam UBX_NWallG0 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -229,7 +317,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_RampCurb_R {
+    GeometryParam UBX_NWallG1 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -237,7 +325,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlFloorMain {
+    GeometryParam UBX_NWallG2 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -245,7 +333,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlFloorLanding {
+    GeometryParam UBX_NWallG3 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -253,7 +341,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlRoof {
+    GeometryParam UBX_NWallMidSill {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -261,7 +349,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastCorrCeilN {
+    GeometryParam UBX_NWallMidW {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -269,7 +357,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlKneeWall {
+    GeometryParam UBX_NWallMidE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -277,7 +365,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlWallL {
+    GeometryParam UBX_ControlGlass {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -285,7 +373,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlWallR {
+    GeometryParam UBX_NWallHiSill {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -293,7 +381,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlLintel {
+    GeometryParam UBX_NWallHiW {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -301,7 +389,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlEastWall {
+    GeometryParam UBX_NWallHiE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -309,7 +397,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_CtrlGlass {
+    GeometryParam UBX_L27Glass {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -317,7 +405,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_Stairs {
+    GeometryParam UBX_BlastWallW {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -325,7 +413,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_StairRail {
+    GeometryParam UBX_BlastWallE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -333,7 +421,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_BlastWallL {
+    GeometryParam UBX_SDWallE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -341,7 +429,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_BlastWallR {
+    GeometryParam UBX_SDFrontL {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -349,7 +437,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastPartA {
+    GeometryParam UBX_SDFrontR {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -357,7 +445,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastPartB {
+    GeometryParam UBX_WUtilWallE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -365,7 +453,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastPartC {
+    GeometryParam UBX_WUtilFront {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -373,7 +461,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastLint1 {
+    GeometryParam UBX_StairDivW {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -381,7 +469,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_EastLint2 {
+    GeometryParam UBX_StairDivE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -389,7 +477,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestPartN {
+    GeometryParam UBX_ControlFloor {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -397,7 +485,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestLintN {
+    GeometryParam UBX_LandMidW {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -405,7 +493,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestPartA {
+    GeometryParam UBX_LandMidE {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -413,7 +501,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestPartB {
+    GeometryParam UBX_CtrlBackWall {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -421,7 +509,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestPartC {
+    GeometryParam UBX_CtrlSideW1 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -429,7 +517,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestLint1 {
+    GeometryParam UBX_CtrlSideW2 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -437,7 +525,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_WestLint2 {
+    GeometryParam UBX_CtrlSideE1 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -445,7 +533,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_UnderCtrlBayL {
+    GeometryParam UBX_CtrlSideE2 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -453,7 +541,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_UnderCtrlBayR {
+    GeometryParam UBX_CtrlCounter {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -461,7 +549,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_UnderCtrlRearL {
+    GeometryParam UBX_Stair1W {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -469,7 +557,215 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UBX_UnderCtrlRearR {
+    GeometryParam UBX_Stair1E {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_Stair2W {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_Stair2E {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27FloorMain {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27Gallery {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27SideW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27SideE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27Rear0 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27Rear1 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27Rear2 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_BriefWallE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_CmdWallW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_L27NorthWall {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_CmdGlassSill {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_CmdDivRear {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_CmdGlass {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_BriefTableTop {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_BriefPedL {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_BriefPedR {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ArmPart1 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ArmPart2 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ElLobbyW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ElLobbyE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ElLobbyCW {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_ElLobbyCE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_InfPart1 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UBX_InfPart2 {
      LayerPreset "Building"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
@@ -478,30 +774,32 @@ MetaFileClass {
      Margin 0
     }
    }
-   Common TXOCommonClass "{6E534731000002B1}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B0}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass XBOX_ONE : PC {
-   Common TXOCommonClass "{6E534731000002B2}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B1}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass XBOX_SERIES : PC {
-   Common TXOCommonClass "{6E534731000002B3}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B2}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass PS4 : PC {
-   Common TXOCommonClass "{6E534731000002B4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B3}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass PS5 : PC {
-   Common TXOCommonClass "{6E534731000002B5}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B4}" : "{F62AA8E7B8EA9D26}Configs/System/ResourceTypes/PS5/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass HEADLESS : PC {
-   Common TXOCommonClass "{6E534731000002B6}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   Common TXOCommonClass "{6E534731000002B5}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
    }
   }
   TXOResourceClass Xbox : PC {
+   Common TXOCommonClass "{6E534731000002B6}" {
+   }
   }
  }
 }

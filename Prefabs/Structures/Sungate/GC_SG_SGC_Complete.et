@@ -1,0 +1,59 @@
+GenericEntity : "{6E53473100000414}Prefabs/Structures/Sungate/GC_SG_SGC_Facility.et" {
+ ID "6E53473100000420"
+ {
+  GenericEntity : "{6E53473100000412}Prefabs/Props/Sungate/GC_SG_Sungate_SGC.et" {
+   ID "6E53473100000421"
+   components {
+    GC_SG_SungateComponent "{6E53473100000426}" {
+     m_sGateName "SGC Prime"
+     m_sGateAddress "01-05-12-19-27-34"
+     m_iPointOfOrigin 0
+     m_bDiscoverableInDirectory 1
+     m_bHasIris 1
+    }
+   }
+   coords 0.0 0.0 -9.2
+   angles 0 0 0
+  }
+  GenericEntity : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+   ID "6E53473100000422"
+   components {
+    GC_SG_DHDComponent "{6E53473100000455}" {
+     m_sLinkedGateName "SGC Prime"
+    }
+   }
+   coords 0.0 3.6 10.2
+   angles 0 180 0
+  }
+  GenericEntity : "{6E53473100000419}Prefabs/Props/Sungate/GC_SG_SecurityPanel.et" {
+   ID "6E53473100000423"
+   coords -2.1 3.6 10.2
+   angles 0 180 0
+  }
+  GenericEntity : "{6E53473100000413}Prefabs/Props/Sungate/GC_SG_SGC_Console.et" {
+   ID "6E53473100000424"
+   components {
+    GC_SG_DHDComponent "{6E53473100000455}" {
+     m_sLinkedGateName "SGC Prime"
+    }
+   }
+   coords -4.8 0.0 -3.5
+   angles 0 100 0
+  }
+  GenericEntity : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
+   ID "6E53473100000425"
+   coords -11.8 0.94 21.72
+   angles 0 90 90
+  }
+  GenericEntity : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
+   ID "6E53473100000427"
+   coords -12.25 0.96 21.50
+   angles 0 35 90
+  }
+  GenericEntity : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
+   ID "6E53473100000428"
+   coords -11.35 0.96 21.50
+   angles 0 -35 90
+  }
+ }
+}

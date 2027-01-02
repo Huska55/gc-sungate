@@ -369,47 +369,47 @@ GenericEntity SGC_MALP_Battery_2 : "{EF1E4AA6DCD2D982}Prefabs/Drones/DJIBase/DJI
  angles 0 45 0
 }
 GenericEntity SGC_MALP_CommandStation : "{6356BFD802DEB290}Prefabs/Characters/Items/DroneCommandStation.et" {
- coords 2618.2 183.25 1990.4
+ coords 2616.5 183.20 1994.8
  angles 0 180 0
 }
 GenericEntity SGC_Armory_PulseDisruptor_1 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
- coords 2619.55 180.56 2006.56
+ coords 2607.75 180.56 2001.50
  angles 0 35 90
 }
 GenericEntity SGC_Armory_PulseDisruptor_2 : "{6E53473100003041}Prefabs/Weapons/Handguns/Sungate/Handgun_GC_SG_PulseDisruptor.et" {
- coords 2620.45 180.56 2006.56
+ coords 2608.65 180.56 2001.50
  angles 0 -35 90
 }
 GenericEntity SGC_Armory_PulseCell_1 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2619.44 180.535 2006.38
+ coords 2607.64 180.535 2001.28
  angles 0 0 0
 }
 GenericEntity SGC_Armory_PulseCell_2 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2619.56 180.535 2006.36
+ coords 2607.76 180.535 2001.26
  angles 0 25 0
 }
 GenericEntity SGC_Armory_PulseCell_3 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2620.50 180.535 2006.36
+ coords 2608.70 180.535 2001.26
  angles 0 -20 0
 }
 GenericEntity SGC_Armory_PulseCell_4 : "{6E53473100003021}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_PulseCell.et" {
- coords 2620.62 180.535 2006.38
+ coords 2608.82 180.535 2001.28
  angles 0 10 0
 }
 GenericEntity SGC_Armory_EnergyLance_1 : "{6A22E1EBBC52B886}Prefabs/Weapons/Rifles/Sungate/Weapon_GC_SG_EnergyLance.et" {
- coords 2619.98 180.54 2006.82
+ coords 2608.20 180.54 2001.72
  angles 0 90 90
 }
 GenericEntity SGC_Armory_LanceCell_1 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2620.06 180.54 2006.35
+ coords 2608.26 180.54 2001.25
  angles 0 12 0
 }
 GenericEntity SGC_Armory_LanceCell_2 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2620.20 180.54 2006.35
+ coords 2608.40 180.54 2001.25
  angles 0 0 0
 }
 GenericEntity SGC_Armory_LanceCell_3 : "{6E53473100003022}Prefabs/Weapons/Magazines/Sungate/Magazine_GC_SG_LanceCell.et" {
- coords 2620.34 180.54 2006.35
+ coords 2608.54 180.54 2001.25
  angles 0 -12 0
 }
 SCR_AIGroup Playable_SG1 : "{6E53473100002101}Prefabs/Groups/BLUFOR/GC_SGC/Group_GC_SGC_SG1_Recon.et" {

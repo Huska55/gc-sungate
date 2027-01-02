@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.94 0.96 0.97 1
+ MetalnessScale 0.02
+ RoughnessScale 0.56
+ DielectricReflectance 0.04
+ BCRMap "{6E53473100000629}Assets/Props/Sungate/Data/SG_SGC_Infirmary_BCR.edds"
+}

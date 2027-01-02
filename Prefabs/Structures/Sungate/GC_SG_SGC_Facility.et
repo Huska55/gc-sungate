@@ -28,9 +28,8 @@ GenericEntity {
      Prefab "{6E5347310000041B}Prefabs/Props/Sungate/GC_SG_BlastDoor_East.et"
     }
     EntitySlotInfo BlastDoor_West {
-     Offset -9.90 2.76 12.80
-     Angles 0 90 0
-     Prefab "{6E5347310000041C}Prefabs/Props/Sungate/GC_SG_BlastDoor_West.et"
+     Offset -12.35 3.26 8.68
+     Prefab "{6E5347310000041B}Prefabs/Props/Sungate/GC_SG_BlastDoor_East.et"
     }
    }
   }
@@ -46,438 +45,503 @@ GenericEntity {
  {
   GenericEntity : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
    ID "6E53473100000701"
-   coords -5.6 0 1.8
-   angles 0 15 0
+   coords -5.4 0 1.0
+   angles 0 28 0
   }
   GenericEntity : "{02D918704A34206D}Prefabs/Compositions/Misc/FreeRoamBuilding/SandbagLongPlastic_S_US_01.et" {
    ID "6E53473100000702"
-   coords 5.6 0 1.8
-   angles 0 -15 0
+   coords 5.4 0 1.0
+   angles 0 -28 0
   }
   GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
    ID "6E53473100000703"
-   coords -5.6 0 2.8
-   angles 0 12 0
+   coords -5.4 0 2.0
+   angles 0 25 0
   }
   GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
    ID "6E53473100000704"
-   coords 5.6 0 2.8
-   angles 0 -12 0
+   coords 5.4 0 2.0
+   angles 0 -25 0
   }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000705"
-   coords -13.8 5.4 -4.5
-   angles 0 90 0
+  GenericEntity : "{03740F1BD7C816A9}Prefabs/Props/Airport/RunwayLightPortable_01/RunwayLightPortable_01_yellow.et" {
+   ID "6E53473100000801"
+   coords -2.7 0 -1.8
+   angles 0 0 0
   }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000706"
-   coords 13.8 5.4 -4.5
-   angles 0 -90 0
+  GenericEntity : "{03740F1BD7C816A9}Prefabs/Props/Airport/RunwayLightPortable_01/RunwayLightPortable_01_yellow.et" {
+   ID "6E53473100000802"
+   coords 2.7 0 -1.8
+   angles 0 0 0
   }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000776"
-   coords -13.8 5.4 1.5
-   angles 0 90 0
+  GenericEntity : "{03740F1BD7C816A9}Prefabs/Props/Airport/RunwayLightPortable_01/RunwayLightPortable_01_yellow.et" {
+   ID "6E53473100000803"
+   coords -2.7 0 -6.4
+   angles 0 0 0
   }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000777"
-   coords 13.8 5.4 1.5
-   angles 0 -90 0
-  }
-  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
-   ID "6E53473100000778"
-   coords -13.4 0 -0.4
-   angles 0 90 0
-  }
-  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
-   ID "6E53473100000779"
-   coords 13.4 0 -0.4
-   angles 0 -90 0
-  }
-  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
-   ID "6E5347310000077A"
-   coords -12.7 0 1.4
-   angles 0 85 0
-  }
-  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
-   ID "6E5347310000077B"
-   coords 12.7 0 1.4
-   angles 0 -85 0
+  GenericEntity : "{03740F1BD7C816A9}Prefabs/Props/Airport/RunwayLightPortable_01/RunwayLightPortable_01_yellow.et" {
+   ID "6E53473100000804"
+   coords 2.7 0 -6.4
+   angles 0 0 0
   }
   SCR_DestructibleBuildingEntity : "{C4EAB3F9F0AB37B2}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01_double.et" {
    ID "6E53473100000707"
-   coords -14.1 0 -6.5
+   coords -15.6 0 -7.5
    angles 0 90 0
   }
   SCR_DestructibleBuildingEntity : "{C4EAB3F9F0AB37B2}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01_double.et" {
    ID "6E53473100000708"
-   coords 14.1 0 -6.5
+   coords 15.6 0 -7.5
    angles 0 -90 0
-  }
-  SCR_DestructibleBuildingEntity : "{C4EAB3F9F0AB37B2}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01_double.et" {
-   ID "6E53473100000709"
-   coords 14.1 0 13.0
-   angles 0 -90 0
-  }
-  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
-   ID "6E53473100000710"
-   coords 12.6 0 -9.5
-   angles 0 -90 0
-  }
-  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
-   ID "6E53473100000711"
-   coords -12.6 0 -9.5
-   angles 0 90 0
-  }
-  GenericEntity : "{F4BB6B6A0486F797}Prefabs/Props/Industrial/BarrelMetal_01_military.et" {
-   ID "6E53473100000712"
-   coords 13.2 0 -3.5
-   angles 0 22 0
-  }
-  GenericEntity : "{F4BB6B6A0486F797}Prefabs/Props/Industrial/BarrelMetal_01_military.et" {
-   ID "6E53473100000713"
-   coords 13.2 0 -2.6
-   angles 0 140 0
-  }
-  GameEntity : "{4F6BB0502ED3EFBB}Prefabs/Props/Military/Generators/GeneratorPortable_US_01_Off.et" {
-   ID "6E53473100000714"
-   coords -12.8 0 -3.2
-   angles 0 90 0
-  }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000715"
-   coords 0.0 3.25 12.8
-   angles 0 0 0
-  }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000716"
-   coords 12.4 3.35 14.0
-   angles 0 0 0
-  }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000717"
-   coords -12.4 3.35 14.0
-   angles 0 0 0
-  }
-  GenericEntity : "{5EF5C5129B116115}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_02.et" {
-   ID "6E53473100000718"
-   coords -4.8 4.50 22.5
-   angles 0 0 0
-  }
-  GenericEntity : "{5EF5C5129B116115}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_02.et" {
-   ID "6E53473100000719"
-   coords 4.8 4.50 22.5
-   angles 0 0 0
-  }
-  GenericEntity : "{5EF5C5129B116115}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_02.et" {
-   ID "6E53473100000720"
-   coords 0.0 4.50 26.8
-   angles 0 0 0
-  }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000721"
-   coords 12.4 4.50 23.0
-   angles 0 0 0
-  }
-  GenericEntity : "{62482F79CF1B97FD}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_01.et" {
-   ID "6E53473100000722"
-   coords -12.4 4.50 23.0
-   angles 0 0 0
-  }
-  StaticModelEntity : "{A3775B4AB59A2FEB}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_Desk_US_01.et" {
-   ID "6E53473100000723"
-   coords -3.8 3.6 10.6
-   angles 0 180 0
-  }
-  StaticModelEntity : "{2ABF235305BB37AE}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_Desk_US_03.et" {
-   ID "6E53473100000724"
-   coords 3.8 3.6 10.6
-   angles 0 180 0
-  }
-  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
-   ID "6E53473100000725"
-   coords 0.0 3.6 11.7
-   angles 0 180 0
-  }
-  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
-   ID "6E53473100000726"
-   coords -3.8 3.6 11.7
-   angles 0 180 0
-  }
-  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
-   ID "6E53473100000727"
-   coords 3.8 3.6 11.7
-   angles 0 180 0
-  }
-  GenericEntity : "{34736979381CA219}Prefabs/Props/Military/Radios/RadioStation_ANGRC160_01.et" {
-   ID "6E53473100000728"
-   coords -4.5 3.6 15.2
-   angles 0 180 0
-  }
-  GenericEntity : "{4417ED07902CE47E}Prefabs/Props/Military/Radios/RadioStation_ANPRC77_01.et" {
-   ID "6E53473100000729"
-   coords 4.5 3.6 15.2
-   angles 0 180 0
-  }
-  StaticModelEntity : "{F6439F1E758377A9}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Radio_US_01.et" {
-   ID "6E53473100000730"
-   coords -1.6 3.6 15.4
-   angles 0 180 0
-  }
-  StaticModelEntity : "{31939BB93F704D2A}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Folders_US_01.et" {
-   ID "6E53473100000731"
-   coords 1.6 3.6 15.4
-   angles 0 180 0
-  }
-  GenericEntity : "{A924939DC9CB318C}Prefabs/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01_grey.et" {
-   ID "6E53473100000732"
-   coords -7.2 3.6 14.8
-   angles 0 180 0
-  }
-  GenericEntity : "{A924939DC9CB318C}Prefabs/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01_grey.et" {
-   ID "6E53473100000733"
-   coords 7.2 3.6 14.8
-   angles 0 180 0
-  }
-  GenericEntity : "{AA1E1DD1D69055EC}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_green.et" {
-   ID "6E53473100000734"
-   coords 13.5 0 16.5
-   angles 0 -90 0
-  }
-  GenericEntity : "{AA1E1DD1D69055EC}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_green.et" {
-   ID "6E53473100000735"
-   coords -13.5 0 16.5
-   angles 0 90 0
-  }
-  GenericEntity : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
-   ID "6E53473100000736"
-   coords 13.6 0 23.5
-   angles 0 -90 0
-  }
-  GenericEntity : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
-   ID "6E53473100000737"
-   coords -13.6 0 23.5
-   angles 0 90 0
-  }
-  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "6E53473100000738"
-   coords 13.9 0 11.2
-   angles 0 -90 0
-  }
-  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "6E53473100000739"
-   coords 13.9 0 27.2
-   angles 0 -90 0
-  }
-  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "6E53473100000740"
-   coords -13.9 0 27.2
-   angles 0 90 0
-  }
-  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
-   ID "6E53473100000741"
-   coords -8.5 0 18.2
-   angles 0 90 0
-  }
-  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
-   ID "6E53473100000742"
-   coords -8.5 0 23.4
-   angles 0 90 0
-  }
-  GenericEntity : "{970B4CE39829C054}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackStandArsenal_US_Mg.et" {
-   ID "6E53473100000743"
-   coords -8.5 0 24.8
-   angles 0 90 0
-  }
-  GenericEntity : "{0BF233E3468F51B1}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackStandArsenal_US_Sniper.et" {
-   ID "6E53473100000744"
-   coords -8.5 0 26.2
-   angles 0 90 0
-  }
-  GenericEntity : "{B642B7B2BF172CF5}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/ArsenalBox_US_Weapons_NoAffiliation.et" {
-   ID "6E53473100000745"
-   coords -6.8 0 27.6
-   angles 0 180 0
-  }
-  GenericEntity : "{705D4C030A30D4A3}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/ArsenalBox_US_Equipment_NoAffiliation.et" {
-   ID "6E53473100000746"
-   coords -4.8 0 27.6
-   angles 0 180 0
-  }
-  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "6E53473100000747"
-   coords 8.6 0 18.0
-   angles 0 -90 0
-  }
-  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
-   ID "6E53473100000748"
-   coords 8.6 0 23.4
-   angles 0 -90 0
-  }
-  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
-   ID "6E53473100000749"
-   coords 8.6 0 24.7
-   angles 0 -90 0
-  }
-  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
-   ID "6E53473100000750"
-   coords 8.6 0 26.0
-   angles 0 -90 0
-  }
-  GenericEntity : "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et" {
-   ID "6E53473100000751"
-   coords 6.4 0 28.0
-   angles 0 180 0
-  }
-  GenericEntity : "{0A4218ED97A10411}Prefabs/Props/Furniture/ShelfBarracks_01.et" {
-   ID "6E53473100000752"
-   coords 4.0 0 28.0
-   angles 0 180 0
-  }
-  GenericEntity : "{620E2BD5E8C26FAB}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/US/EquipmentBoxStack_US_01_V6_covered.et" {
-   ID "6E53473100000753"
-   coords 7.4 0 17.8
-   angles 0 -90 0
-  }
-  GenericEntity : "{5019513019F0885A}Prefabs/Props/Military/Furniture/TableMilitary_US_02.et" {
-   ID "6E53473100000754"
-   coords 0.0 0 26.6
-   angles 0 0 0
-  }
-  GameEntity : "{50E6A3845C9F20FD}Prefabs/Props/Military/Camps/LanternMilitary_US_01.et" {
-   ID "6E53473100000755"
-   coords 5.8 0.78 21.0
-   angles 0 0 0
-  }
-  GenericEntity : "{8712C0B78ED46273}Prefabs/Compositions/Misc/SubCompositions/Decorations/Workbench_Radio_US_01.et" {
-   ID "6E53473100000756"
-   coords 0.0 0 28.1
-   angles 0 180 0
-  }
-  GenericEntity : "{C86E3D6A10DA2548}Prefabs/Props/Furniture/BenchChurch_02/BenchChurch_02_long_simple.et" {
-   ID "6E53473100000757"
-   coords -4.4 0 22.8
-   angles 0 90 0
-  }
-  GenericEntity : "{C86E3D6A10DA2548}Prefabs/Props/Furniture/BenchChurch_02/BenchChurch_02_long_simple.et" {
-   ID "6E53473100000758"
-   coords 4.4 0 22.8
-   angles 0 -90 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000759"
-   coords -1.6 0 25.5
-   angles 0 0 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000760"
-   coords 0.0 0 25.5
-   angles 0 0 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000761"
-   coords 1.6 0 25.5
-   angles 0 0 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000762"
-   coords -1.6 0 27.7
-   angles 0 180 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000763"
-   coords 0.0 0 27.7
-   angles 0 180 0
-  }
-  GenericEntity : "{39C308BBB5945B85}Prefabs/Props/Military/Furniture/ChairMilitary_US_02.et" {
-   ID "6E53473100000764"
-   coords 1.6 0 27.7
-   angles 0 180 0
-  }
-  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
-   ID "6E53473100000765"
-   coords 8.2 0 19.6
-   angles 0 -90 0
-  }
-  GenericEntity : "{AA1E1DD1D69055EC}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_green.et" {
-   ID "6E53473100000766"
-   coords 8.2 0 21.6
-   angles 0 -90 0
-  }
-  GenericEntity : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
-   ID "6E53473100000767"
-   coords -7.2 0 20.0
-   angles 0 90 0
-  }
-  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
-   ID "6E53473100000768"
-   coords -6.8 0 24.4
-   angles 0 90 0
-  }
-  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
-   ID "6E53473100000769"
-   coords -6.8 0 25.4
-   angles 0 90 0
-  }
-  GenericEntity : "{F4BB6B6A0486F797}Prefabs/Props/Industrial/BarrelMetal_01_military.et" {
-   ID "6E5347310000076A"
-   coords -13.2 0 -6.8
-   angles 0 40 0
-  }
-  GenericEntity : "{F4BB6B6A0486F797}Prefabs/Props/Industrial/BarrelMetal_01_military.et" {
-   ID "6E5347310000076B"
-   coords -13.2 0 -5.9
-   angles 0 110 0
-  }
-  GenericEntity : "{5019513019F0885A}Prefabs/Props/Military/Furniture/TableMilitary_US_02.et" {
-   ID "6E5347310000076C"
-   coords 5.8 0 21.0
-   angles 0 -90 0
-  }
-  GenericEntity : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
-   ID "6E5347310000076D"
-   coords 13.5 0 25.4
-   angles 0 -90 0
-  }
-  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
-   ID "6E5347310000076E"
-   coords -13.9 0 25.0
-   angles 0 90 0
-  }
-  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
-   ID "6E5347310000076F"
-   coords -13.9 0 26.1
-   angles 0 90 0
-  }
-  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
-   ID "6E53473100000770"
-   coords -6.0 3.6 12.6
-   angles 0 180 0
-  }
-  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
-   ID "6E53473100000771"
-   coords 6.0 3.6 12.6
-   angles 0 180 0
   }
   GenericEntity : "{620E2BD5E8C26FAB}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/US/EquipmentBoxStack_US_01_V6_covered.et" {
    ID "6E53473100000772"
-   coords -10.4 0 -11.4
+   coords -13.0 0 -12.6
    angles 0 0 0
   }
   GenericEntity : "{620E2BD5E8C26FAB}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/US/EquipmentBoxStack_US_01_V6_covered.et" {
    ID "6E53473100000773"
-   coords 10.4 0 -11.4
+   coords 13.0 0 -12.6
    angles 0 0 0
+  }
+  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
+   ID "6E53473100000710"
+   coords 14.5 0 -1.5
+   angles 0 -90 0
+  }
+  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
+   ID "6E53473100000711"
+   coords -14.5 0 -1.5
+   angles 0 90 0
   }
   GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
    ID "6E53473100000774"
-   coords 4.2 0 1.4
+   coords 4.5 0 1.4
    angles 0 -22 0
   }
   GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
    ID "6E53473100000775"
-   coords -4.2 0 1.4
+   coords -4.5 0 1.4
    angles 0 22 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000810"
+   coords -4.4 4.52 9.32
+   angles 0 0 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000811"
+   coords 2.2 4.52 9.32
+   angles 0 0 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000812"
+   coords 4.8 4.52 9.32
+   angles 0 0 0
+  }
+  GenericEntity : "{641D6F151390FD47}Prefabs/Props/Furniture/PhoneTable_01_grey.et" {
+   ID "6E53473100000813"
+   coords 6.2 4.52 9.32
+   angles 0 0 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000725"
+   coords 0.0 3.6 11.4
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000726"
+   coords -4.4 3.6 10.6
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000727"
+   coords 2.2 3.6 10.6
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000814"
+   coords 4.8 3.6 10.6
+   angles 0 180 0
+  }
+  GenericEntity : "{34736979381CA219}Prefabs/Props/Military/Radios/RadioStation_ANGRC160_01.et" {
+   ID "6E53473100000728"
+   coords -5.8 3.6 15.1
+   angles 0 180 0
+  }
+  GenericEntity : "{4417ED07902CE47E}Prefabs/Props/Military/Radios/RadioStation_ANPRC77_01.et" {
+   ID "6E53473100000729"
+   coords 5.8 3.6 15.1
+   angles 0 180 0
+  }
+  StaticModelEntity : "{F6439F1E758377A9}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Radio_US_01.et" {
+   ID "6E53473100000730"
+   coords -1.8 3.6 15.4
+   angles 0 180 0
+  }
+  StaticModelEntity : "{31939BB93F704D2A}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Folders_US_01.et" {
+   ID "6E53473100000731"
+   coords 1.8 3.6 15.4
+   angles 0 180 0
+  }
+  GenericEntity : "{A924939DC9CB318C}Prefabs/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01_grey.et" {
+   ID "6E53473100000732"
+   coords -7.6 3.6 15.1
+   angles 0 180 0
+  }
+  GenericEntity : "{A924939DC9CB318C}Prefabs/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01_grey.et" {
+   ID "6E53473100000733"
+   coords 7.6 3.6 15.1
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000820"
+   coords 0.7 7.4 12.1
+   angles 0 0 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000821"
+   coords 2.0 7.4 12.1
+   angles 0 0 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000822"
+   coords 3.3 7.4 12.1
+   angles 0 0 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000823"
+   coords 4.6 7.4 12.1
+   angles 0 0 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000824"
+   coords 0.7 7.4 15.5
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000825"
+   coords 2.0 7.4 15.5
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000826"
+   coords 3.3 7.4 15.5
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000827"
+   coords 4.6 7.4 15.5
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000828"
+   coords -1.05 7.4 13.8
+   angles 0 90 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000829"
+   coords 6.25 7.4 13.8
+   angles 0 -90 0
+  }
+  GenericEntity : "{40B1E5FC57371D5E}Prefabs/Props/Civilian/NoticeBoardCork_01/Filled/NoticeBoardCork_USSR_01_filled_V1.et" {
+   ID "6E53473100000830"
+   coords -1.8 8.9 19.92
+   angles 0 180 0
+  }
+  GenericEntity : "{0C7319383777A107}Prefabs/Props/Furniture/CabinetMetal_01_grey_V3.et" {
+   ID "6E53473100000831"
+   coords 7.8 7.4 19.3
+   angles 0 180 0
+  }
+  StaticModelEntity : "{178B066B70D7BE99}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_Desk_US_04.et" {
+   ID "6E53473100000840"
+   coords -7.0 7.4 12.8
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000841"
+   coords -7.0 7.4 14.0
+   angles 0 180 0
+  }
+  GenericEntity : "{67C2A2742A183D89}Prefabs/Props/Furniture/PhoneTable_01_red.et" {
+   ID "6E53473100000842"
+   coords -6.45 8.16 13.00
+   angles 0 15 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000843"
+   coords -7.60 8.16 12.68
+   angles 0 20 0
+  }
+  StaticModelEntity : "{335F55E7E294F9FC}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Books_USSR_01.et" {
+   ID "6E53473100000844"
+   coords -9.1 7.4 15.2
+   angles 0 90 0
+  }
+  GenericEntity : "{A924939DC9CB318C}Prefabs/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01_grey.et" {
+   ID "6E53473100000845"
+   coords -9.1 7.4 17.8
+   angles 0 90 0
+  }
+  SCR_DestructibleBuildingEntity : "{C4EAB3F9F0AB37B2}Prefabs/Structures/Infrastructure/Power/Utility/ElectricCabinet_01/ElectricCabinet_01_double.et" {
+   ID "6E53473100000709"
+   coords 5.2 0 10.2
+   angles 0 0 0
+  }
+  StaticModelEntity : "{F6439F1E758377A9}Prefabs/Compositions/Misc/SubCompositions/Furniture/Cabinet_Radio_US_01.et" {
+   ID "6E53473100000850"
+   coords 8.3 0 10.2
+   angles 0 0 0
+  }
+  GenericEntity : "{7762F50A860DD074}Prefabs/Props/Military/Furniture/TableMilitary_US_01.et" {
+   ID "6E53473100000851"
+   coords 6.8 0 12.8
+   angles 0 180 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000852"
+   coords 6.8 0.78 12.8
+   angles 0 0 0
+  }
+  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
+   ID "6E53473100000741"
+   coords -15.4 0 18.2
+   angles 0 90 0
+  }
+  GenericEntity : "{466A6AA84E5F900F}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackCabinetArsenal_US_Basic.et" {
+   ID "6E53473100000742"
+   coords -15.4 0 20.6
+   angles 0 90 0
+  }
+  GenericEntity : "{970B4CE39829C054}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackStandArsenal_US_Mg.et" {
+   ID "6E53473100000743"
+   coords -15.4 0 22.8
+   angles 0 90 0
+  }
+  GenericEntity : "{0BF233E3468F51B1}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/WeaponRackStandArsenal_US_Sniper.et" {
+   ID "6E53473100000744"
+   coords -15.4 0 24.4
+   angles 0 90 0
+  }
+  GenericEntity : "{B642B7B2BF172CF5}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/ArsenalBox_US_Weapons_NoAffiliation.et" {
+   ID "6E53473100000745"
+   coords -13.2 0 25.3
+   angles 0 180 0
+  }
+  GenericEntity : "{705D4C030A30D4A3}Prefabs/Compositions/Misc/CustomEntities/InteractionPoints/ArsenalBox_US_Equipment_NoAffiliation.et" {
+   ID "6E53473100000746"
+   coords -10.8 0 25.3
+   angles 0 180 0
+  }
+  GenericEntity : "{8712C0B78ED46273}Prefabs/Compositions/Misc/SubCompositions/Decorations/Workbench_Radio_US_01.et" {
+   ID "6E53473100000756"
+   coords -12.0 0 17.6
+   angles 0 0 0
+  }
+  GenericEntity : "{5019513019F0885A}Prefabs/Props/Military/Furniture/TableMilitary_US_02.et" {
+   ID "6E53473100000754"
+   coords -12.80 0 21.5
+   angles 0 0 0
+  }
+  GenericEntity : "{5019513019F0885A}Prefabs/Props/Military/Furniture/TableMilitary_US_02.et" {
+   ID "6E5347310000076C"
+   coords -10.90 0 21.5
+   angles 0 0 0
+  }
+  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
+   ID "6E53473100000768"
+   coords -14.2 0 19.4
+   angles 0 90 0
+  }
+  GenericEntity : "{092FE092D6DF1EB3}Prefabs/Props/Military/AmmoBoxes/AmmoBox_556x45_1680rnd.et" {
+   ID "6E53473100000769"
+   coords -14.2 0 21.2
+   angles 0 90 0
+  }
+  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
+   ID "6E53473100000738"
+   coords -7.3 0 17.6
+   angles 0 90 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "6E53473100000739"
+   coords -7.3 0 18.8
+   angles 0 90 0
+  }
+  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
+   ID "6E53473100000740"
+   coords -7.3 0 23.6
+   angles 0 90 0
+  }
+  GenericEntity : "{0C7319383777A107}Prefabs/Props/Furniture/CabinetMetal_01_grey_V3.et" {
+   ID "6E53473100000747"
+   coords -7.3 0 24.8
+   angles 0 90 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "6E53473100000748"
+   coords 7.3 0 17.6
+   angles 0 -90 0
+  }
+  GenericEntity : "{1A8450D02D523398}Prefabs/Props/Furniture/CabinetMetal_01_olive_V3.et" {
+   ID "6E53473100000749"
+   coords 7.3 0 18.8
+   angles 0 -90 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "6E53473100000750"
+   coords 7.3 0 23.6
+   angles 0 -90 0
+  }
+  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
+   ID "6E5347310000076E"
+   coords 7.3 0 24.8
+   angles 0 -90 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "6E53473100000864"
+   coords -7.3 0 20.0
+   angles 0 90 0
+  }
+  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
+   ID "6E53473100000865"
+   coords -7.3 0 21.2
+   angles 0 90 0
+  }
+  GenericEntity : "{934C28C99D732BDD}Prefabs/Props/Furniture/CabinetMetal_01_olive_V1.et" {
+   ID "6E53473100000866"
+   coords 7.3 0 20.0
+   angles 0 -90 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "6E53473100000867"
+   coords 7.3 0 21.2
+   angles 0 -90 0
+  }
+  GenericEntity : "{BAB1151298AA3916}Prefabs/Props/Industrial/BenchIndustrial_01/BenchIndustrial_01.et" {
+   ID "6E53473100000860"
+   coords -4.4 0 20.0
+   angles 0 90 0
+  }
+  GenericEntity : "{BAB1151298AA3916}Prefabs/Props/Industrial/BenchIndustrial_01/BenchIndustrial_01.et" {
+   ID "6E53473100000861"
+   coords -4.4 0 22.8
+   angles 0 90 0
+  }
+  GenericEntity : "{BAB1151298AA3916}Prefabs/Props/Industrial/BenchIndustrial_01/BenchIndustrial_01.et" {
+   ID "6E53473100000862"
+   coords 4.4 0 20.0
+   angles 0 -90 0
+  }
+  GenericEntity : "{BAB1151298AA3916}Prefabs/Props/Industrial/BenchIndustrial_01/BenchIndustrial_01.et" {
+   ID "6E53473100000863"
+   coords 4.4 0 22.8
+   angles 0 -90 0
+  }
+  GenericEntity : "{C9CFDED29542A968}Prefabs/Props/Military/Furniture/CotMilitary_US_01.et" {
+   ID "6E53473100000870"
+   coords 14.8 0 18.6
+   angles 0 0 0
+  }
+  GenericEntity : "{C9CFDED29542A968}Prefabs/Props/Military/Furniture/CotMilitary_US_01.et" {
+   ID "6E53473100000871"
+   coords 14.8 0 21.1
+   angles 0 0 0
+  }
+  GenericEntity : "{C9CFDED29542A968}Prefabs/Props/Military/Furniture/CotMilitary_US_01.et" {
+   ID "6E53473100000872"
+   coords 14.8 0 23.6
+   angles 0 0 0
+  }
+  GenericEntity : "{7E4A4D680FAD3461}Prefabs/Props/Medical/TableMedical_01/TableMedical_01.et" {
+   ID "6E53473100000873"
+   coords 11.4 0 21.8
+   angles 0 0 0
+  }
+  GenericEntity : "{4CEE4FDF71E80099}Prefabs/Props/Medical/LampSurgical_01_on.et" {
+   ID "6E53473100000874"
+   coords 11.4 0 22.8
+   angles 0 180 0
+  }
+  GenericEntity : "{2B6508FE121FCAC9}Prefabs/Props/Medical/InfusionStand_01/InfusionStand_01.et" {
+   ID "6E53473100000875"
+   coords 13.7 0 19.3
+   angles 0 0 0
+  }
+  GenericEntity : "{2B6508FE121FCAC9}Prefabs/Props/Medical/InfusionStand_01/InfusionStand_01.et" {
+   ID "6E53473100000876"
+   coords 13.7 0 21.8
+   angles 0 0 0
+  }
+  GenericEntity : "{D9CE934146B140A7}Prefabs/Props/Medical/TableMedical_01/TableMedical_01_small.et" {
+   ID "6E53473100000877"
+   coords 10.6 0 24.8
+   angles 0 90 0
+  }
+  GenericEntity : "{75003B73E5AAF419}Prefabs/Props/Medical/ToolsSurgical_01_autoclavedrum_opened.et" {
+   ID "6E53473100000878"
+   coords 10.6 0.85 24.8
+   angles 0 0 0
+  }
+  GenericEntity : "{27EA47994266D9DD}Prefabs/Props/Services/Healthcare/BinMedical_01.et" {
+   ID "6E53473100000879"
+   coords 12.6 0 24.9
+   angles 0 0 0
+  }
+  GenericEntity : "{891EF8A5FB7162F1}Prefabs/Props/Military/Arsenal/AmmoBoxes/US/AmmoBoxArsenal_Medical_US.et" {
+   ID "6E53473100000880"
+   coords 12.6 0 17.8
+   angles 0 180 0
+  }
+  StaticModelEntity : "{A3775B4AB59A2FEB}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_Desk_US_01.et" {
+   ID "6E53473100000881"
+   coords 10.8 0 17.8
+   angles 0 0 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000882"
+   coords 10.8 0.76 17.8
+   angles 0 180 0
+  }
+  GenericEntity : "{0BCC0898D5A64D48}Prefabs/Props/Furniture/Chair_03/Chair_03_grey.et" {
+   ID "6E53473100000883"
+   coords 10.8 0 18.8
+   angles 0 180 0
+  }
+  StaticModelEntity : "{2ABF235305BB37AE}Prefabs/Compositions/Misc/SubCompositions/Furniture/Table_Desk_US_03.et" {
+   ID "6E53473100000890"
+   coords -10.8 0 29.0
+   angles 0 180 0
+  }
+  GenericEntity : "{55973C5B0950D4AB}Prefabs/Props/Military/Furniture/ChairMilitary_US_01.et" {
+   ID "6E53473100000891"
+   coords -10.8 0 29.9
+   angles 0 180 0
+  }
+  GenericEntity : "{641D6F151390FD47}Prefabs/Props/Furniture/PhoneTable_01_grey.et" {
+   ID "6E53473100000892"
+   coords -10.2 0.76 29.0
+   angles 0 180 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "6E53473100000893"
+   coords -11.2 0.76 29.0
+   angles 0 180 0
+  }
+  GenericEntity : "{58DC15985037DC66}Prefabs/Props/Services/PhoneWall_01/PhoneWall_01_blue.et" {
+   ID "6E53473100000894"
+   coords 2.8 1.45 31.82
+   angles 0 180 0
+  }
+  GenericEntity : "{93B2511EFB2B6A51}Prefabs/Props/Military/MilitaryCrates/CrateStack_01/CrateStack_01_grey.et" {
+   ID "6E53473100000895"
+   coords 13.6 0 29.2
+   angles 0 -90 0
+  }
+  GenericEntity : "{D07C2D4844753F76}Prefabs/Props/Military/SupplyBox/SupplyCrate/SupplyCrate_01/SupplyCrate_01_storage.et" {
+   ID "6E53473100000896"
+   coords 11.4 0 29.2
+   angles 0 -90 0
   }
  }
 }

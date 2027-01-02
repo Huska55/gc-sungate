@@ -500,9 +500,9 @@ class GC_SG_FacilitySecurityComponent : ScriptComponent
 		if (m_DoorEast)
 			PlaceDoorLocal(m_DoorEast, Vector(12.35, Math.Lerp(3.26, 0.0, eased), 8.68), 0.0);
 
-		// West Corridor arch (X=-9.90, Y=0..2.8, Z=11.2..14.4): overhead drop bulkhead rotated 90 deg
+		// West Corridor (X=-14.5..-10.2, Y=0..3.3, Z=8.68): symmetrical overhead drop bulkhead
 		if (m_DoorWest)
-			PlaceDoorLocal(m_DoorWest, Vector(-9.90, Math.Lerp(2.76, 0.0, eased), 12.80), 90.0);
+			PlaceDoorLocal(m_DoorWest, Vector(-12.35, Math.Lerp(3.26, 0.0, eased), 8.68), 0.0);
 	}
 
 	//------------------------------------------------------------------------------------------------
